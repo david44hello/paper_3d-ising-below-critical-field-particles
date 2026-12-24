@@ -9,7 +9,7 @@
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 \raggedbottom
 \hypersetup{
-  pdftitle={Particles Account for Every State of 3D Ising Field Theory Below the Critical Temperature in a Magnetic Field},
+  pdftitle={A Magnetic Field Leaves Only Particles in the 3D Ising Scaling Limit},
   pdfauthor={Dave Goel}
 }
 \setlist[enumerate,1]{label=(\roman*)}
@@ -35,10 +35,10 @@
 \DeclareMathOperator{\Var}{Var}
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{2em}
-\title[Particles in 3D Ising field theory below the critical temperature in a field]{Particles Account for Every State of 3D Ising Field Theory Below the Critical Temperature in a Magnetic Field}
+\title[A magnetic field leaves only particles]{A Magnetic Field Leaves Only Particles in the 3D Ising Scaling Limit}
 \author{Dave Goel}
 \subjclass[2020]{Primary 81T08; Secondary 82B20, 81U20, 60K35}
-\keywords{three-dimensional Ising model, magnetic field, scaling limit, asymptotic completeness, scattering theory, mass gap, weak mixing, Haag--Ruelle theory}
+\keywords{three-dimensional Ising model, magnetic field, scaling limit, asymptotic completeness, scattering theory, mass gap, weak mixing, Haag--Ruelle theory, critical temperature}
 
 \begin{document}
 
@@ -51,26 +51,33 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Let the temperature tend to the critical one from below, with a nonzero magnetic field on the natural scale. We construct the scaling limits of the three-dimensional Ising model, and we prove asymptotic completeness for them at all energies: each state is a superposition of scattering states of stable particles, and the scattering matrix is unitary.
-In two companion papers we proved this above the critical temperature, with and without a field, and at the critical temperature in a field. There distant regions are almost independent, whatever spins are held fixed on a few planes. Below the critical temperature we cannot expect this, since the fixed spins may keep the layer next to a plane at a phase transition.
-We show that such spins are exponentially rare, whatever the spins at some distance from the plane are, and that a state of bounded energy does not see them. For all other values of the fixed spins one good sphere between two regions makes them almost independent.
-So among the limits that are expected to have a mass gap only the two phases without a field remain open.\footnotemark[2]
+We prove asymptotic completeness at all energies for the scaling limits of the three-dimensional Ising model in a magnetic field: each state is a superposition of scattering states of stable particles, and the scattering matrix is unitary. The field may have any nonzero size on the natural scale. The temperature may tend to the critical one from below or from above, or may be the critical one. Below it we also construct the limits, and we show that they have one vacuum and a mass gap.
+The proof cuts a state into clusters. For this one has to know that distant regions are almost independent when spins are held fixed on a few planes. At and above the critical temperature this is true for all values of these spins. At the critical temperature the reason is that a layer of finite thickness next to a plane has too little room to be critical, since the critical pair function decays faster than the inverse distance. Below the critical temperature we cannot expect it, since the fixed spins may keep this layer at a phase transition.
+We show that such spins are exponentially rare, whatever the spins at some distance from the plane are, and that a state of bounded energy does not see them. For all other values of the fixed spins one good sphere between two regions makes them almost independent.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/FGVMJ.BWJKT}{mathpreprints.org/FGVMJ.BWJKT} and \href{https://github.com/david44hello/paper_3d-ising-below-critical-field-particles/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 12:15 UTC} --- Theorem~\ref{thm:main} at and above the critical temperature, first posted as \emph{Particles Account for Every State of 3D Ising Field Theory at the Critical Temperature in a Magnetic Field}: \href{https://doi.org/10.5281/zenodo.25599235}{doi:10.5281/zenodo.25599235} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-critical-field-particles/tree/v1}{GitHub}
 \item \textbf{2026-12-24, 15:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25604670}{doi:10.5281/zenodo.25604670} (latest \href{https://doi.org/10.5281/zenodo.25604669}{25604669}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-below-critical-field-particles/tree/v1}{GitHub v1}
+\item \textbf{2026-12-24, 19:15 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25610560}{doi:10.5281/zenodo.25610560} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-below-critical-field-particles/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{Lean formalization forthcoming.}
 \setcounter{footnote}{2}
 
+
 \section{A field removes the wrong phase}\label{sec:intro}
 \begin{itemize}[leftmargin=*]
-\item We construct the scaling limits of the three-dimensional Ising model below the critical temperature in a magnetic field, and we show that they have one vacuum and a mass gap.
-\item We prove asymptotic completeness for these theories at all energies. The field may have any size on the natural scale. There is no small parameter.
-\item We show that fixed spins in a plane that transmit information over a long distance are exponentially rare, and that states of bounded energy do not see them.
+\item We prove asymptotic completeness at all energies for the scaling limits of the three-dimensional Ising model in a magnetic field, below, at and above the critical temperature. The field may have any nonzero size on the natural scale. There is no small parameter.
+\item Below the critical temperature we construct these limits, and we show that they have one vacuum and a mass gap.
+\item We show that at the critical temperature fixed spins near finitely many planes do not destroy the exponential decay that the field creates.
+\item We show that below the critical temperature fixed spins in a plane that transmit information over a long distance are exponentially rare, and that states of bounded energy do not see them.
 \end{itemize}
 
-Consider the nearest-neighbor Ising model on $\Z^3$ with the coupling $\beta$ and the homogeneous field $h$. Let $\beta>\beta_c$. Without a field there are two phases, with positive and with negative magnetization. Let $R=R(\beta)$ be the distance at which one sees that the temperature is not critical. It is defined by the response of the energy, see \eqref{limit3:R}, and it tends to infinity as $\beta\downarrow\beta_c$. We use it as the unit of length. Let $S$ be the size of the sum of the spins in a cube of side $R$ at the critical temperature (Section~\ref{ring3:near}), and let
+Consider the nearest-neighbor Ising model on $\Z^3$ with the coupling $\beta$ and the homogeneous field $h$. Let $\beta>\beta_c$. Without a field there are two phases, with positive and with negative magnetization. Let $R=R(\beta)$ be the distance at which one sees that the temperature is not critical. It is defined by the response of the energy, see \eqref{limit3:R}, and it tends to infinity as $\beta\downarrow\beta_c$. We use it as the unit of length. Let $S>0$ be the number with
+\[
+ S^2=\sum_{i,j\in\Z^3}e^{-(|i|^2+|j|^2)/R^2}\,G_{\beta_c}(i-j)
+\]
+with the Euclidean norm, where $G_{\beta_c}$ is the critical pair function. It is of the order of the size of the sum of the spins in a cube of side $R$ at the critical temperature (Section~\ref{ring3:near}). Let
 \[
  h=\frac uS,\qquad u\ne0\text{ fixed},\qquad X_R(f)=S^{-1}\sum_{i\in\Z^3}f(i/R)\,\sigma_i .
 \]
@@ -78,12 +85,17 @@ Consider the nearest-neighbor Ising model on $\Z^3$ with the coupling $\beta$ an
 \begin{theorem}[The limit]\label{thm:limit}
 For every $u\ne0$ the fields $X_R$ converge, as $\beta\downarrow\beta_c$, in law, as random tempered distributions, and in all joint moments of the fields smeared with Schwartz functions, to a field $X$ on $\R^3$. Its law is invariant under all motions of space and reflection positive. The relativistic quantum field theory in two space dimensions that belongs to it has a unique vacuum $\Omega$, it has other states, and it has a mass gap $m\in(0,\infty)$.
 \end{theorem}
-This is Theorem~\ref{limit3:bulk}.
+This is Theorem~\ref{limit3:bulk}. At and above the critical temperature the limits were constructed in \cite{Goel211}, and for $\beta\uparrow\beta_c$ without a field before in \cite{Hot}. The definition of $h$ and $X_R$ is the same, but $R$ is another natural length, and in (i) $S$ is another number too:
+\begin{enumerate}
+\item $\beta\uparrow\beta_c$ and $h=u/S$ with a fixed $u\in\R$, where $S^2=R^3\chi$, $\chi$ is the susceptibility and $R$ the second-moment correlation length without a field, rounded to an integer,
+\item $\beta=\beta_c$ and $h=u/S$ with a fixed $u\ne0$, where $R\to\infty$ and $S$ is given by the formula above.
+\end{enumerate}
+By \cite[Theorem~2.1]{Goel211} they too define relativistic quantum field theories in two space dimensions, with a unique vacuum $\Omega$ and a mass gap $m\in(0,\infty)$. (The case $u=0$ in (i) is the theory without a field, for which the theorem below was proved in \cite{PartTwo}. We include it in the statement.)
 
-Let $\cH$ be the Hilbert space of this theory, $M$ its mass operator, $\cH_{\rm p}$ the closed span of the eigenvectors of $M$ that are orthogonal to $\Omega$, and $\Gamma(\cH_{\rm p})$ the symmetric Fock space over $\cH_{\rm p}$.
+For each of these theories, below, at and above the critical temperature, let $\cH$ be the Hilbert space, $M$ the mass operator, $\cH_{\rm p}$ the closed span of the eigenvectors of $M$ that are orthogonal to $\Omega$, and $\Gamma(\cH_{\rm p})$ the symmetric Fock space over $\cH_{\rm p}$.
 
 \begin{theorem}[Completeness]\label{thm:main}
-There are isometries $\Omega_+,\Omega_-:\Gamma(\cH_{\rm p})\to\cH$ that intertwine the representations of the connected Poincar\'e group and are the identity on $\C\Omega\oplus\cH_{\rm p}$. On particles
+Consider the theory of Theorem~\ref{thm:limit}, or one of the theories in (i) and (ii). There are isometries $\Omega_+,\Omega_-:\Gamma(\cH_{\rm p})\to\cH$ that intertwine the representations of the connected Poincar\'e group and are the identity on $\C\Omega\oplus\cH_{\rm p}$. On particles
 with different velocities they are the limits, as $t\to+\infty$ and $t\to-\infty$, of products of localized states of the single particles. Both are onto:
 \[
  \Omega_+\Gamma(\cH_{\rm p})=\Omega_-\Gamma(\cH_{\rm p})=\cH .
@@ -93,13 +105,15 @@ So the scattering matrix $\Omega_+^*\Omega_-$ is unitary, and $M$ has no singula
 
 The theorem says how the states are built. It does not say how many kinds of particles there are.
 
-\paragraph{What is known now.} For $\beta\uparrow\beta_c$ without a field completeness was proved in \cite{PartTwo}, and for $\beta\uparrow\beta_c$ or $\beta=\beta_c$ with a field in \cite{PartThree}. (Numbers that begin with II belong to \cite{PartTwo}, those that begin with VII to \cite{PartSeven}.) So with Theorem~\ref{thm:main} the states of the scaling limits with a field $h=u/S$, $u\ne0$, and of those above the critical temperature are known to consist of particles. The critical theory itself has no particles of positive mass, by its scale invariance, and we say nothing about it. Among the limits that are expected to have a mass gap the two phases below the critical temperature without a field are left. Numerical work finds bound states of the lightest particle there \cite{Caselle}. Our method does not apply to them, because a far surface of minus spins changes the state everywhere inside.
+\paragraph{The two parts.} Sections~\ref{sec:ring3} to~\ref{sec:end} contain the proofs below the critical temperature. Sections~\ref{sec:above} to~\ref{sec:proof} contain the proof of Theorem~\ref{thm:main} at and above the critical temperature. It is shorter, and it uses nothing from the first part. From \cite{PartSeven} we use the general inequalities for finite graphs in Lemma~VII.7.1 and Lemma~VII.7.2, in Section~\ref{sec:ring3}. Their proofs use nothing from the present paper. Other sections of \cite{PartSeven} use results of the second part, so there is no circle. The first version of this paper consisted of the first part only. The present version contains also the results of the paper ``Particles Account for Every State of 3D Ising Field Theory at the Critical Temperature in a Magnetic Field'', which it replaces. The ideas of the first part are explained in the rest of this introduction, those of the second part in Section~\ref{sec:above}.
 
-\paragraph{The limit.} Above the critical temperature the limit without a field was constructed in \cite{Hot}, by bounds for the cumulants of the bond energies to every order. These bounds hold in a ball below the critical temperature too, so the moments of the field in the ball depend analytically on the temperature, and the critical theory determines them. With a field the ball can grow, because its boundary has little influence (Section~\ref{sec:limit3}).
+\paragraph{The theories without a field.} For $\beta\uparrow\beta_c$ without a field, that is, in (i) with $u=0$, Theorem~\ref{thm:main} was proved in \cite{PartTwo}. (Numbers that begin with II belong to \cite{PartTwo}, those that begin with VII to \cite{PartSeven}.) The critical theory itself has no particles of positive mass, by its scale invariance, and we say nothing about it. In the two phases below the critical temperature without a field a far surface of minus spins changes the state everywhere inside, so the method of the present paper alone is not enough. Completeness for them is proved in \cite{PartNine}, which uses results of the first part of this paper. Numerical work finds bound states of the lightest particle there \cite{Caselle}.
+
+\paragraph{The limit below the critical temperature.} Above the critical temperature the limit without a field was constructed in \cite{Hot}, by bounds for the cumulants of the bond energies to every order. These bounds hold in a ball below the critical temperature too, so the moments of the field in the ball depend analytically on the temperature, and the critical theory determines them. With a field the ball can grow, because its boundary has little influence (Section~\ref{sec:limit3}).
 
 \paragraph{Mixing below the critical temperature.} In a positive field a boundary of minus spins favors the wrong phase near it. For every fixed coupling and field Ott proved that this influence decays exponentially \cite{Ott}. We need the same uniformly in the lattice spacing. In Section~\ref{sec:ring3} we use a ring of plus spins, as for the plane in \cite{PartSeven}. The spins of a box in a field are compared with the spins of a box without a field that is surrounded by plus spins at a finite distance, and the estimates at distances up to the correlation length are those of \cite{Ordered}.
 
-\paragraph{Fixed spins below the critical temperature.} The proof in \cite{PartTwo} cuts a state into clusters. For this it holds the spins fixed on parts of one or two planes, and it needs that distant regions are then almost independent. At the critical temperature a layer next to the plane cannot transmit much, because the critical pair function decays faster than the inverse distance \cite{PartThree}. Below the critical temperature this argument fails. The layer is at a low temperature, and we expect that spins in the plane can be chosen to compensate the field there. So we give up the uniform statement and prove three others.
+\paragraph{Fixed spins below the critical temperature.} The proof in \cite{PartTwo} cuts a state into clusters. For this it holds the spins fixed on parts of one or two planes, and it needs that distant regions are then almost independent. At the critical temperature a layer next to the plane cannot transmit much, because the critical pair function decays faster than the inverse distance (Section~\ref{sec:planes}). Below the critical temperature this argument fails. The layer is at a low temperature, and we expect that spins in the plane can be chosen to compensate the field there. So we give up the uniform statement and prove three others.
 
 \emph{First, most spins in a plane are good.} Take a box of side $l$ whose centre lies in the plane, with plus or with minus spins on its boundary, and let $n$ be the spins in the plane. Given $n$, how different are the two laws near the centre? For a small patch near the centre the probability to be plus increases with $n$ and with the boundary. So its mean over $n$, for plus and for minus spins on the boundary, differs by no more than without a plane, that is, by $e^{-\nu l}$. The mean over $n$ thus costs nothing. To pass from one patch to all patches near the plane we use that the increments of a martingale are orthogonal, and once more that the critical pair function decays faster than the inverse distance. Therefore a box is bad with a probability of at most $Ce^{-cl}$, \emph{given all spins outside of the box}.
 
@@ -115,7 +129,7 @@ With these facts the results on clusters in \cite{PartTwo} hold again (Section~\
 Below the critical temperature a boundary of minus spins favors the wrong phase. In a positive field it has little influence at a large distance. On a fixed lattice this is a theorem of Ott \cite{Ott}, for every temperature and every dimension. We need it uniformly in the lattice spacing near the critical temperature. For the plane we proved this in \cite{PartSeven} with a ring of plus spins. Here we do it in three dimensions. The inputs at distances up to the correlation length are those of \cite{Ordered}.
 
 \subsection{The lattice slightly below the critical temperature}\label{ring3:near}
-In this paper $|x|$ is the maximum norm, and distances are in this norm, unless we write $|\cdot|_2$ or say something else. For a set $B$ of sites and an assignment $\xi$ on $B$ we write $B\xi$ for the event that the spins on $B$ are $\xi$, and $B+$, $B-$ for the constant assignments. Let $A_r$ be the mean of the critical pair function $G_{\beta_c}(0,x)$ over the cube of radius $r\ge1$ lattice steps. There are numbers $1<p<p_+<\frac32$ with
+In Sections~\ref{sec:ring3} to~\ref{sec:end} $|x|$ is the maximum norm, and distances are in this norm, unless we write $|\cdot|_2$ or say something else. For a set $B$ of sites and an assignment $\xi$ on $B$ we write $B\xi$ for the event that the spins on $B$ are $\xi$, and $B+$, $B-$ for the constant assignments. Let $A_r$ be the mean of the critical pair function $G_{\beta_c}(0,x)$ over the cube of radius $r\ge1$ lattice steps. There are numbers $1<p<p_+<\frac32$ with
 \begin{equation}\label{ring3:powers}
  c\,(r'/r)^{p}\le\frac{A_r}{A_{r'}}\le C\,(r'/r)^{p_+}\qquad(1\le r\le r')
 \end{equation}
@@ -154,15 +168,15 @@ By \cite[Theorem~2.5]{Ordered} there is $c_*>0$ such that the local estimates th
 \end{proof}
 
 \subsection{The local test}\label{ring3:test}
-We use the notation of \cite[Section~VII.3]{PartSeven}. Let $\Lambda$ be a finite set of sites. For $g:\Lambda\to[0,\infty]$ let $\mu_g^\pm$ be the Ising laws on $\Lambda$ with the coupling $\beta$, the field $g_x/S$ at the site $x$, and all spins on $\partial\Lambda$ equal to $\pm1$. The value $g_x=\infty$ means that $\sigma_x=1$. For $B\subset\Lambda$ let
+We use the notation of \cite[Section~VII.7]{PartSeven}. Let $\Lambda$ be a finite set of sites. For $g:\Lambda\to[0,\infty]$ let $\mu_g^\pm$ be the Ising laws on $\Lambda$ with the coupling $\beta$, the field $g_x/S$ at the site $x$, and all spins on $\partial\Lambda$ equal to $\pm1$. The value $g_x=\infty$ means that $\sigma_x=1$. For $B\subset\Lambda$ let
 \[
  I_g(B)=\mu_g^+(X(B))-\mu_g^-(X(B)),\qquad U_g(B)=\log\frac{\mu_g^+(B+)}{\mu_g^-(B+)} .
 \]
-These numbers are not negative. They measure the influence of the sign of the boundary. By \cite[Lemma~VII.3.1]{PartSeven}, which goes back to Lebowitz \cite{Lebowitz} and holds on every graph,
+These numbers are not negative. They measure the influence of the sign of the boundary. By \cite[Lemma~VII.7.1]{PartSeven}, which goes back to Lebowitz \cite{Lebowitz} and holds on every graph,
 \begin{equation}\label{ring3:leb}
  I_g(B)\text{ and }U_g(B)\text{ are decreasing in }g,\qquad U_g(B)\le U_g(B_1)+\dots+U_g(B_n)\ \text{ if }B\subset B_1\cup\dots\cup B_n .
 \end{equation}
-By \cite[Lemma~VII.3.2]{PartSeven} a change of the field inside of a ring of plus spins is seen by the boundary only through the ring. If $F$ and $T$ are disjoint subsets of $\Lambda$, and $T$ contains all neighbors of $F$ outside of $F$, then for $g'\ge0$, $\delta'>0$ and $g=g'+\delta'\one_F$
+By \cite[Lemma~VII.7.2]{PartSeven} a change of the field inside of a ring of plus spins is seen by the boundary only through the ring. If $F$ and $T$ are disjoint subsets of $\Lambda$, and $T$ contains all neighbors of $F$ outside of $F$, then for $g'\ge0$, $\delta'>0$ and $g=g'+\delta'\one_F$
 \begin{equation}\label{ring3:ring}
  \delta'\,I_g(F)\le\log\frac{Z_g^+}{Z_g^-}-\log\frac{Z_{g'}^+}{Z_{g'}^-}\le U_{g'}(T),
 \end{equation}
@@ -177,7 +191,7 @@ For every $u>0$ there are $\lambda_0>0$ and $K_1$ such that for $\lambda=\lfloor
 \end{equation}
 \end{lemma}
 \begin{proof}
-This is the proof of \cite[Lemma~VII.3.5]{PartSeven} with other powers. We repeat it. Let $b=b_z$, $T=\partial Q_{H\lambda}(z)$ and $\mathsf v=\mathsf v(\lambda)$. Let $v=\pm1$ with probability $\frac12$ each, and let the spins have the law $\mu_g^v$, given $v$. This is a ferromagnetic Ising model with one more spin $v$ and a field at this spin, and
+This is the proof of \cite[Lemma~VII.7.5]{PartSeven} with other powers. We repeat it. Let $b=b_z$, $T=\partial Q_{H\lambda}(z)$ and $\mathsf v=\mathsf v(\lambda)$. Let $v=\pm1$ with probability $\frac12$ each, and let the spins have the law $\mu_g^v$, given $v$. This is a ferromagnetic Ising model with one more spin $v$ and a field at this spin, and
 \[
  \E[v]=0,\qquad\E[v\mid B+]=\tanh\tfrac12U_g(B)\quad(B\subset\Lambda).
 \]
@@ -244,7 +258,7 @@ This is \eqref{ring3:rounds} for $k+1$.
 
 \emph{4. From $I$ to $U$.} For $k=5$ we have $I_u(b_z)\le I_u(Q_{\varsigma_5}(x))\le Cs^{-3}$ for all cells in $Q_{\varsigma_5}(x)$, $\varsigma_5=\frac s{32}$. Let $M_j$ be the maximum of $U_u(b_z)$ over $|z-x|\le\frac s{100}+j(H+1)\lambda$. By \eqref{ring3:rec} $M_j\le K_1Cs^{-3}+\frac14M_{j+1}$, as long as these cells lie in $Q_{\varsigma_5}(x)$. Since $M_j\le C_0$, we get $M_0\le Cs^{-3}+C4^{-cs}\le Cs^{-3}$.
 \end{proof}
-With more rounds one gets every power of $\frac1s$. In \cite[Remark~VII.3.3]{PartSeven} the number of rounds grows with $s$. Here the power $3$ is enough, because it is larger than the dimension $2$ of a sphere:
+With more rounds one gets every power of $\frac1s$. In \cite[Remark~VII.7.3]{PartSeven} the number of rounds grows with $s$. Here the power $3$ is enough, because it is larger than the dimension $2$ of a sphere:
 
 \begin{theorem}[A distant boundary]\label{ring3:weak}
 Let $u\ne0$. For $R\ge R_0$ and every $\beta>\beta_c$ with $R(\beta)=R$ the Ising model on the whole lattice with the coupling $\beta$ and the field $h=u/S$ has one state $\Pp_R$. There are $\nu,C,R_0>0$, which depend on $u$ only, with the following property. Let $B$ be a set of sites in a cube of radius one, and $V$ a finite set at distance at least $s\ge\frac12$ from $B$. Then
@@ -318,7 +332,7 @@ There are $p\in(1,\frac32)$, $C_0$, $\nu>0$ and $R_0$ such that for $R\ge R_0$ a
 \]
 \end{enumerate}
 \end{proposition}
-Here $\frac p2$ is a lower bound for the scaling dimension of the spin. We shall use $p>1$. This is the condition that decides in \cite{PartThree} too: the critical pair function decays faster than the inverse distance.
+Here $\frac p2$ is a lower bound for the scaling dimension of the spin. We shall use $p>1$. This is the condition that decides in Section~\ref{sec:planes} too: the critical pair function decays faster than the inverse distance.
 
 We also use the pin inequality \cite[(3.1)]{Goel211}. Let $\mathbf P$ be the law of a ferromagnetic Ising model with fields, let $F$ be an increasing function, and let $\mathcal F_j$ be the $\sigma$-field of the spins on $b_1\cup\dots\cup b_j$, where the sets $b_i$ do not meet the support of $F$. Let $\operatorname{osc}_j$ be the largest minus the smallest value of $\mathbf E[F\mid\mathcal F_j]$ under all changes of the spins on $b_j\setminus(b_1\cup\dots\cup b_{j-1})$, with the earlier ones fixed. Then
 \begin{equation}\label{good:pin}
@@ -569,7 +583,7 @@ since the mean of $X(f)$ is bounded by \eqref{limit3:lattice}. For small $r$ thi
 \end{proof}
 
 \begin{corollary}\label{limit3:gap}
-Let $\nu$ be the rate of Theorem~\ref{ring3:weak}, let $\pi$ be the law of an infinite row under $\Pp_R$, and let $H_R\ge0$ be the generator of the reversible Markov chain of the rows, as in \cite[Section~4.1]{Goel211} for periodic rows and in \cite[Section~2]{PartOne} for the infinite row: $e^{-H_R/R}$ is the transfer operator on $L^2(\pi)$ for one step of the lattice. It is a positive operator, since the couplings are between nearest neighbors. For $R\ge R_0$ all positive energies of the infinite row are at least $\nu$, that is, $\langle f,e^{-tH_R}f\rangle\le e^{-\nu t}\|f\|^2$ for $t\ge0$ and all $f\in L^2(\pi)$ with mean zero.
+Let $\nu$ be the rate of Theorem~\ref{ring3:weak}, let $\pi$ be the law of an infinite row under $\Pp_R$, and let $H_R\ge0$ be the generator of the reversible Markov chain of the rows, as in \cite[Section~4.1]{Goel211} for periodic rows and in \cite[Appendix~II.B]{PartTwo} for the infinite row: $e^{-H_R/R}$ is the transfer operator on $L^2(\pi)$ for one step of the lattice. It is a positive operator, since the couplings are between nearest neighbors. For $R\ge R_0$ all positive energies of the infinite row are at least $\nu$, that is, $\langle f,e^{-tH_R}f\rangle\le e^{-\nu t}\|f\|^2$ for $t\ge0$ and all $f\in L^2(\pi)$ with mean zero.
 \end{corollary}
 \begin{proof}
 Let $f$ have mean zero and depend on finitely many spins. Reveal the spins on its support patch by patch. By Lemma~\ref{good:label}(iv) without pins the laws of these spins, given different values of the row at time $t$, have a distance of at most $C_fe^{-\nu t}$. So $|\langle f,e^{-tH_R}f\rangle|\le C_f'e^{-\nu t}$ for bounded $f$ and large $t$, and the spectral measure of $f$ has no mass in $[0,\nu)$. These functions are dense in the functions with mean zero.
@@ -577,7 +591,7 @@ Let $f$ have mean zero and depend on finitely many spins. Reveal the spins on it
 The rate $\nu$ may be smaller than the gap $m$ of the limit theory. For the completeness we need one positive number only.
 
 \section{Bounded regions and finite readings}\label{sec:readings8}
-A bounded part of the lattice acts on distant spins only through finitely many smeared field variables, up to a small error. This is Lemma~II.2.4 of \cite{PartTwo}. It is proved there above the critical temperature without a field, and in \cite{PartThree} with a field for $\beta\le\beta_c$. We prove it for the states $\Pp_R$ of Theorem~\ref{ring3:weak}. The new point is the law with which we compare. For $\beta>\beta_c$ the model without a field has two phases. But its free state is homogeneous and reflection positive, and this is enough.
+A bounded part of the lattice acts on distant spins only through finitely many smeared field variables, up to a small error. This is Lemma~II.2.4 of \cite{PartTwo}. It is proved there above the critical temperature without a field, and in Section~\ref{sec:readingsfield} with a field for $\beta\le\beta_c$. We prove it for the states $\Pp_R$ of Theorem~\ref{ring3:weak}. The new point is the law with which we compare. For $\beta>\beta_c$ the model without a field has two phases. But its free state is homogeneous and reflection positive, and this is enough.
 
 Lengths are in units of $R$ lattice steps, as in Section~\ref{sec:ring3}. So sites are points of $R^{-1}\Z^3$, $h=u/S$ and $S=R^3/\mathsf b_R$, where $\mathsf b_R^2$ is of the order $A_R^{-1}$. We may assume $u>0$. Let $\Pp_0$ be the free state with the coupling $\beta$ and without a field, that is, the limit of the laws in cubes with a free boundary. The step field $\phi=\phi_R$ equals $R^3S^{-1}\sigma_i=\mathsf b_R\sigma_i$ on the cell of $i$, the cube of side $\frac1R$ about the site $i$. We always assume that $\beta>\beta_c$ is so close to $\beta_c$ that $R=R(\beta)\ge R_0$, where $R_0$ may depend on the geometry and on $u$. (So $R$ runs through the values of the function $R(\beta)$, which tend to infinity.)
 
@@ -658,7 +672,7 @@ Let $k=\lfloor\frac\kappa8R\rfloor$. For large $R$ all exponents of $\mathsf T$ 
 Lemma~II.2.4 of \cite{PartTwo} holds for the laws $\Pp_R$, where $R_0$, the reading and the threshold for $\mathsf t$ may depend on $u$.
 \end{lemma}
 \begin{proof}
-We use the notation of the appendix of \cite{PartTwo}. The lemma is derived there from three facts (a), (b), (c). This derivation does not use that the field is zero. So we have to show these facts for $\Pp_R$. A site whose cell lies in the collar $\mathcal C'$ is observed with the precision
+We use the notation of Appendix~II.A of \cite{PartTwo}. The lemma is derived there from three facts (a), (b), (c). This derivation does not use that the field is zero. So we have to show these facts for $\Pp_R$. A site whose cell lies in the collar $\mathcal C'$ is observed with the precision
 \begin{equation}\label{read8:tau}
  \tau=\mathsf t\,\mathsf b_R^2R^{-3},\qquad\text{which is of the order }\ \mathsf t\,(R^3A_R)^{-1}.
 \end{equation}
@@ -676,7 +690,7 @@ We use the notation of the appendix of \cite{PartTwo}. The lemma is derived ther
 \]
 for the law $\Pp'$, first for a field that is $h$ in $\Lambda\setminus Q_D$ and zero elsewhere, where $\Lambda$ is a large cube. For $\Lambda\uparrow\Z^3$ and fixed $R$ the state with this field converges to $\Pp'$ on every finite set: with the field $h$ also in $Q_D$ it is, given the spins outside of $\Lambda$, the model in $\Lambda$ with some boundary values, and Theorem~\ref{ring3:weak} applies to it. Only finitely many spins matter for $D'_Y$. So the bound holds for $\Pp'$, and it holds for all values of the pins.
 
-\emph{2. The field in $Q_D$.} This step is the one of \cite{PartThree}. The data in $A$ are $Y_i=\sqrt\tau\,\sigma_i+g_i$ with independent standard Gaussian $g_i$. The conditional law of the spins under $\Pp_R$, given $Y=y$, is proportional to
+\emph{2. The field in $Q_D$.} This step is the same as in the proof of Lemma~\ref{lem:readingsfield} below. We write it out for the present laws. The data in $A$ are $Y_i=\sqrt\tau\,\sigma_i+g_i$ with independent standard Gaussian $g_i$. The conditional law of the spins under $\Pp_R$, given $Y=y$, is proportional to
 \[
  \Pp'(\sigma)\exp\Big(h\sum_{i\in Q_\ell}\sigma_i+\sqrt\tau\sum_{i\in A}\tilde y_i\sigma_i\Big),\qquad\tilde y_i=y_i+\frac h{\sqrt\tau} .
 \]
@@ -701,7 +715,7 @@ where $C_u'$ depends on the geometry, but not on $\mathsf t$ and $R\ge R(\mathsf
 
 \emph{(b) for integrable functions.} This step in \cite{PartTwo} uses the bounds for the cross ratios in (a), which hold in all fields, and that the couplings are ferromagnetic and between nearest neighbors. It reduces the claim to two increasing functions of the spins on $I$ and on $J$ that do not depend on $f$ and $g$, and that are bounded uniformly in $R$. So nothing changes, also for independent copies.
 
-\emph{(c)} We show that the densities of $Y$ under $\Pp_R$ weighted by functions $f$ of the spins with $|f|\le C$ lie in a compact set of $L^2(\gamma_{\mathsf t})$, where $\gamma_{\mathsf t}$ is the law of the noise. For $\Pp_0$ in place of $\Pp_R$ this follows from Lemma~\ref{read8:kernels}(i) and~(ii) with $K=\mathcal C'$, by item (iv) in the appendix of \cite{PartTwo}, that is, by the proof of \cite[Lemma~15.4]{Huang}.
+\emph{(c)} We show that the densities of $Y$ under $\Pp_R$ weighted by functions $f$ of the spins with $|f|\le C$ lie in a compact set of $L^2(\gamma_{\mathsf t})$, where $\gamma_{\mathsf t}$ is the law of the noise. For $\Pp_0$ in place of $\Pp_R$ this follows from Lemma~\ref{read8:kernels}(i) and~(ii) with $K=\mathcal C'$, by item (iv) in Appendix~II.A of \cite{PartTwo}, that is, by the proof of \cite[Lemma~15.4]{Huang}.
 
 Let $Q$ be a cube that contains all sites whose cells meet the collar, and $Q'$ the cube with the same centre whose radius is larger by two. Let $\Pp_1$ be the law with the density proportional to $\exp(h\sum_{i\in Q'}\sigma_i)$ with respect to $\Pp_0$. Given the spins on $\partial Q'$, the spins in $Q'$ have the same law under $\Pp_R$ and under $\Pp_1$. So by Lemma~\ref{read8:density} the density $r$ of the law of $\sigma_Q$ under $\Pp_R$ with respect to that under $\Pp_1$ lies between $e^{-C}$ and $e^C$. Since $Y$ depends on $\sigma_Q$ and the noise only, the density of $Y$ under $\Pp_R$ weighted by $f$ is the density of $Y$ under $\Pp_0$ weighted by
 \[
@@ -711,7 +725,7 @@ by \eqref{read8:tilt}. For $\Lambda\ge1$ write $f_2=f_3+f_4$ with $f_4=f_2\one\{
 \[
  \E_0\otimes\E_0\Big[f_4\bar f_4'\,e^{\mathsf t\int\phi\phi'}\Big]\le\E_0|f_4|^2\,\Big(\E_0\otimes\E_0\,e^{2\mathsf t\int\phi\phi'}\Big)^{1/2}\le C_{u,\mathsf t}\,\Lambda^{-2}
 \]
-by Lemma~\ref{read8:kernels}(iii). The densities weighted by functions $f_3$ with $|f_3|\le\Lambda$ lie in a compact set that depends on $\Lambda$. So for every $\Lambda$ our set lies in the neighborhood of radius $C\Lambda^{-1}$ of a compact set. Hence its closure is compact. For independent copies the proof is the same: the kernels $L$ and the bounds are multiplied, and for $\Pp_0$ item (iv) in the appendix of \cite{PartTwo} includes copies.
+by Lemma~\ref{read8:kernels}(iii). The densities weighted by functions $f_3$ with $|f_3|\le\Lambda$ lie in a compact set that depends on $\Lambda$. So for every $\Lambda$ our set lies in the neighborhood of radius $C\Lambda^{-1}$ of a compact set. Hence its closure is compact. For independent copies the proof is the same: the kernels $L$ and the bounds are multiplied, and for $\Pp_0$ item (iv) in Appendix~II.A of \cite{PartTwo} includes copies.
 \end{proof}
 
 \section{Clusters on the lattice row}\label{sec:clu}
@@ -917,12 +931,12 @@ Both $v_1$ and $v_2$ are $v$ up to exponentially small errors, and $v$ has energ
 \item \emph{Lemma~II.5.11.} For real $\zeta$ the vector $h_k(\zeta)$ belongs to functionals over the points at distance at most $1+\frac s4$ from a ball $B$, at positive times up to $k+2\le C(1+s)$. So Lemma~\ref{clu:local}(i) with $\theta\le C(1+s)$ and the distance $\frac s2$ gives $\|h_k(\zeta)\|\le C(1+s)^Ce^{-cs}\|w\|\le C'e^{-cs/2}\|w\|$, uniformly in $k+1\le c_2s$, with $c_2$ from \cite{PartTwo}.
 \item \emph{Proposition~II.5.21.} If a square $Z$ occurs for $x$ and not for $x'$, one uses that the mean of $\mathcal J_Db_t$ over the spins on the neighborhood $U$ of $tZ$, given the other spins that occur, is small. These lie in a set $W$ at a distance of at least $ct$. The factor of $b_t$ that belongs to $Z$ is occupied, so its mean under the marginal law of the spins on $U$ is zero up to a small error. There are no pins, so $\mathcal B_d(U)$ is empty, and by Proposition~\ref{good:mixing} the law of the spins on $U$ given those on $W$ has a density $1+O(\epsilon)$ with respect to this marginal law.
 \end{enumerate}
-All other steps of the section use only the limit theory, the results of Sections~3 and~4 of \cite{PartTwo}, and the calculus itself. So its results hold for the theories of the present paper.
+All other steps of the section use only the limit theory, the results of Sections~3 and~4 of \cite{PartTwo}, and the calculus itself. So its results hold for the theory of Theorem~\ref{thm:limit}.
 
 \section{The end of the proof}\label{sec:end}
 \emph{States that do not spread.} Section~II.6.1 describes the fibers of the limit theory at fixed momentum. It uses Lemma~II.4.1, Proposition~II.4.2, the translations, and Lemma~II.3.1, for which we have Lemma~\ref{clu:ql}. The sums there converge also with the smaller rate. Section~II.6 shows that a slow vector is a sum of eigenvectors of $M$. The model enters there through Lemma~II.3.1, Propositions~II.3.4, II.4.2, II.4.3 and~II.4.4, Lemma~II.4.1, Proposition~II.3.3, also for several independent rows, Lemma~II.5.4, and through the translations in the proof of Lemma~II.6.14, which are translations of the lattice or of the limit theory. Lemma~\ref{clu:ql} and Propositions~\ref{clu:products} and~\ref{clu:collars}, and Section~\ref{sec:four}, are the same statements with $C\mathsf p^C$ in place of $Cp$ and with smaller rates. In Section~II.6 the regions consist of at most $\exp(CL^{1/100})$ tiles, where $L$ is the scale, their number is of the same kind, and they are so far from each other that the errors for one region are at most $\exp(-cL^{1/20})$. So a power of the number of tiles does no more harm than the number itself. The proposition on empty collars is used with a number of grids that depends on $\gamma$, as in Section~\ref{sec:five}(e), and for $k$ independent rows with the energy $H_1+\dots+H_k$. This is Corollary~\ref{clu:rows}. Lemma~II.5.4 is used at the scale $L$, with cells of radius at most $\exp(2L^{1/100})$, and in several factors one after the other. The proof in Section~\ref{sec:five}(f) applies with $d_*=\frac12L^{1/4}$, since the number of cubes that cover $U$ is at most $\exp(CL^{1/100})$ and the errors for one cube are at most $\exp(-cL^{1/4})$. In each factor the energy is at most the total energy.
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $\beta\downarrow\beta_c$]
 The following table lists all places in Sections~II.3 to~II.6 of \cite{PartTwo} where the model enters directly. Everything else in these sections is deduced from earlier statements in them, from the representation of the Poincar\'e group, or from the polynomials of Lemma~II.2.3, which do not depend on the model.
 \begin{center}\small
 \begin{tabular}{@{}p{0.5\textwidth}p{0.42\textwidth}@{}}
@@ -941,25 +955,243 @@ Sections II.6.1 and II.6 & this section\\
 \bottomrule
 \end{tabular}
 \end{center}
-So the statements of these sections hold for the theory of Theorem~\ref{thm:main}. By Theorem~II.6.15 every slow vector is a particle state, and by Theorem~II.5.23 $\cH=\operatorname{Ran}\Omega_+=\operatorname{Ran}\Omega_-$. By Corollary~II.5.24 $M$ has no singular continuous spectrum, and by Corollary~II.6.16 the masses of the particles, counted with multiplicity, accumulate only at sums of at least two of them. It remains to consider the gap. By Theorem~\ref{thm:limit} $\cH\ne\C\Omega$, so by completeness there are particles. Let $m_1$ be the infimum of their masses. All masses are at least $m>0$, so a sum of two of them is at least $2m_1>m_1$. Hence the masses do not accumulate at $m_1$, and $m_1$ is the mass of a particle. A state of two or more particles has a mass of at least $2m_1$. So by completeness $M\ge m_1$ on $\cH\ominus\C\Omega$, and $m=m_1$.
+So the statements of these sections hold for the theory of Theorem~\ref{thm:limit}. By Theorem~II.6.15 every slow vector is a particle state, and by Theorem~II.5.23 $\cH=\operatorname{Ran}\Omega_+=\operatorname{Ran}\Omega_-$. By Corollary~II.5.24 $M$ has no singular continuous spectrum, and by Corollary~II.6.16 the masses of the particles, counted with multiplicity, accumulate only at sums of at least two of them. It remains to consider the gap. By Theorem~\ref{thm:limit} $\cH\ne\C\Omega$, so by completeness there are particles. Let $m_1$ be the infimum of their masses. All masses are at least $m>0$, so a sum of two of them is at least $2m_1>m_1$. Hence the masses do not accumulate at $m_1$, and $m_1$ is the mass of a particle. A state of two or more particles has a mass of at least $2m_1$. So by completeness $M\ge m_1$ on $\cH\ominus\C\Omega$, and $m=m_1$.
 \end{proof}
+
+\section{At and above the critical temperature}\label{sec:above}
+The rest of this paper is the proof of Theorem~\ref{thm:main} for the regimes (i) and (ii) in the introduction. It uses nothing from Sections~\ref{sec:ring3} to~\ref{sec:end} and nothing from \cite{PartSeven}.
+
+For the regime (i) with $u=0$ the theorem is Theorem~II.1.1 with Corollary~II.6.16 of \cite{PartTwo}. The proof there uses the lattice in two ways: spins in far regions are almost independent, uniformly in all further spins that are held fixed, and a bounded part of a row influences distant spins only through finitely many readings of the field. The first statement holds in regime (i) for every $u$ with the proof given there. At the critical temperature we replace it by Lemma~\ref{lem:planes}. The second one needs a new proof whenever there is a field (Section~\ref{sec:readingsfield}).
+
+\paragraph{Fixed spins at the critical temperature.} Let $\beta=\beta_c$ and $h>0$. Hold a small fraction of the spins fixed at $-1$ in a large region. We expect that they can be chosen such that they compensate the field, that the rest of the region then looks critical, and that its correlations decay
+like a power of the distance. So we do not expect the uniform statement of \cite{PartTwo} to hold. But the proof in \cite{PartTwo} holds spins fixed in one or two rows only, that is, near one or two planes of space-time. Away from the planes the field acts and correlations decay
+exponentially. Near the planes the fixed spins may have any effect they like, but a signal that stays there for the distance $Kw$ within the height $w$ has to pass through about $Kw^2$ patches, and each patch receives at most $(Kw)^{-1-\epsilon}$ of it. This is the bound for
+the critical model without a field, which is the worst case by the inequality of Ding, Song and Sun \cite{DSS}. The sum is small for large $K$. So the signal is lost after a finite distance (Lemma~\ref{lem:planes}).
+The condition is that the critical pair function decays faster than the inverse distance. It fails for the massless free field, whose pair function decays like the inverse distance.
+
+\paragraph{Prior work on the critical temperature.} In \cite{Goel211} the particles with masses below $2m$ and their scattering states were constructed in both regimes. For the planar model at the critical temperature in a field, Zamolodchikov found the masses and the
+scattering matrix of an integrable theory with eight particles \cite{Zamolodchikov}. There Camia, Garban and Newman constructed the scaling limit \cite{CGN}, and Camia, Jiang and Newman proved that it has a mass gap \cite{CJN}. Jiang and Klausen proved that the masses below twice the gap that the
+spin field sees are isolated \cite{JK}. The integrable theory has conserved currents. In three dimensions no such currents are known, and we use none.
+
+\paragraph{Notation.} From here on $R$ and $S$ are those of the regimes (i) and (ii). In Section~\ref{sec:planes} and in the table of Section~\ref{sec:proof} lengths are in units of $R$ lattice steps, except in $A_r$. In Section~\ref{sec:readingsfield} and in (B) of Section~\ref{sec:proof} distances between sites and sizes of cubes are in lattice steps, and only the collar and the function $\phi$ are those of Section~II.2 in units of $R$. In Section~\ref{sec:planes} $|x|$ is the Euclidean norm and distances are Euclidean. In the other two sections cubes and distances belong to the maximum norm, as in \cite{PartTwo}, if we do not say something else.
+
+The letters of Sections~\ref{sec:ring3} to~\ref{sec:end} are defined anew. The words \emph{pin} (a spin that is held fixed), \emph{row} (all sites with a given time coordinate) and \emph{cross ratio} (the quotient of the probabilities for two pairs of assignments, as in Section~\ref{good:setting}) keep their meaning. In Section~\ref{sec:planes} a \emph{patch} is a set of sites in a cube of side one, $N$ is a set of pins and not $N(\beta)$, $p$ is a number of patches and not the exponent in \eqref{ring3:powers} (which is written $1+\epsilon$ in (a) below), and $D(F,B)$, $M(r)$ and $K$ are defined in the proof of Lemma~\ref{lem:planes}. There (i) and (ii) also number two kinds of cubes. In Section~\ref{sec:readingsfield} a patch is a cube $Q_\ell$, and $N$ is an exponent.
+
+\section{Mixing with pins near a few planes}\label{sec:planes}
+
+Let $\beta=\beta_c$ and let the field be $h=u/S$ with $u\ne0$ fixed, as in regime (ii). Constants do not depend on $R$. For arbitrary pins we do not expect exponential decay at the critical temperature,
+since pins with the sign opposite to that of $u$ should be able to cancel the field in a large region. But the pins that we need lie near a few planes. There they cannot make the system critical, because a layer of finite thickness around a plane has too little room. The exponent of the critical pair function decides this.
+
+\begin{lemma}[Pins near planes]\label{lem:planes}
+Let $k\ge1$ and $b\ge0$. There are $\nu,C,R_0,d_0>0$, which depend on $u,k,b$ only, such that the following holds for $R\ge R_0$ and $d\ge d_0$. Let $\mathcal T\subset\R^3$ be the set of the points at distance at most $b$ from the union of $k$ planes, in any position. Let $U,V,N$ be pairwise disjoint sets of sites, $N\subset\mathcal T$, let $U$ be covered by $p$ patches, and let $V$ have distance at least $d$ from $U$. If $p\ge2$, let also $U\subset\mathcal T$. Then for all assignments $\mathsf u,\mathsf v,\mathsf n$ on $U,V,N$
+\[
+ \left|\log\frac{\Pp(\mathsf u,\mathsf v\mid\mathsf n)}{\Pp(\mathsf u\mid\mathsf n)\,\Pp(\mathsf v\mid\mathsf n)}\right|\le C\,p\,e^{-\nu d}.
+\]
+For infinite $V$ or $N$ the same bound holds for almost every $\mathsf n$ and the density of the conditional law on $U\cup V$ with respect to the product of its marginals.
+\end{lemma}
+
+There is no condition on $V$. The rate $\nu$ may be smaller than the mass $m$ of the theory.
+
+\paragraph{Inputs.} Let $A_r$ be the mean of the critical pair function over the cube of radius $r$ lattice steps.
+\begin{enumerate}
+\item[(a)] \cite[(7.1)]{Huang} There is $\epsilon>0$ with $A_L/A_r\le C(r/L)^{1+\epsilon}$ for $1\le r\le L$.
+\item[(b)] \cite[Corollary~14.10]{Huang} Let $B,B'$ be disjoint, each in a cube of side one, at distance $s\ge s_0$. For all fields and all pins at further sites the logarithms of the cross ratios of $B$ and $B'$ are at most $CA_{sR}/A_R\le Cs^{-1-\epsilon}$. If $B$ lies in a cube of side one and has distance at least $\frac12$ from a set $D$ of any size, they are at most $C$, again for all fields and pins.
+\item[(c)] \cite[Theorem~3.1]{Goel211} There is $\nu_0>0$ with the following property for $s\ge s_0$ and $R\ge R_0$. Without pins, for events $\mathcal A$ on a cube $B$ of side one and $\mathcal D$ on sites at distance at least $s$ from $B$, $\Pp(\mathcal A\cap\mathcal D)=\Pp(\mathcal A)\Pp(\mathcal D)\,e^{\theta}$ with $|\theta|\le Ce^{-\nu_0s}$.
+\end{enumerate}
+The homogeneous field on the whole lattice is a limit of fields of finite support, since the state is unique. So (b) holds for it.
+
+\begin{proof}
+It suffices to consider finite sets and $u>0$. We fix the assignment on $N$ and write $\Pp_N,\E_N,\Cov_N$ for the conditional law. This is a ferromagnetic Ising model with a field on the remaining sites. For an increasing function $F$ and a set $B$ of sites off its support let
+\[
+ D(F,B)=\E_N[F\mid B+]-\E_N[F\mid B-]\ge0 ,
+\]
+where $B\pm$ fixes all spins of $B\setminus N$ to $\pm1$. This number increases if $B$ becomes larger. If $B\subset N$, it is zero.
+
+\emph{1. Cutting along a surface.} Let $B$ lie in a cube of side one. Let $\Sigma$ be a set of sites that separates $B$ from the support of $F$ on the lattice, at distance at least $\frac12$ from $B$. Cover $\Sigma$ by cubes $b_1,\dots,b_M$ of side one that do not meet the support of $F$ and have distance at least $\frac12$ from $B$. For each $j$ let $\kappa_j$ be a number such that
+\begin{equation}\label{eq:kappa}
+ \big|\Pp_N(B\pm\mid\sigma_{b_1\cup\dots\cup b_j})-\Pp_N(B\pm\mid\sigma_{b_1\cup\dots\cup b_{j-1}})\big|\le\kappa_j\,\Pp_N(B\pm)
+\end{equation}
+almost surely. We claim that
+\begin{equation}\label{eq:cut}
+ D(F,B)\le2\sum_{j=1}^M\kappa_j\,D(F,b_j) .
+\end{equation}
+Put $W^e=e\,\one_{Be}/\Pp_N(Be)$ for $e=\pm1$. Then $D(F,B)=\sum_e\Cov_N(F,W^e)$. Reveal the spins on $b_1,\dots,b_M$ one cube after the other, and let $\Delta_jF$, $\Delta_jW^e$ be the increments of the conditional means. Given the spins on all $b_j$ and on $N$, the spins on $B$ are independent of $F$.
+(If $b_j$ contains sites on both sides of $\Sigma$, this is still true.) So $\Cov_N(F,W^e)=\sum_j\E_N[\Delta_jF\,\Delta_jW^e]$, and $|\Delta_jW^e|\le\kappa_j$ by \eqref{eq:kappa}. The cubes may overlap, so let $T_j=b_j\setminus(N\cup b_1\cup\dots\cup b_{j-1})$ be the set of the sites that are new in the $j$th step. The conditional mean of $F$ is increasing in the revealed spins. So
+$|\Delta_jF|$ is at most the difference of its values for $T_j+$ and $T_j-$, given the earlier cubes. The mean of this difference is at most $D(F,T_j)$: the function $\E_N[F\mid T_j+,\sigma_{b_1\cup\dots\cup b_{j-1}}]$ is increasing in the earlier spins, and conditioning on $T_j+$ raises their law. So its mean is at most $\E_N[F\mid T_j+]$. For $T_j-$ the inequalities are reversed. This is \cite[(3.1)]{Goel211}. Since $T_j\subset b_j$, we have $D(F,T_j)\le D(F,b_j)$. This proves \eqref{eq:cut}.
+
+\emph{2. The numbers $\kappa_j$.} Let $s_j$ be the distance of $B$ and $b_j$. By (b), with $N$ and the earlier cubes as pins, $\Pp_N(B\pm\mid\sigma_{b_1\cup\dots\cup b_j})$ and $\Pp_N(B\pm\mid\sigma_{b_1\cup\dots\cup b_{j-1}})$ have a quotient between $e^{-Cs_j^{-1-\epsilon}}$ and $e^{Cs_j^{-1-\epsilon}}$, if $s_j\ge s_0$. By the second part of (b) the last probability is at most $C\,\Pp_N(B\pm)$. So \eqref{eq:kappa} holds with
+\begin{equation}\label{eq:kappacrit}
+ \kappa_j=C\,s_j^{-1-\epsilon},
+\end{equation}
+and for $s_j<s_0$ with a constant. If all $b_j$ and $N$ have distance at least $s$ from $B$, then by (c) each of these conditional probabilities is $\Pp(B\pm)$ times a factor between $e^{-2Ce^{-\nu_0s}}$ and $e^{2Ce^{-\nu_0s}}$, where $\Pp$ is the law without pins. So in this case
+\begin{equation}\label{eq:kappafield}
+ \kappa_j=C\,e^{-\nu_0s}
+\end{equation}
+is allowed for every $j$.
+
+\emph{3. Two kinds of cubes.} Fix an increasing function $F$ with support $V$, and let $M(r)$ be the supremum of $D(F,B)$ over all cubes $B$ of side one with distance at least $r$ from $V$. Let $w\ge w_0$ and $K\ge4$ be numbers that we choose later, where $w_0$ is large depending on $b$ and on the constants in (a) to (c), and let $\operatorname{dist}(x,\mathcal T)$ be the Euclidean distance.
+
+\emph{(i) Let $B$ have distance at least $w$ from $\mathcal T$ and at least $w$ from $V$.} Take for $\Sigma$ the sites at distance between $\frac12w$ and $\frac12w+1$ from the centre of $B$. They are covered by at most $Cw^2$ cubes, and these cubes and $N$ have distance at least $\frac14w$ from $B$. With \eqref{eq:kappafield} for $s=\frac14w$, \eqref{eq:cut} gives
+\begin{equation}\label{eq:far}
+ D(F,B)\le Cw^2e^{-\nu_0w/4}\max_jD(F,b_j) .
+\end{equation}
+
+\emph{(ii) Let $B$ have distance less than $w$ from $\mathcal T$ and at least $2Kw$ from $V$.} Let $x_0$ be the centre of $B$, and let $G$ be the set of all $x$ with $|x-x_0|<Kw$ and $\operatorname{dist}(x,\mathcal T)<3w$. It contains $B$. Let $\Sigma$ consist of the sites outside of $G$ that have a neighbour in $G$. It separates $B$ from $V$. We cover it by cubes of side one of two kinds.
+
+\emph{Sides.} These cubes meet the sphere $|x-x_0|=Kw$ in points with $\operatorname{dist}(x,\mathcal T)\le3w+C$. Such a point has distance at most $C_bw$ from one of the $k$ planes. The part of a sphere of radius $Kw$ between two parallel planes at distance $2C_bw$ is a zone. Its area is at most $2\pi Kw\cdot2C_bw$, wherever the planes are, also if they touch the sphere. So there are at most $CkKw^2$ cubes, and by \eqref{eq:kappacrit} their numbers are $\kappa_j\le C(Kw)^{-1-\epsilon}$.
+
+\emph{Top and bottom.} These cubes contain points with $\operatorname{dist}(x,\mathcal T)\ge3w-C$ and $|x-x_0|\le Kw+C$. The surface $\operatorname{dist}(x,\mathcal T)=3w$ consists of pieces of at most $2k$ planes. So there are at most $CkK^2w^2$ cubes. Their distances from $B$ are at least $w$, and $\kappa_j\le C$. They have distance at least $w$ from $\mathcal T$ and from $V$. So \eqref{eq:far} holds for them.
+
+In \eqref{eq:far} all $b_j$ have distance at most $w$ from $B$. So \eqref{eq:cut} gives in both cases, for $r\ge2Kw+\frac12$,
+\[
+ M(r)\le C\big[kK^{-\epsilon}w^{1-\epsilon}+(1+kK^2w^2)\,w^2e^{-\nu_0w/4}\big]\,M(r-2Kw) ,
+\]
+where $C$ does not depend on $K$, $w$ and $k$. Let $K=w^{2/\epsilon}$. Then the first term is $kw^{-1-\epsilon}$, and the second one is a power of $w$ times $e^{-\nu_0w/4}$. Choose $w$ so large that the right side is at most $\frac12M(r-2Kw)$. From now on $w$ and $K$ are fixed. They depend on $u,k,b$ only. If $M(r)\le C_1$ for $r\ge\frac12$, we iterate as long as $r\ge2Kw+\frac12$ and get
+\begin{equation}\label{eq:Mdecay}
+ M(r)\le4C_1e^{-\nu r}\quad(r\ge\tfrac12),\qquad\nu=\frac{\log2}{2Kw}.
+\end{equation}
+
+\emph{4. Cross ratios.} Let $V$ be a finite set and $F=e\,\one_{Ve}/\Pp_N(Ve)$. By the second part of (b) $D(F,B)\le C_1$ for every cube $B$ of side one with distance at least $\frac12$ from $V$, however large $V$ is. So \eqref{eq:Mdecay} holds. It says that the quotients
+\[
+ \frac{\Pp_N(Ve\mid B+)}{\Pp_N(Ve)}\qquad\text{and}\qquad\frac{\Pp_N(Ve\mid B-)}{\Pp_N(Ve)}\qquad(e=\pm1)
+\]
+differ by at most $4C_1e^{-\nu r}$, if $B$ and $V$ have distance at least $r$. The number $1$ lies between them, by association. So for $r\ge d_0$ the logarithm of the cross ratio of the constant assignments on $B$ and $V$ under $\Pp_N$ is at most $Ce^{-\nu r}$. By the first part of the proof of \cite[Lemma~14.5]{Huang} this is the maximum of the absolute values of the logarithms of all cross ratios of $B$ and $V$, for the given field and the given pins.
+
+\emph{5. From cubes to patches.} Let $U$ lie in one cube $B$ of side one and have distance at least $d$ from $V$. Then $B$ has distance at least $d-\sqrt3$ from $V$. By step 4 the density of the joint law of the spins on $B\setminus N$ and $V$ under $\Pp_N$, with respect to the product of its marginals, lies between $e^{-Ce^{-\nu d}}$ and $e^{Ce^{-\nu d}}$ with a larger $C$. Sum over the spins in $B\setminus(N\cup U)$. So the same holds for $U$ and $V$, and the logarithms of their cross ratios are at most $4Ce^{-\nu d}$.
+
+Now let $U$ be covered by $p\ge2$ patches. We may assume that they are disjoint parts of $U$. Change the assignment on $U$ patch by patch, with the other patches pinned. These lie in $\mathcal T$, so the result for one patch holds with $N$ and these patches as pins. The logarithms add. So all logarithms of cross ratios of $U$ and $V$ given $\mathsf n$ are at most $Cpe^{-\nu d}$. Clear the denominators and sum over the second pair of assignments. For infinite sets use martingale convergence.
+\end{proof}
+
+\begin{remark}
+\emph{What decides.} The sides contribute $K^{-\epsilon}w^{1-\epsilon}$. This is small for large $K$ because the critical pair function decays faster than the inverse distance. Below the critical temperature, where the first part of this paper uses another method, we expect the lemma to fail for some fields: a layer of negative pins at a wall may bring the neighborhood of the wall to a critical point of a two-dimensional system, and there (b) would fail.
+\end{remark}
+
+\section{Finite readings in a magnetic field}\label{sec:readingsfield}
+
+Lemma~II.2.4 of \cite{PartTwo} is proved there without a field. The field $h=u/S$ acts everywhere, also inside the region that is observed, and \cite[Lemma~2.4]{Therm} allows fields outside of a cube only. We remove the field inside by a shift of the data. We use the notation of Section~II.2 and of Appendix~II.A of \cite{PartTwo}. The letters (a), (b), (c) refer to the three facts in that appendix.
+
+Let $\Pp_h$ be the bulk law with the field $h=u/S$ and $\Pp_0$ the one without a field, at the same $\beta$, in regime (i) or (ii). In regime (ii) $\beta=\beta_c$. Let $\chi_R=S^2/R^3$. So $\chi_R$ is of the order $U_R$, the sum of the critical pair function over the cube of radius $R$ lattice steps. By \cite[Corollary~1.3]{DSS} the covariance of two spins is in every field at most the one without a field. Hence for every cube $Q$ of side at most $aR$ lattice steps, and for all further fields and pins,
+\begin{equation}\label{eq:varfield}
+ h^2\Var\Big(\sum_{i\in Q}\sigma_i\Big)\le C_a\,u^2 .
+\end{equation}
+The logarithm of the moment generating function of $h\sum_Q\sigma_i$ has the variance in a further field as its second derivative. So for all $q\ge1$
+\begin{equation}\label{eq:tiltmoment}
+ \E\big[e^{qh\sum_Q\sigma_i}\big]\le e^{C_aq^2u^2}\,\big(\E\,e^{h\sum_Q\sigma_i}\big)^q .
+\end{equation}
+
+\begin{lemma}\label{lem:readingsfield}
+Lemma~II.2.4 of \cite{PartTwo} holds for the laws $\Pp_h$ in both regimes, with $R_0$, the reading and the threshold for $\mathsf t$ depending on $u$ too.
+\end{lemma}
+\begin{proof}
+The derivation of the lemma from the three facts (a), (b) and (c) in \cite[Appendix~II.A]{PartTwo} does not use that the field is zero. So we have to show these facts for $\Pp_h$.
+
+\emph{(a)} The numbers $\Gamma(U,V)$ in the proof are maxima over all fields. So nothing changes.
+
+\emph{(b)} The step from bounded increasing functions to integrable ones uses bounds for cross ratios, which hold in all fields, and that the couplings are ferromagnetic and between nearest neighbors. So let $f$ and $g$ be bounded and increasing. The proof for zero field reduces the claim to one patch: we need a bound for the mean of $D_Y(f,Q_\ell)$, where $Q_\ell\subset Q_D$ are cubes with the same centre and $D\le c_1R$, all sites of $A=Q_D\setminus Q_\ell$ are observed, and $Y$ stands for these data. There may be further data and earlier pins outside of $Q_D$. This reduction uses \cite[(15.2)]{Huang}, which holds with fields of finite support. For our fields truncate outside of a large cube and let the cube grow. The constants do not depend on the support, and the state is unique, also for inhomogeneous fields \cite[Section~2]{Goel211}. Every site of $A$ is observed with the same precision
+$\tau=\mathsf t/\chi_R$. So $Y_i=\sqrt\tau\,\sigma_i+g_i$ with independent standard Gaussian $g_i$.
+
+Let $\Pp'$ be the law with the field $h$ outside of $Q_D$ and without a field in $Q_D$. We mark by $h$ and by a prime what belongs to $\Pp_h$ and to $\Pp'$. The conditional law of the spins under $\Pp_h$, given $Y=y$, is proportional to
+\[
+ \Pp'(\sigma)\exp\Big(h\sum_{i\in Q_\ell}\sigma_i+\sqrt\tau\sum_{i\in A}\tilde y_i\sigma_i\Big),\qquad\tilde y_i=y_i+\frac h{\sqrt\tau} .
+\]
+In $D_Y(f,Q_\ell)$ the spins in $Q_\ell$ are fixed, and the field there does not matter. So $D^h_y(f,Q_\ell)=D'_{\tilde y}(f,Q_\ell)$ for all $y$. Now we compare the joint law of \emph{all} spins, of the shifted data $\tilde Y$ in $A$ and of the further data outside of $Q_D$ under $\Pp_h$ with the joint law of all spins, of $Y$ and of the further data under $\Pp'$. The further data are the same functions of the spins outside of $Q_D$ and of independent noise under both laws, and the earlier pins are values of such spins. So they do not enter the density. Let $\varphi$ be the standard Gaussian density. Since $\varphi(x-c)=\varphi(x)e^{cx-c^2/2}$, the density of the first joint law with respect to the second one is, at a point with $Y_i=\sqrt\tau\sigma_i+g_i$, $i\in A$,
+\[
+ \rho=\frac{e^{h\sum_{Q_D}\sigma_i}}{\E'\,e^{h\sum_{Q_D}\sigma_i}}\prod_{i\in A}\exp\Big(\frac h{\sqrt\tau}g_i-\frac{h^2}{2\tau}\Big).
+\]
+Here the terms $-h\sigma_i$, $i\in A$, that come from the shift are cancelled by those of $(h/\sqrt\tau)Y_i$. So $\rho$ is a product of two independent factors. By \eqref{eq:tiltmoment} the second moment of the first one is at most $e^{Cu^2}$. That of the second one is $e^{|A|h^2/\tau}$, and
+$|A|h^2/\tau\le CR^3\cdot\frac{u^2}{S^2}\cdot\frac{\chi_R}{\mathsf t}=Cu^2/\mathsf t$. Hence $\E'\rho^2\le C_u$ for $\mathsf t\ge1$. Since $0\le D'\le2\|f\|_\infty$, the Cauchy--Schwarz inequality and \cite[Lemma~2.4]{Therm}, for the law $\Pp'$ with any given values of the earlier pins, give
+\[
+ \E_hD^h_Y(f,Q_\ell)=\E'\big[\rho\,D'_Y(f,Q_\ell)\big]\le C_u^{1/2}\big(2\|f\|_\infty\,\E'D'_Y(f,Q_\ell)\big)^{1/2}\le C_{u,N}\Big(\frac\ell D\Big)^{N/2}\|f\|_\infty .
+\]
+With $N=8$ this is the bound with the exponent $4$ that the proof for zero field uses. In the choice of $c_1$ the number $c_4$ of that proof is replaced by $c_8$. The rest of (b) is unchanged.
+In regime (ii) we use that \cite[Lemma~2.4]{Therm} allows all couplings between $\beta$ and $\beta_c$ in $Q_D$, so also $\beta_c$ itself. There the hypothesis on the pair function holds trivially.
+
+\emph{(c)} We show that the densities of $Y$ under $\Pp_h$ weighted by functions $f$ with $|f|\le C$ lie in a compact set of $L^2(\gamma_{\mathsf t})$. For $\Pp_0$ this is known, in regime (i) by \cite[Appendix~II.A]{PartTwo} and in regime (ii) by \cite[Lemma~15.4]{Huang}, together with the bound
+\begin{equation}\label{eq:overlap}
+ \sup_{R\ge R(\mathsf t)}\E_0\otimes\E_0\exp\Big(2\mathsf t\int_{\mathcal C'}\phi\,\phi'\Big)<\infty
+\end{equation}
+for the step fields $\phi,\phi'$ of two independent copies. Indeed the $j$th term of the exponential series is $\frac{(2\mathsf t)^j}{j!}\|F_{R,j}\|_2^2\le\frac{(2\mathsf t)^j}{j!}C^{2j}j^{jp_+/3}$ with $p_+<\frac32$, in the notation of item (iv) of Appendix~II.A of \cite{PartTwo}.
+
+Let $Q$ be a cube that contains the cells that meet the collar, and let $Q'$ be a larger cube, both with sides that are fixed multiples of $R$ lattice steps, such that $Q$ has distance at least $R$ lattice steps from the complement of $Q'$. Let $\Pp_1$ be the law with the field $h$ in $Q'$ and no field outside. Given the spins in the layer of the sites next to $Q'$, the law of the spins in $Q$ is the same under $\Pp_h$ and under $\Pp_1$. The logarithms of the cross ratios of $Q$ and this layer are at most $C$. So the density $r$ of the law of $\sigma_Q$ under $\Pp_h$ with respect to that under $\Pp_1$ lies between $e^{-C}$ and $e^C$.
+Since $Y$ depends on $\sigma_Q$ and the noise only, the density of $Y$ under $\Pp_h$ weighted by $f$ is the density of $Y$ under $\Pp_0$ weighted by
+\[
+ f_2=\E_h[f\mid\sigma_Q]\;r\;\frac{e^{h\sum_{Q'}\sigma_i}}{\E_0\,e^{h\sum_{Q'}\sigma_i}},\qquad\E_0|f_2|^4\le C_u ,
+\]
+by \eqref{eq:tiltmoment}. For $\Lambda\ge1$ write $f_2=f_3+f_4$ with $f_4=f_2\one\{|f_2|>\Lambda\}$. Then $\E_0|f_4|^2\le C_u\Lambda^{-2}$. If $L(\sigma,Y)$ is the density of the law of $Y$ given $\sigma$ with respect to $\gamma_{\mathsf t}$, then $\int L(\sigma,Y)L(\sigma',Y)\,d\gamma_{\mathsf t}(Y)=\exp(\mathsf t\int_{\mathcal C'}\phi\phi')$. Hence the square of the norm in $L^2(\gamma_{\mathsf t})$ of the density weighted by $f_4$ is
+\[
+ \E_0\otimes\E_0\Big[f_4\bar f_4'\,e^{\mathsf t\int\phi\phi'}\Big]\le\E_0|f_4|^2\,\Big(\E_0\otimes\E_0\,e^{2\mathsf t\int\phi\phi'}\Big)^{1/2}\le C_{u,\mathsf t}\,\Lambda^{-2} .
+\]
+The densities weighted by $f_3$, $|f_3|\le\Lambda$, lie in the multiple $\Lambda/C$ of the compact set for $\Pp_0$, for all $R\ge R(\mathsf t)$. So for every $\Lambda$ our set lies in the neighborhood of radius $C_{u,\mathsf t}^{1/2}\Lambda^{-1}$ of a compact set. Hence its closure is compact. For independent copies the proof is the same.
+\end{proof}
+
+\section{Proof of completeness at and above the critical temperature}\label{sec:proof}
+We follow \cite{PartTwo} and say what changes.
+
+\paragraph{What the proof uses.} Sections II.3 to II.6 of \cite{PartTwo} use the lattice model through the following statements only.
+\begin{enumerate}
+\item[(A)] The limit exists, is Euclidean invariant and reflection positive, has a unique vacuum and the gap $m>0$, and the variance of a smeared field is at most a constant times the square of the $L^2$ norm of the test. This is \cite[Theorem~2.1]{Goel211} in both regimes. The bound of the variance holds also for the fields on the lattice, uniformly in $R$ \cite[Section~2.1]{Goel211}.
+\item[(B)] For every $\gamma<m$ and large $R$ all positive energies of the infinite row are at least $\gamma$.
+\item[(C)] Mixing with pinned spins, Lemma~II.2.1, and its consequence for conditional expectations, Lemma~II.2.2.
+\item[(D)] Finite readings, Lemma~II.2.4.
+\item[(E)] Polynomials of the transfer operator, Lemma~II.2.3. This lemma does not depend on the model.
+\item[(F)] The rows of the lattice form a stationary reversible Markov chain with a positive transfer operator \cite[Section~4.1]{Goel211}, \cite[Appendix~II.B]{PartTwo}, and the law is invariant under the translations and reflections of the lattice. This is so for couplings between nearest neighbors in every homogeneous field, since the state is unique in both regimes \cite[Section~2]{Goel211}.
+\end{enumerate}
+The symmetry $\sigma\mapsto-\sigma$ is not used. The mean of the field is not zero now. It enters at one place, the proof of Lemma~II.4.1, where second moments of smeared fields are used. By \cite[(2.4)]{Goel211} the mean of a spin has an absolute value of at most $CS/R^3$, so the integral of a function $f$ against the step field, which is $R^3S^{-1}\sigma_i$ on the cube of side $1/R$ about $i/R$, has a mean whose absolute value is at most $C\|f\|_1$. For $f$ with support in a fixed bounded set the second moments are therefore at most $C\|f\|_2^2$ like the variances. The products of functions of separate regions are compared by densities of their laws, and there the mean plays no role.
+
+\emph{(B).} Let $\gamma<\nu<m$. By \cite[Theorem~3.1]{Goel211}, which holds in both regimes and for \emph{every} rate $\nu<m$, there is $R_0(\nu)$ such that $\Cov_R(\sigma_i,\sigma_j)\le C_\nu e^{-\nu|i-j|/R}$ for $R\ge R_0(\nu)$ and large $|i-j|/R$. Let $f$ be a real function of finitely many spins of the row with mean zero. There are numbers $a_i\ge0$, zero for all but finitely many $i$, such that $\sum_ia_i\sigma_i+f$ and $\sum_ia_i\sigma_i-f$ are increasing. By association $|\langle f,e^{-tH_R}f\rangle|\le\sum_{i,j}a_ia_j\Cov_R(\sigma_{(0,i)},\sigma_{(tR,j)})\le C_fe^{-\nu t}$ for large $t\in R^{-1}\Z$, where $e^{-H_R/R}$ is the transfer operator of the infinite row, and $R_0(\nu)$ does not depend on $f$. So the spectral measure of $f$ has no mass in $[0,\nu)$. These functions are dense in the functions of mean zero.
+
+\emph{(D)} is Lemma~\ref{lem:readingsfield}.
+
+\emph{(C) in regime (i).} The proof of Lemma~II.2.1 in \cite[Appendix~II.B]{PartTwo} bounds the cross ratios by their maximum over all fields and pins, which by \cite[Lemma~14.5]{Huang} belongs to the model without fields and pins. So the lemma holds for all $u$ and all pins, for every rate below the gap of the theory without a field.
+
+\emph{(C) in regime (ii).} We use Lemma~\ref{lem:planes} for $k=2$ and $b=2$. The following list contains all places in Sections~II.3 to~II.6 of \cite{PartTwo} that use Lemma~II.2.1. In Section~II.2 the lemma is used for the gap, which is (B) now, and for Lemma~II.2.2, see the table. A patch of \cite{PartTwo} is a cube of radius one. It is covered by at most $27$ patches in the sense of Lemma~\ref{lem:planes}, and Euclidean distances are at least those in the maximum norm. This changes the constant only, since all sets $U$ in the table lie near the planes. A \emph{slab} is a set of points at distance at most two from a plane.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+Place in \cite{PartTwo} & Pinned spins & The set $U$ of $p$ patches\\
+\midrule
+Lemmas~II.2.2 and~II.3.1, equation~(II.3.1) & in the row at time $0$ & in this row, or in the row at a time $t\ge0$\\
+Lemma~II.3.2, densities $g_A$ & in the rows at the times $0$ and $T$ & in the same two rows\\
+Lemma~II.3.2, density $\alpha_\xi$ & none & in the row at time $0$\\
+Proposition~II.3.4 & in the row at time $0$ & in the row at a time $t\ge0$\\
+The map $\mathcal J$ before Proposition~II.4.3, and the grids in Section~II.5 & none & in the row at time $0$\\
+Propositions~II.4.2 and~II.4.3 & in the row at time $0$ & at times between $0$ and $3$\\
+Proposition~II.4.4 & in the row at time $0$ & in the row at a time $\zeta+\frac s2$, $\zeta\ge0$\\
+Section~II.5, small motions and smooth vectors & in the row at time $0$ & in a slab about a plane, also a tilted one\\
+Lemma~II.5.4 & in the row at time $0$ & in this row\\
+Proof of Proposition~II.5.21 & none & in the row at time $0$\\
+Lemma~II.5.11 & in the row at time $0$ & at times between $k+\frac12$ and $k+\frac32$, $k\ge0$, turned about $0$ by a small angle\\
+Lemma~II.5.10 & in the row at time $0$ & at times below a number $b_{\mathsf A}$ that depends on a fixed functional $\mathsf A$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If a set $U$ consists of several patches, all but one of them are pinned in the proof of Lemma~\ref{lem:planes}. In each line but the last one these patches and the pinned spins lie in the union of two slabs. In the last line we take $b=b_{\mathsf A}$ in Lemma~\ref{lem:planes}. The rate then depends on $\mathsf A$, but only a limit is needed there, for each $\mathsf A$ separately. The constants of Lemma~\ref{lem:planes} do not depend on the positions of the planes, in particular not on the times $T$, $t$, $\zeta$ and $k$.
+
+\emph{The rate.} In regime (ii) Lemma~\ref{lem:planes} gives a rate $\nu>0$ that may be much smaller than $m$. In regime (i) with $u\ne0$ the gap without a field may be smaller than $m$ too. In \cite{PartTwo} the rate $\nu$ enters only in errors that are exponentially small in a distance. The distances are powers of the relevant scale, and the conditions on them have the form ``large enough, depending on $\nu$''.
+The number of clusters is bounded with (B): $n_0+1$ separated excitations have an energy of at least $(n_0+1)\gamma$, up to such errors, with $\gamma$ close to $m$. In Proposition~II.3.4 two rates $\nu<\nu'$ occur. There $\nu'$ is the rate of Lemma~\ref{lem:planes}, or in regime (i) any rate below the gap without a field, and $\nu$ any smaller number.
+
+So Sections II.3 to II.6 of \cite{PartTwo} hold in both regimes. This proves Theorem~\ref{thm:main} in the regimes (i) and (ii), as there. For $u=0$ in (i) it is the theorem of \cite{PartTwo}. The statement on the accumulation of the masses is Corollary~II.6.16. The gap $m$ is the mass of a particle by \cite[Theorem~1.1]{Goel211}. \qed
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
+\bibitem{Caselle} M. Caselle, M. Hasenbusch, P. Provero and K. Zarembo, \emph{Bound states and glueballs in three-dimensional Ising systems}, Nuclear Phys. B \textbf{623} (2002), 474--492.
+\bibitem{CGN} F. Camia, C. Garban and C.~M. Newman, \emph{Planar Ising magnetization field II. Properties of the critical and near-critical scaling limits}, arXiv:1307.3926.
+\bibitem{CJN} F. Camia, J. Jiang and C.~M. Newman, \emph{Exponential decay for the near-critical scaling limit of the planar Ising model}, arXiv:1707.02668.
+\bibitem{DSS} J. Ding, J. Song and R. Sun, \emph{A new correlation inequality for Ising models with external fields}, Probab. Theory Related Fields \textbf{186} (2023), 477--492.
 \bibitem{Goel211} D. Goel, \emph{Stable Particles and Scattering States Proven in the 3D Ising Scaling Limit}, Zenodo, \href{https://doi.org/10.5281/zenodo.25438636}{doi:10.5281/zenodo.25438636} (2026).
-\bibitem{PartOne} D. Goel, \emph{Particles Account for Every State Below the Three-Particle Threshold in 3D Ising Field Theory}, Zenodo, \href{https://doi.org/10.5281/zenodo.25594796}{doi:10.5281/zenodo.25594796} (2026).
-\bibitem{PartTwo} D. Goel, \emph{Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory}, Zenodo, \href{https://doi.org/10.5281/zenodo.25599031}{doi:10.5281/zenodo.25599031} (2026).
-\bibitem{PartThree} D. Goel, \emph{Particles Account for Every State of 3D Ising Field Theory at the Critical Temperature in a Magnetic Field}, Zenodo, \href{https://doi.org/10.5281/zenodo.25599234}{doi:10.5281/zenodo.25599234} (2026).
-\bibitem{PartSeven} D. Goel, \emph{Particles Account for Every State of 2D Ising and $\phi^4$ Field Theories in a Magnetic Field at Every Temperature}, Zenodo, \href{https://doi.org/10.5281/zenodo.25604528}{doi:10.5281/zenodo.25604528} (2026).
-\bibitem{Ordered} D. Goel, \emph{The Spontaneous Magnetization of the 3D Ising Model Vanishes with Exponent $\Delta/(3-E)$}, version 5, Zenodo, \href{https://doi.org/10.5281/zenodo.25549398}{doi:10.5281/zenodo.25549398} (2026).
 \bibitem{Hot} D. Goel, \emph{3D Ising Field Theory Proven Unique with a Mass Gap Above the Curie Point}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25582076}{doi:10.5281/zenodo.25582076} (2026).
 \bibitem{Huang} T.~C. Huang, \emph{Construction of the three-dimensional Ising conformal field theory}, Hexagon 2612.02399v2 (2026).
-\bibitem{Therm} D. Goel, \emph{Thermal critical exponents and hyperscaling proved for 3D Ising magnets}, Hexagon 2612.03280v1 (2026).
-\bibitem{DSS} J. Ding, J. Song and R. Sun, \emph{A new correlation inequality for Ising models with external fields}, Probab. Theory Related Fields \textbf{186} (2023), 477--492.
+\bibitem{JK} J. Jiang and F.~R. Klausen, \emph{An upper gap for the near-critical planar Ising model}, arXiv:2612.28882v1 (2026).
 \bibitem{Lebowitz} J.~L. Lebowitz, \emph{GHS and other inequalities}, Comm. Math. Phys. \textbf{35} (1974), 87--92.
+\bibitem{Ordered} D. Goel, \emph{The Spontaneous Magnetization of the 3D Ising Model Vanishes with Exponent $\Delta/(3-E)$}, version 5, Zenodo, \href{https://doi.org/10.5281/zenodo.25549398}{doi:10.5281/zenodo.25549398} (2026).
 \bibitem{Ott} S. Ott, \emph{Weak mixing and analyticity of the pressure in the Ising model}, Comm. Math. Phys. \textbf{377} (2020), 675--696.
-\bibitem{Caselle} M. Caselle, M. Hasenbusch, P. Provero and K. Zarembo, \emph{Bound states and glueballs in three-dimensional Ising systems}, Nuclear Phys. B \textbf{623} (2002), 474--492.
+\bibitem{PartNine} D. Goel, \emph{Ordered 3D Ising Magnets Become a Gapped Quantum Field Theory Made Only of Particles}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25605182}{doi:10.5281/zenodo.25605182} (2026).
+\bibitem{PartSeven} D. Goel, \emph{Two-Dimensional Ising and $\phi^4$ Field Theories Consist Entirely of Particles in a Magnetic Field and in the Symmetric Phase}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25604528}{doi:10.5281/zenodo.25604528} (2026).
+\bibitem{PartTwo} D. Goel, \emph{Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25599031}{doi:10.5281/zenodo.25599031} (2026).
+\bibitem{Therm} D. Goel, \emph{Thermal critical exponents and hyperscaling proved for 3D Ising magnets}, Hexagon 2612.03280v1 (2026).
+\bibitem{Zamolodchikov} A.~B. Zamolodchikov, \emph{Integrals of motion and S-matrix of the (scaled) $T=T_c$ Ising model with magnetic field}, Int. J. Mod. Phys. A \textbf{4} (1989), 4235--4248.
 \end{thebibliography}
 \end{document}

@@ -1,20 +1,22 @@
-# Particles Account for Every State of 3D Ising Field Theory Below the Critical Temperature in a Magnetic Field
+# A Magnetic Field Leaves Only Particles in the 3D Ising Scaling Limit
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-24)  
+**Version:** `v2` (2026-12-24)  
 **Permanent record:** https://mathpreprints.org/FGVMJ.BWJKT  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25604670  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25610560  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25604669
 
 ## Abstract
 
-Let the temperature tend to the critical one from below, with a nonzero magnetic field on the natural scale. We construct the scaling limits of the three-dimensional Ising model, and we prove asymptotic completeness for them at all energies: each state is a superposition of scattering states of stable particles, and the scattering matrix is unitary. In two companion papers we proved this above the critical temperature, with and without a field, and at the critical temperature in a field. There distant regions are almost independent, whatever spins are held fixed on a few planes. Below the critical temperature we cannot expect this, since the fixed spins may keep the layer next to a plane at a phase transition. We show that such spins are exponentially rare, whatever the spins at some distance from the plane are, and that a state of bounded energy does not see them. For all other values of the fixed spins one good sphere between two regions makes them almost independent. So among the limits that are expected to have a mass gap only the two phases without a field remain open.
+We prove asymptotic completeness at all energies for the scaling limits of the three-dimensional Ising model in a magnetic field: each state is a superposition of scattering states of stable particles, and the scattering matrix is unitary. The field may have any nonzero size on the natural scale. The temperature may tend to the critical one from below or from above, or may be the critical one. Below it we also construct the limits, and we show that they have one vacuum and a mass gap. The proof cuts a state into clusters. For this one has to know that distant regions are almost independent when spins are held fixed on a few planes. At and above the critical temperature this is true for all values of these spins. At the critical temperature the reason is that a layer of finite thickness next to a plane has too little room to be critical, since the critical pair function decays faster than the inverse distance. Below the critical temperature we cannot expect it, since the fixed spins may keep this layer at a phase transition. We show that such spins are exponentially rare, whatever the spins at some distance from the plane are, and that a state of bounded energy does not see them. For all other values of the fixed spins one good sphere between two regions makes them almost independent.
 
 ## Contents
 
-- `paper/3d_ising_below_critical_field_particles_v1.pdf`: the paper (v1, 32 pages).
-- `paper/3d_ising_below_critical_field_particles_v1.tex`: its LaTeX source.
+- `paper/3d_ising_below_critical_field_particles_v2.pdf`: the paper (v2, 40 pages).
+- `paper/3d_ising_below_critical_field_particles_v2.tex`: its LaTeX source.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -25,7 +27,7 @@ Let the temperature tend to the critical one from below, with a nonzero magnetic
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 15:25:15 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-24 15:25 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_3d-ising-below-critical-field-particles/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_3d-ising-below-critical-field-particles/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 15:25:15 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-24 15:25 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
