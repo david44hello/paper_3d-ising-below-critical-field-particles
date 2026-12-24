@@ -1,0 +1,965 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,bm,microtype,booktabs,array,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\raggedbottom
+\hypersetup{
+  pdftitle={Particles Account for Every State of 3D Ising Field Theory Below the Critical Temperature in a Magnetic Field},
+  pdfauthor={Dave Goel}
+}
+\setlist[enumerate,1]{label=(\roman*)}
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{0.7\baselineskip}{0.25\baselineskip}{\normalfont\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{0.7\baselineskip}{-0.5em}{\normalfont\bfseries}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\title[Particles in 3D Ising field theory below the critical temperature in a field]{Particles Account for Every State of 3D Ising Field Theory Below the Critical Temperature in a Magnetic Field}
+\author{Dave Goel}
+\subjclass[2020]{Primary 81T08; Secondary 82B20, 81U20, 60K35}
+\keywords{three-dimensional Ising model, magnetic field, scaling limit, asymptotic completeness, scattering theory, mass gap, weak mixing, Haag--Ruelle theory}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25604670}{December 24, 2026, 15:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/FGVMJ.BWJKT}{mathpreprints.org/FGVMJ.BWJKT}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let the temperature tend to the critical one from below, with a nonzero magnetic field on the natural scale. We construct the scaling limits of the three-dimensional Ising model, and we prove asymptotic completeness for them at all energies: each state is a superposition of scattering states of stable particles, and the scattering matrix is unitary.
+In two companion papers we proved this above the critical temperature, with and without a field, and at the critical temperature in a field. There distant regions are almost independent, whatever spins are held fixed on a few planes. Below the critical temperature we cannot expect this, since the fixed spins may keep the layer next to a plane at a phase transition.
+We show that such spins are exponentially rare, whatever the spins at some distance from the plane are, and that a state of bounded energy does not see them. For all other values of the fixed spins one good sphere between two regions makes them almost independent.
+So among the limits that are expected to have a mass gap only the two phases without a field remain open.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/FGVMJ.BWJKT}{mathpreprints.org/FGVMJ.BWJKT} and \href{https://github.com/david44hello/paper_3d-ising-below-critical-field-particles/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 15:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25604670}{doi:10.5281/zenodo.25604670} (latest \href{https://doi.org/10.5281/zenodo.25604669}{25604669}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-below-critical-field-particles/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{A field removes the wrong phase}\label{sec:intro}
+\begin{itemize}[leftmargin=*]
+\item We construct the scaling limits of the three-dimensional Ising model below the critical temperature in a magnetic field, and we show that they have one vacuum and a mass gap.
+\item We prove asymptotic completeness for these theories at all energies. The field may have any size on the natural scale. There is no small parameter.
+\item We show that fixed spins in a plane that transmit information over a long distance are exponentially rare, and that states of bounded energy do not see them.
+\end{itemize}
+
+Consider the nearest-neighbor Ising model on $\Z^3$ with the coupling $\beta$ and the homogeneous field $h$. Let $\beta>\beta_c$. Without a field there are two phases, with positive and with negative magnetization. Let $R=R(\beta)$ be the distance at which one sees that the temperature is not critical. It is defined by the response of the energy, see \eqref{limit3:R}, and it tends to infinity as $\beta\downarrow\beta_c$. We use it as the unit of length. Let $S$ be the size of the sum of the spins in a cube of side $R$ at the critical temperature (Section~\ref{ring3:near}), and let
+\[
+ h=\frac uS,\qquad u\ne0\text{ fixed},\qquad X_R(f)=S^{-1}\sum_{i\in\Z^3}f(i/R)\,\sigma_i .
+\]
+
+\begin{theorem}[The limit]\label{thm:limit}
+For every $u\ne0$ the fields $X_R$ converge, as $\beta\downarrow\beta_c$, in law, as random tempered distributions, and in all joint moments of the fields smeared with Schwartz functions, to a field $X$ on $\R^3$. Its law is invariant under all motions of space and reflection positive. The relativistic quantum field theory in two space dimensions that belongs to it has a unique vacuum $\Omega$, it has other states, and it has a mass gap $m\in(0,\infty)$.
+\end{theorem}
+This is Theorem~\ref{limit3:bulk}.
+
+Let $\cH$ be the Hilbert space of this theory, $M$ its mass operator, $\cH_{\rm p}$ the closed span of the eigenvectors of $M$ that are orthogonal to $\Omega$, and $\Gamma(\cH_{\rm p})$ the symmetric Fock space over $\cH_{\rm p}$.
+
+\begin{theorem}[Completeness]\label{thm:main}
+There are isometries $\Omega_+,\Omega_-:\Gamma(\cH_{\rm p})\to\cH$ that intertwine the representations of the connected Poincar\'e group and are the identity on $\C\Omega\oplus\cH_{\rm p}$. On particles
+with different velocities they are the limits, as $t\to+\infty$ and $t\to-\infty$, of products of localized states of the single particles. Both are onto:
+\[
+ \Omega_+\Gamma(\cH_{\rm p})=\Omega_-\Gamma(\cH_{\rm p})=\cH .
+\]
+So the scattering matrix $\Omega_+^*\Omega_-$ is unitary, and $M$ has no singular continuous spectrum. The gap $m$ is the mass of a particle. The masses of the particles, counted with multiplicity, accumulate only at sums of at least two masses of particles. (The multiplicity of a mass is the number of irreducible representations of the connected Poincar\'e group with this mass in $\cH$.)
+\end{theorem}
+
+The theorem says how the states are built. It does not say how many kinds of particles there are.
+
+\paragraph{What is known now.} For $\beta\uparrow\beta_c$ without a field completeness was proved in \cite{PartTwo}, and for $\beta\uparrow\beta_c$ or $\beta=\beta_c$ with a field in \cite{PartThree}. (Numbers that begin with II belong to \cite{PartTwo}, those that begin with VII to \cite{PartSeven}.) So with Theorem~\ref{thm:main} the states of the scaling limits with a field $h=u/S$, $u\ne0$, and of those above the critical temperature are known to consist of particles. The critical theory itself has no particles of positive mass, by its scale invariance, and we say nothing about it. Among the limits that are expected to have a mass gap the two phases below the critical temperature without a field are left. Numerical work finds bound states of the lightest particle there \cite{Caselle}. Our method does not apply to them, because a far surface of minus spins changes the state everywhere inside.
+
+\paragraph{The limit.} Above the critical temperature the limit without a field was constructed in \cite{Hot}, by bounds for the cumulants of the bond energies to every order. These bounds hold in a ball below the critical temperature too, so the moments of the field in the ball depend analytically on the temperature, and the critical theory determines them. With a field the ball can grow, because its boundary has little influence (Section~\ref{sec:limit3}).
+
+\paragraph{Mixing below the critical temperature.} In a positive field a boundary of minus spins favors the wrong phase near it. For every fixed coupling and field Ott proved that this influence decays exponentially \cite{Ott}. We need the same uniformly in the lattice spacing. In Section~\ref{sec:ring3} we use a ring of plus spins, as for the plane in \cite{PartSeven}. The spins of a box in a field are compared with the spins of a box without a field that is surrounded by plus spins at a finite distance, and the estimates at distances up to the correlation length are those of \cite{Ordered}.
+
+\paragraph{Fixed spins below the critical temperature.} The proof in \cite{PartTwo} cuts a state into clusters. For this it holds the spins fixed on parts of one or two planes, and it needs that distant regions are then almost independent. At the critical temperature a layer next to the plane cannot transmit much, because the critical pair function decays faster than the inverse distance \cite{PartThree}. Below the critical temperature this argument fails. The layer is at a low temperature, and we expect that spins in the plane can be chosen to compensate the field there. So we give up the uniform statement and prove three others.
+
+\emph{First, most spins in a plane are good.} Take a box of side $l$ whose centre lies in the plane, with plus or with minus spins on its boundary, and let $n$ be the spins in the plane. Given $n$, how different are the two laws near the centre? For a small patch near the centre the probability to be plus increases with $n$ and with the boundary. So its mean over $n$, for plus and for minus spins on the boundary, differs by no more than without a plane, that is, by $e^{-\nu l}$. The mean over $n$ thus costs nothing. To pass from one patch to all patches near the plane we use that the increments of a martingale are orthogonal, and once more that the critical pair function decays faster than the inverse distance. Therefore a box is bad with a probability of at most $Ce^{-cl}$, \emph{given all spins outside of the box}.
+
+\emph{Second, one good sphere is enough.} Let two regions have the distance $d$. Take boxes of the side $l=\kappa d$ with a small $\kappa$, and look at about $1/16\kappa$ concentric spheres around the first region at mutual distances of $4l$. If all boxes along one sphere are good, then the regions are independent up to $e^{-c\kappa d}$, for all assignments. The probability that every sphere contains a bad box is at most $(e^{-c\kappa d})^{1/32\kappa}=e^{-c'd}$, and here $c'$ does \emph{not} depend on $\kappa$.
+
+\emph{Third, energy.} A state of energy at most $y$ is $e^{-tH}$ applied to a vector that is larger by at most the factor $e^{ty}$. So we may look at the bad event from a row at the distance $t=3\kappa d$, and there it has the probability $e^{-c'd}$ for all values of the spins. The price $e^{3\kappa dy}$ is harmless if $\kappa$ is small compared with $c'/y$. So the state does not see the bad spins. This is still true if conditional expectations have been applied to it, because they map the functions that measure the difference between the two phases to functions of the same kind (Lemma~\ref{good:defect}).
+
+With these facts the results on clusters in \cite{PartTwo} hold again (Section~\ref{sec:clu}). In the later parts of \cite{PartTwo} there are only a few places where spins are held fixed. We go through all of them in Sections~\ref{sec:four} to~\ref{sec:end}.
+
+\paragraph{Prior work.} For the particles below $2m$ at and above the critical temperature see \cite{Goel211}. For work on completeness in quantum mechanics and in quantum field theory see \cite{PartTwo}, and for the planar Ising model below the critical temperature in a field, where the picture of physics is a tower of bound states of two kinks, see \cite{PartSeven}.
+
+\section{A distant boundary of the wrong sign}\label{sec:ring3}
+Below the critical temperature a boundary of minus spins favors the wrong phase. In a positive field it has little influence at a large distance. On a fixed lattice this is a theorem of Ott \cite{Ott}, for every temperature and every dimension. We need it uniformly in the lattice spacing near the critical temperature. For the plane we proved this in \cite{PartSeven} with a ring of plus spins. Here we do it in three dimensions. The inputs at distances up to the correlation length are those of \cite{Ordered}.
+
+\subsection{The lattice slightly below the critical temperature}\label{ring3:near}
+In this paper $|x|$ is the maximum norm, and distances are in this norm, unless we write $|\cdot|_2$ or say something else. For a set $B$ of sites and an assignment $\xi$ on $B$ we write $B\xi$ for the event that the spins on $B$ are $\xi$, and $B+$, $B-$ for the constant assignments. Let $A_r$ be the mean of the critical pair function $G_{\beta_c}(0,x)$ over the cube of radius $r\ge1$ lattice steps. There are numbers $1<p<p_+<\frac32$ with
+\begin{equation}\label{ring3:powers}
+ c\,(r'/r)^{p}\le\frac{A_r}{A_{r'}}\le C\,(r'/r)^{p_+}\qquad(1\le r\le r')
+\end{equation}
+\cite{Huang,Therm}. For $\beta>\beta_c$ let $G_\beta$ be the pair function of the infinite-volume state without a field that is the limit of the states with a free boundary, and let $N(\beta)$ be the smallest integer $r\ge1$ such that $G_\beta(0,x)-G_{\beta_c}(0,x)\ge\delta A_r$ for some $x$ with $|x|=r$. Here $\delta$ is a fixed number, so small that the results of \cite{Ordered} and Proposition~\ref{limit3:heated} below hold. This is the first scale at which one sees that the temperature is not critical. The results of \cite{Ordered} concern distances of at most $c\,N(\beta)$ lattice steps. It is convenient to use a unit of length $R=R(\beta)$ that is defined by the energy, see \eqref{limit3:R}. By Proposition~\ref{limit3:heated}(i) $c\,N(\beta)\le R(\beta)\le C\,N(\beta)$, and $R(\beta)\to\infty$ for $\beta\downarrow\beta_c$. The proof does not use the present section. By \cite[Section~2]{Ordered}
+\begin{equation}\label{ring3:pair}
+ c\,A_{|x|}\le G_\beta(0,x)\le C\,A_{\min(|x|,R)}\qquad(x\ne0,\ |x|\text{ in lattice steps}).
+\end{equation}
+From now on lengths are in units of $R$ lattice steps, so that sites are points of $R^{-1}\Z^3$. We put
+\[
+ S=R^3/\mathsf b_R,\qquad h=\frac uS,\qquad X(B)=S^{-1}\sum_{x\in B}\sigma_x ,
+\]
+with a fixed number $u>0$. Here $\mathsf b_R$ is the number for which $\mathsf b_RR^{-3}\sum_xe^{-|x|_2^2}\sigma_x$ has the second moment one at $\beta_c$ without a field, with the Euclidean norm $|\cdot|_2$. So $\mathsf b_R$ is of the order $A_R^{-1/2}$, and $S$ is of the order $R^3A_R^{1/2}$. Let $Q_r(x)$ be the set of the sites at distance at most $r$ from the site $x$ in the maximum norm, and $\partial Q_r(x)$ its outer boundary. The natural size of $X(Q_r(x))$ for $r\le1$ is
+\[
+ \mathsf v(r)=r^3\Big(\frac{A_{rR}}{A_R}\Big)^{1/2}\qquad\text{with}\qquad c\,r^{3-p/2}\le\mathsf v(r)\le C\,r^{3-p_+/2} .
+\]
+In this subsection constants do not depend on $u$.
+
+\begin{proposition}\label{ring3:inputs}
+There are $H\ge4$, $b_0>0$, $C_0$ and $R_0$ such that the following holds for $R\ge R_0$ and $\frac1R\le r\le1$. The numbers $\Gamma_n(B,V)$ are defined as in Section~\ref{good:setting}, now for the model with the coupling $\beta$ on any finite set of sites, with any fields and any pins $n$.
+\begin{enumerate}
+\item If $B\subset Q_r(x)$ and $V$ has distance at least $\frac r2$ from $B$, then $\Gamma_n(B,V)\le C_0$.
+\item If $B\subset Q_r(x)$ and $V$ has distance at least $\frac12$ from $B$, then $\Gamma_n(B,V)\le C_0r^{p/2}$.
+\item Without a field and with plus spins on $\partial Q_r(x)$ the mean of $\sigma_x$ is at most $C_0A_{rR}^{1/2}$.
+\item For $B\subset Q_r(x)$ we have $\Var X(B)\le C_0\mathsf v(r)^2$ for all fields and pins.
+\item Let $b=Q_r(x)$ with $Hr\le\frac1{C_0}$, and $T=\partial Q_{Hr}(x)$. For the model without a field let
+\[
+ q_t(\xi)=\frac{\Pp(b+\mid\sigma_T=\xi)}{\E[e^{tX(b)/\mathsf v(r)}\mid\sigma_T=\xi]} .
+\]
+Then $q_t(\xi)\le q_t(\xi')\exp(C_0t^{-b_0})$ for all $\xi,\xi'$ and all $t\ge1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By \cite[Theorem~2.5]{Ordered} there is $c_*>0$ such that the local estimates there hold for radii of at most $c_*R$ lattice steps. Its item (iv) gives (i) and (ii). For (i) we use its last part with a distance of $\min(\frac r2,c_*)R$ steps. For (ii) and small $r$ the logarithms are at most $C(A_{c'R}/A_{rR})^{1/2}\le C'r^{p/2}$, and for $r\ge r_0$ (ii) follows from (i) with another constant. If $rR$ is bounded, (i) follows from the case of one site by \cite[Lemma~14.5]{Huang}, and one spin has only six neighbors. Item (i) there is (iii) for $r\le c_*$. For $c_*\le r\le1$ use that the mean decreases in $r$. (iv) By \cite[Corollary~1.3]{DSS} the covariance of two spins is in every field, also with pins, at most $G_\beta$. By \eqref{ring3:pair} and \eqref{ring3:powers} $\sum_{|y|\le2rR}G_\beta(0,y)\le C(rR)^3A_{rR}$ in lattice units. So the variance is at most $CS^{-2}(rR)^6A_{rR}=C\mathsf v(r)^2$.
+
+(v) Let $f$ and $g$ be the uniform probabilities on $b$ and on $T$, divided by $A_{rR}^{1/2}$ and by $A_{HrR}^{1/2}$. Let $Z(\,\cdot\,)$ be the partition function with a field, and $P(t,t')=\log Z(tf+t'g)/Z(tf-t'g)$ for $t,t'\ge0$, with the limits for $t,t'\to\infty$, where the spins are pinned. As in the proof of \cite[Theorem~14.9]{Huang} the quotient $q_t(\xi)$, with $X(b)/\mathsf v(r)$ replaced by $\sigma(f)$, increases in $\xi$, and the logarithm of the quotient of its values for the assignments $+$ and $-$ is $P(\infty,\infty)-P(t,\infty)$. This number is at most $Ct^{-b_0}$ by item (v) of \cite[Theorem~2.5]{Ordered}. There the functions $D_\epsilon$, $\epsilon=\pm1$, are the logarithms of $Z(tf+\epsilon t'g)Z(0)/(Z(tf)Z(t'g))$, and $P=D_1-D_{-1}$. Finally $\sigma(f)$ is $X(b)/\mathsf v(r)$ times a factor between two positive constants, which only changes $C_0$.
+\end{proof}
+
+\subsection{The local test}\label{ring3:test}
+We use the notation of \cite[Section~VII.3]{PartSeven}. Let $\Lambda$ be a finite set of sites. For $g:\Lambda\to[0,\infty]$ let $\mu_g^\pm$ be the Ising laws on $\Lambda$ with the coupling $\beta$, the field $g_x/S$ at the site $x$, and all spins on $\partial\Lambda$ equal to $\pm1$. The value $g_x=\infty$ means that $\sigma_x=1$. For $B\subset\Lambda$ let
+\[
+ I_g(B)=\mu_g^+(X(B))-\mu_g^-(X(B)),\qquad U_g(B)=\log\frac{\mu_g^+(B+)}{\mu_g^-(B+)} .
+\]
+These numbers are not negative. They measure the influence of the sign of the boundary. By \cite[Lemma~VII.3.1]{PartSeven}, which goes back to Lebowitz \cite{Lebowitz} and holds on every graph,
+\begin{equation}\label{ring3:leb}
+ I_g(B)\text{ and }U_g(B)\text{ are decreasing in }g,\qquad U_g(B)\le U_g(B_1)+\dots+U_g(B_n)\ \text{ if }B\subset B_1\cup\dots\cup B_n .
+\end{equation}
+By \cite[Lemma~VII.3.2]{PartSeven} a change of the field inside of a ring of plus spins is seen by the boundary only through the ring. If $F$ and $T$ are disjoint subsets of $\Lambda$, and $T$ contains all neighbors of $F$ outside of $F$, then for $g'\ge0$, $\delta'>0$ and $g=g'+\delta'\one_F$
+\begin{equation}\label{ring3:ring}
+ \delta'\,I_g(F)\le\log\frac{Z_g^+}{Z_g^-}-\log\frac{Z_{g'}^+}{Z_{g'}^-}\le U_{g'}(T),
+\end{equation}
+where $Z^\pm_g$ are the partition functions.
+
+Let $\lambda\in R^{-1}\Z$ be a small number that will be fixed, and $b_z=Q_\lambda(z)$ for $z\in\lambda\Z^3$. These \emph{cells} cover the lattice, and each site lies in at most $27$ of them. The sites of $\partial Q_{H\lambda}(z)$ are covered by the cells $b_{z'}$ with $z'$ in a set $A(z)$ of at most $N_H$ elements at distance at most $(H+1)\lambda$ from $z$. Each $z'$ belongs to at most $N_H$ of the sets $A(z)$.
+
+\begin{lemma}[Plus pins suffice]\label{ring3:local}
+For every $u>0$ there are $\lambda_0>0$ and $K_1$ such that for $\lambda=\lfloor\lambda_0R\rfloor/R$ and large $R$ the following holds. Let $Q_{(H+2)\lambda}(z)\subset\Lambda$, and let $0\le g\le u$ on $\Lambda$. Then
+\begin{equation}\label{ring3:rec}
+ U_g(b_z)\le K_1I_g(b_z)+\frac1{4N_H}\sum_{z'\in A(z)}U_g(b_{z'}) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the proof of \cite[Lemma~VII.3.5]{PartSeven} with other powers. We repeat it. Let $b=b_z$, $T=\partial Q_{H\lambda}(z)$ and $\mathsf v=\mathsf v(\lambda)$. Let $v=\pm1$ with probability $\frac12$ each, and let the spins have the law $\mu_g^v$, given $v$. This is a ferromagnetic Ising model with one more spin $v$ and a field at this spin, and
+\[
+ \E[v]=0,\qquad\E[v\mid B+]=\tanh\tfrac12U_g(B)\quad(B\subset\Lambda).
+\]
+Let $f(\xi)=\E[v\mid\sigma_T=\xi]$. This is an increasing function with the maximum $\tanh\frac12U_g(T)$. For $t\ge0$ let $\Pp_t$ be the law with the density proportional to $e^{tX(b)/\mathsf v}$, and $\Pp_\infty=\Pp(\,\cdot\mid b+)$. Since $T$ separates $b$ from $\partial\Lambda$, the conditional mean of $v$ given $\sigma_T$ is $f$ under each of these laws.
+
+\emph{1. From the pin to a finite tilt.} Let $\rho$ be the density of the law of $\sigma_T$ under $\Pp_\infty$ with respect to the one under $\Pp_t$, and suppose $|\rho-1|\le\epsilon$. Then
+\[
+ \E_\infty v-\E_tv=\E_t\big[(\rho-1)(f-\E_tf)\big]\le\epsilon\,\E_t|f-\E_tf|=2\epsilon\,\E_t(f-\E_tf)^+\le2\epsilon\max f ,
+\]
+since $\E_tf\ge\E f=0$ by association. So only \emph{plus} pins on $T$ enter, and \eqref{ring3:leb} applies to them.
+
+\emph{2. The finite tilt.} The number $2\operatorname{artanh}\E_tv$ is the logarithm of the quotient of the means of $e^{tX(b)/\mathsf v}$ under $\mu_g^+$ and $\mu_g^-$. Its derivative in $t$ is $\mathsf v^{-1}I_{g'}(b)$ for the field $g'=g+\frac t{\mathsf v}\one_b$. So it is at most $\frac t{\mathsf v}I_g(b)$, and
+\begin{equation}\label{ring3:tanh}
+ \tanh\tfrac12U_g(b)\le\tfrac t{2\mathsf v}\,I_g(b)+2\epsilon\tanh\tfrac12U_g(T).
+\end{equation}
+
+\emph{3. The number $\epsilon$.} Let $Q=Q_{H\lambda}(z)$ and $X_g(D)=S^{-1}\sum_{x\in D}g_x\sigma_x$. Up to a factor that does not depend on $\xi$, the density $\rho(\xi)$ is
+\[
+ q_t(\xi)\cdot\frac{\E^0\big[e^{X_g(Q\setminus b)}\mid\xi,b+\big]}{\E^0_t\big[e^{X_g(Q)}\mid\xi\big]} ,
+\]
+where $\E^0$ and $\E^0_t$ are the means without the field $g$ on $Q$, the second one with the tilt. The logarithms of the numerator and of the denominator are bounded by the means of $X_g(Q\setminus b)$ and $X_g(Q)$ in the fields $ag$, $0\le a\le1$, given $\xi$ and $b+$, or given $\xi$ and with the tilt. We claim that these means are at most $C_H(1+t)(1+u)\,u\,\mathsf v$ in absolute value. For the upper bound replace $\xi$ by $+$. Without the field $ag$ and without the tilt a site at distance $r>0$ from $T$ and from the pinned part of $b$ has a mean of at most $CA_{rR}^{1/2}$, by Proposition~\ref{ring3:inputs}(iii) for a slightly smaller cube about this site, and since more plus pins raise the means. The sum of these means over the sites of $Q$ that are not pinned, divided by $S$, is at most
+\[
+ C_H\,\lambda^2\int_0^{H\lambda}\Big(\frac{A_{rR}}{A_R}\Big)^{1/2}dr\le C_H\,\lambda^3\Big(\frac{A_{\lambda R}}{A_R}\Big)^{1/2}=C_H\,\mathsf v ,
+\]
+where $A_{rR}$ means $A_1$ for $rR<1$. Here we used \eqref{ring3:powers} and $\frac{p_+}2<1$. The field and the tilt raise the mean of $X_g(D)$ by at most $u$ times $u+\frac t{\mathsf v}$ times a covariance as in Proposition~\ref{ring3:inputs}(iv), that is, by $C_Hu(u+\frac t{\mathsf v})\mathsf v^2$. For the lower bound replace $\xi$ by $-$, and omit $b+$, the tilt and the field. By Proposition~\ref{ring3:inputs}(v) the logarithm of the quotient of any two values of $\rho$ is at most $C_0t^{-b_0}+C_H(1+t)(1+u)u\,\mathsf v(\lambda)$. The mean of $\rho$ is one. So $|\rho-1|\le\epsilon$, if this number is at most $\log(1+\epsilon)$.
+
+\emph{4. The choice of the constants.} By Proposition~\ref{ring3:inputs}(i) $U_g(b)\le C_0$, so $U_g(b)\le C_1\tanh\frac12U_g(b)$ with $C_1$ depending on $C_0$ only. By \eqref{ring3:leb} $\tanh\frac12U_g(T)\le\frac12\sum_{z'\in A(z)}U_g(b_{z'})$. Choose $\epsilon$ with $C_1\epsilon\le\frac1{4N_H}$, then $t$, and then $\lambda_0$ so small that step 3 holds. This is possible since $\mathsf v(\lambda)\le C\lambda^{3-p_+/2}$. Now \eqref{ring3:tanh} is \eqref{ring3:rec}, with $K_1=C_1t/\mathsf v(\lambda)$. This is at most a number that depends on $t$ and $\lambda_0$, since $\lambda\ge\frac12\lambda_0$ for large $R$.
+\end{proof}
+
+\subsection{Five rings}\label{ring3:decaysec}
+Constants depend on $u$ now, but not on $R$ and not on the size of the regions.
+
+\begin{proposition}\label{ring3:decay}
+Let $u>0$. There are $C,s_0,R_0$ such that for $R\ge R_0$, $s\ge s_0$ and the homogeneous field $g=u$ on $\Lambda=Q_s(x)$
+\[
+ U_u(b_z)\le Cs^{-3}\qquad\text{for all cells with }|z-x|\le\tfrac s{100} .
+\]
+\end{proposition}
+The idea is this. The total influence of the boundary is at most of the order $s^2$, the size of the boundary. The order $s$ of disjoint rings share it. So the influence on one of these rings is at most of the order $s$. By \eqref{ring3:ring} it bounds the total influence on everything inside of this ring, in a slightly larger field. So we have gained a factor $s$, and we may repeat this.
+\begin{proof}
+For $k=0,\dots,5$ let $u_k=u\big(\frac12+\frac k{10}\big)$ and $\varsigma_k=2^{-k}s$. So $u_5=u$. We claim
+\begin{equation}\label{ring3:rounds}
+ I_{u_k}\big(Q_{\varsigma_k}(x)\big)\le C\,s^{2-k}\qquad(0\le k\le5).
+\end{equation}
+Here and below $I_{u_k}$ and $U_{u_k}$ belong to the homogeneous field $u_k$ on $\Lambda=Q_s(x)$.
+
+\emph{1. The case $k=0$.} The function $a\mapsto G(a)=\log Z_a^+/Z_a^-$ of the homogeneous field $a$ has $G(0)=0$ and the decreasing derivative $I_a(\Lambda)$. So $\frac u2I_{u/2}(\Lambda)\le G(\frac u2)$. Let $\Lambda'$ be the set of the sites in $\Lambda$ at distance at most one from $\partial\Lambda$, and $F=\Lambda\setminus\Lambda'$. If the field $\frac u2$ acts on $\Lambda'$ only, the logarithm of $Z^+/Z^-$ is at most $\frac u2I_0(\Lambda')=u\,\mu_0^+(X(\Lambda'))$ by \eqref{ring3:leb}. By Proposition~\ref{ring3:inputs}(iii) a site at distance $r\le1$ from $\partial\Lambda$ has a mean of at most $CA_{rR}^{1/2}$, since we may add plus pins on $\partial Q_r$ about this site. As in step 3 of the last proof the sum is at most $Cs^2$. If we add the field on $F$, the logarithm increases by at most $U(T)$ according to \eqref{ring3:ring}, where $T$ is the set of the neighbors of $F$ in $\Lambda'$. We cover $T$ by at most $Cs^2$ cubes of radius $\frac14$. They have distance at least $\frac12$ from $\partial\Lambda$, so $U(T)\le Cs^2$ by \eqref{ring3:leb} and Proposition~\ref{ring3:inputs}(i).
+
+\emph{2. A good ring.} Suppose \eqref{ring3:rounds} for some $k\le4$. For $j\ge0$ let $\Sigma_j$ be the sum of $U_{u_k}(b_z)$ over all cells with
+\[
+ \tfrac58\varsigma_k-j(H+1)\lambda\le|z-x|\le\tfrac78\varsigma_k+j(H+1)\lambda .
+\]
+Sum \eqref{ring3:rec} over the cells in $\Sigma_j$. As long as $j(H+1)\lambda\le\frac{\varsigma_k}{20}$ and $s$ is large, these cells and the cells in $\Sigma_{j+1}$ lie in $Q_{\varsigma_k}(x)$, and $Q_{(H+2)\lambda}(z)\subset\Lambda$. So $\Sigma_j\le27K_1\,I_{u_k}(Q_{\varsigma_k}(x))+\frac14\Sigma_{j+1}$. All terms of $\Sigma_j$ are at most $C_0$, and there are at most $C\lambda^{-3}s^3$ of them. Hence
+\[
+ \Sigma_0\le36K_1\,I_{u_k}\big(Q_{\varsigma_k}(x)\big)+C\,4^{-cs}s^3\le C\,s^{2-k}.
+\]
+For $\frac58\varsigma_k+2\lambda\le r\le\frac78\varsigma_k-2\lambda$ the sites of $T_r=\partial Q_r(x)$ are covered by the cells $b_z$ with $\big||z-x|-r\big|\le2\lambda$. If $r$ runs through the multiples of $5\lambda$, these sets of cells are disjoint for different $r$, and there are at least $cs$ of them. So for one $r$ the sum of $U_{u_k}(b_z)$ over the cells that cover $T_r$ is at most $Cs^{1-k}$, where $C$ depends on $\lambda_0$, and $U_{u_k}(T_r)\le Cs^{1-k}$ by \eqref{ring3:leb}.
+
+\emph{3. The next field.} Let $F=Q_r(x)$ with this $r$. It contains $Q_{\varsigma_{k+1}}(x)$. The homogeneous field $u_{k+1}$ is at least $u_k+\frac u{10}\one_F$. So \eqref{ring3:leb} and \eqref{ring3:ring} with $\delta'=\frac u{10}$ give
+\[
+ \tfrac u{10}\,I_{u_{k+1}}\big(Q_{\varsigma_{k+1}}(x)\big)\le\tfrac u{10}\,I_{u_k+\frac u{10}\one_F}(F)\le U_{u_k}(T_r)\le C\,s^{1-k}.
+\]
+This is \eqref{ring3:rounds} for $k+1$.
+
+\emph{4. From $I$ to $U$.} For $k=5$ we have $I_u(b_z)\le I_u(Q_{\varsigma_5}(x))\le Cs^{-3}$ for all cells in $Q_{\varsigma_5}(x)$, $\varsigma_5=\frac s{32}$. Let $M_j$ be the maximum of $U_u(b_z)$ over $|z-x|\le\frac s{100}+j(H+1)\lambda$. By \eqref{ring3:rec} $M_j\le K_1Cs^{-3}+\frac14M_{j+1}$, as long as these cells lie in $Q_{\varsigma_5}(x)$. Since $M_j\le C_0$, we get $M_0\le Cs^{-3}+C4^{-cs}\le Cs^{-3}$.
+\end{proof}
+With more rounds one gets every power of $\frac1s$. In \cite[Remark~VII.3.3]{PartSeven} the number of rounds grows with $s$. Here the power $3$ is enough, because it is larger than the dimension $2$ of a sphere:
+
+\begin{theorem}[A distant boundary]\label{ring3:weak}
+Let $u\ne0$. For $R\ge R_0$ and every $\beta>\beta_c$ with $R(\beta)=R$ the Ising model on the whole lattice with the coupling $\beta$ and the field $h=u/S$ has one state $\Pp_R$. There are $\nu,C,R_0>0$, which depend on $u$ only, with the following property. Let $B$ be a set of sites in a cube of radius one, and $V$ a finite set at distance at least $s\ge\frac12$ from $B$. Then
+\[
+ \Big|\frac{\Pp_R(B\xi,V\eta)}{\Pp_R(B\xi)\,\Pp_R(V\eta)}-1\Big|\le Ce^{-\nu s}\qquad\text{for all assignments }\xi,\eta .
+\]
+The same holds for the model with the same field in every finite region that contains all sites at distance less than $s$ from $B$, for all boundary values. For infinite $V$ the bound holds for the density of the conditional law of the spins on $B$, almost surely.
+\end{theorem}
+\begin{proof}
+We may assume $u>0$.
+
+\emph{1. Pins and one state.} Let $B=Q_1(x)$ and $\Lambda=Q_{s-2}(x)$ with $s\ge402$. So sets at distance at least $s$ from a part of $B$ lie outside of $\Lambda$. By Proposition~\ref{ring3:decay} and \eqref{ring3:leb} $U_u(B)\le Cs^{-3}$ and $U_u(T)\le Cs^{-3}$ for the influence of $\partial\Lambda$ on $B$ and on $T=\partial Q_2(x)$. This concerns plus pins on $B$. For minus pins let $v$ and $f$ be as in the proof of Lemma~\ref{ring3:local}, for this set $T$ and $g=u$. Then $\E f=0$, so $\E|f|=2\E f^+\le2\max f\le U_u(T)$. By Proposition~\ref{ring3:inputs}(i) the density of the law of $\sigma_T$ given $B-$, relative to its law without this condition, is at most a constant. Therefore
+\[
+ \tanh\Big(\tfrac12\log\frac{\mu^-_u(B-)}{\mu^+_u(B-)}\Big)=\big|\E[v\mid B-]\big|\le C\,\E|f|\le Cs^{-3}.
+\]
+For each sign $e'$ and each finite set $V$ outside of $\Lambda$ the probabilities of $Be'$ and of $Be'$ given $Ve$, in a state on the whole lattice, lie between $\mu_u^+(Be')$ and $\mu_u^-(Be')$. The same holds for smaller sets than $B$, by the same proof. So the state is unique. Let $Y(s)$ be the supremum of
+\[
+ \Big|\frac{\Pp_R(Be',Ve)}{\Pp_R(Be')\,\Pp_R(Ve)}-1\Big|
+\]
+over the signs, all sets $B$ in cubes of radius one and all finite sets $V$ at distance at least $s$ from $B$. We have shown $Y(s)\le Cs^{-3}$ for $s\ge s_0$, uniformly in $R$. By Proposition~\ref{ring3:inputs}(i) $Y(s)\le e^{C_0}$ for $s\ge\frac12$. By the first part of the proof of \cite[Lemma~14.5]{Huang} the logarithms of the cross ratios for constant assignments are the largest ones. So if $Y(s)\le\frac14$, the expression in the theorem is at most $CY(s)$ for \emph{all} assignments $\xi,\eta$.
+
+\emph{2. A criterion in a finite volume.} We claim that there is $C_2$ with
+\begin{equation}\label{ring3:criterion}
+ Y(\varrho)\le C_2\,s^2\,Y(s)\,Y(\varrho-s-6)\qquad(s\ge s_0,\ \varrho\ge s+7).
+\end{equation}
+Let $B\subset Q_1(x)$, and let $V$ have distance at least $\varrho$ from $B$. So $V$ has distance at least $\varrho-1$ from $x$. Let $\mathcal S=\partial Q_{s+2}(x)$. It is the union of $q\le Cs^2$ sets $b_j$ in cubes of radius one. They have distance at least $s$ from $B$ and at least $\varrho-s-6$ from $V$. Let $\mathcal F_j$ be the $\sigma$-field of the spins on $b_1\cup\dots\cup b_j$, and
+\[
+ W_j=\E\Big[\frac{\Pp_R(Ve\mid\,\cdot\,)}{\Pp_R(Ve)}\Big|\,\mathcal F_j\Big],\qquad\varphi_j=\E\Big[\frac{\Pp_R(Be'\mid\,\cdot\,)}{\Pp_R(Be')}\Big|\,\mathcal F_j\Big].
+\]
+Given $\mathcal F_q$ the spins on $B$ and on $V$ are independent. So the quotient in the definition of $Y$ is $\E[\varphi_qW_q]$, and
+\[
+ \big|\E[\varphi_qW_q]-1\big|\le\sum_j\E\big[|\varphi_j-\varphi_{j-1}|\,|W_j-W_{j-1}|\big].
+\]
+The $\varphi_j$ are averages of $\varphi_q$, so $|\varphi_j-\varphi_{j-1}|\le CY(s)$ by step 1. By the pin inequality \cite[(3.1)]{Goel211} $\E|W_j-W_{j-1}|$ is at most the absolute value of the difference of the means of $\Pp_R(Ve\mid\,\cdot\,)/\Pp_R(Ve)$ given $b_j+$ and given $b_j-$, that is, at most $2Y(\varrho-s-6)$. This proves \eqref{ring3:criterion}.
+
+Since $Y(s)\le Cs^{-3}$, there is one $s$ with $C_2s^2Y(s)\le\frac12$. For this $s$ iterate \eqref{ring3:criterion}. So $Y(\varrho)\le Ce^{-\nu\varrho}$ for all $\varrho\ge\frac12$, with $\nu=\frac{\log2}{s+6}$. With the last remark of step 1 this is the theorem for the whole lattice.
+
+\emph{3. Finite regions.} The model in a finite region $\Omega$ with the boundary values $\tau$ is $\Pp_R$, given $\tau$ on $\partial\Omega$. The sets $\partial\Omega$ and $V\cup\partial\Omega$ have distance at least $s$ from $B$, and
+\[
+ \frac{\Pp_R(B\xi\mid V\eta,\tau)}{\Pp_R(B\xi\mid\tau)}=\frac{\Pp_R(B\xi\mid V\eta,\tau)}{\Pp_R(B\xi)}\cdot\frac{\Pp_R(B\xi)}{\Pp_R(B\xi\mid\tau)}\,.
+\]
+Both factors are $1+O(e^{-\nu s})$ for large $s$. For bounded $s$ use Proposition~\ref{ring3:inputs}(i). For infinite $V$ take finite subsets and use martingale convergence.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{good:inputs}]
+This proposition stands at the beginning of the next section. We prove it here, because the proof uses only what was shown above. Let $u>0$. (iii) is Theorem~\ref{ring3:weak}. Given all spins outside of a large cube, the spins in this cube have the law of the model on a finite set, with a field and pins. Let $V'$ be the union of $V$ and the set of the sites next to this cube. Proposition~\ref{ring3:inputs}(i) and~(ii) bound the logarithms of all cross ratios of $B$ and $V'$, given $n$, for \emph{all} assignments on $V'$. These are inequalities for the kernel that gives the law of the spins on $B$ for each assignment on $V'$ and $n$. This kernel is the same for $\Pp_R$. Clear the denominators, and sum over the spins on $V'\setminus V$ in both assignments, with the product of their two conditional laws under $\Pp_R$, given $n$ and the assignment on $V$. This gives (i) and (ii).
+\end{proof}
+The theorem contains a mass gap for every $u\ne0$, uniformly in the lattice spacing, see Corollary~\ref{limit3:gap}. The proof does not use the theorem of Lee and Yang.
+
+\section{Typical spins in a row}\label{sec:good}
+Hold the spins in a row fixed. Below the critical temperature we cannot expect that correlations decay exponentially for all values of these spins. For example, they may hold the layer next to the row at a phase transition of a two-dimensional system. We show that typical values do not do this. The other values have a probability that is exponentially small, whatever the spins at some distance from the row are, and a state of bounded energy does not see them.
+
+\subsection{Setting}\label{good:setting}
+Let $\Pp$ be the state of Theorem~\ref{ring3:weak}. Lengths are in units of $R$ lattice steps, distances are in the maximum norm, and $Q_r(x)$ is the set of the sites at distance at most $r$ from $x$, with the outer boundary $\partial Q_r(x)$. A \emph{row} is the set of all sites with a given time coordinate. For a set $B$ of sites let $B+$ and $B-$ be the constant assignments. Constants do not depend on $R$, on the sets, and on the values of pinned spins. If a set $N$ of pins is given, we leave out its points from all other sets. All sets of sites are finite, unless we say otherwise. For infinite sets of pins the statements hold for almost all values of the pins, by martingale convergence, and we do not repeat this. For disjoint finite sets $B,V$ and pins $n$ on a set $N$ let
+\[
+ \Gamma_n(B,V)=\log\frac{\Pp(B+,V+\mid n)\,\Pp(B-,V-\mid n)}{\Pp(B+,V-\mid n)\,\Pp(B-,V+\mid n)}\ge0 .
+\]
+By the first part of the proof of \cite[Lemma~14.5]{Huang} this is the maximum of the absolute values of the logarithms of all cross ratios of $B$ and $V$, given $n$. So it increases with $B$ and $V$, and by summation over the second pair of assignments
+\begin{equation}\label{good:density}
+ e^{-\Gamma_n(B,V)}\le\frac{\Pp(B\xi,V\eta\mid n)}{\Pp(B\xi\mid n)\,\Pp(V\eta\mid n)}\le e^{\Gamma_n(B,V)}\qquad\text{for all }\xi,\eta .
+\end{equation}
+
+\begin{proposition}\label{good:inputs}
+There are $p\in(1,\frac32)$, $C_0$, $\nu>0$ and $R_0$ such that for $R\ge R_0$ and $\frac1R\le r\le1$ the following holds. Let $B$ be contained in a cube of radius $r$.
+\begin{enumerate}
+\item $\Gamma_n(B,V)\le C_0$ for all pins $n$, if $V$ has distance at least $\frac r2$ from $B$.
+\item $\Gamma_n(B,V)\le C_0r^{p/2}$ for all pins $n$, if $V$ has distance at least $\frac12$ from $B$.
+\item Without pins, for all assignments and every $s\ge\frac12$, if $V$ has distance at least $s$ from $B$,
+\[
+ \Big|\frac{\Pp(B\xi,V\eta)}{\Pp(B\xi)\,\Pp(V\eta)}-1\Big|\le C_0e^{-\nu s}.
+\]
+\end{enumerate}
+\end{proposition}
+Here $\frac p2$ is a lower bound for the scaling dimension of the spin. We shall use $p>1$. This is the condition that decides in \cite{PartThree} too: the critical pair function decays faster than the inverse distance.
+
+We also use the pin inequality \cite[(3.1)]{Goel211}. Let $\mathbf P$ be the law of a ferromagnetic Ising model with fields, let $F$ be an increasing function, and let $\mathcal F_j$ be the $\sigma$-field of the spins on $b_1\cup\dots\cup b_j$, where the sets $b_i$ do not meet the support of $F$. Let $\operatorname{osc}_j$ be the largest minus the smallest value of $\mathbf E[F\mid\mathcal F_j]$ under all changes of the spins on $b_j\setminus(b_1\cup\dots\cup b_{j-1})$, with the earlier ones fixed. Then
+\begin{equation}\label{good:pin}
+ \mathbf E[\operatorname{osc}_j]\le\mathbf E[F\mid b_j+]-\mathbf E[F\mid b_j-].
+\end{equation}
+
+The distance in total variation of two laws $\mu,\mu'$ is $\|\mu-\mu'\|=\sup_{\mathcal A}|\mu(\mathcal A)-\mu'(\mathcal A)|$. We compare two boundary values with the help of a spin.
+
+\begin{lemma}[A label]\label{good:label}
+Let $n$ be pins on a set $N$, let $V$ be a finite set, let $\eta$ be an assignment on $V$, and let $v=\pm1$ with probability $\frac12$ each. If $v=1$, let the spins have the law $\Pp(\,\cdot\mid n,V+)$, if $v=-1$, the law $\Pp(\,\cdot\mid n,V\eta)$. Let $\mathbf P$ be the joint law. Then for all finite sets $B$ and $b_1,\dots,b_q$ that do not meet $V$, with $\operatorname{osc}_j$ formed for $F=v$:
+\begin{enumerate}
+\item The distance in total variation of the two laws of the spins on $B$ is $\mathbf E\big|\mathbf E[v\mid\sigma_B]\big|$.
+\item $\operatorname{osc}_j\le\frac12\Gamma_{n'}(b_j,V)$, where $n'$ stands for $n$ and the spins on $b_1\cup\dots\cup b_{j-1}$.
+\item $\mathbf E[\operatorname{osc}_j]\le\frac12\Gamma_n(b_j,V)$, without the earlier spins.
+\item If $B\subset b_1\cup\dots\cup b_q$, the distance in (i) is at most $\frac12\sum_j\Gamma_n(b_j,V)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) If $\mu_1,\mu_2$ are the two laws, then $\mathbf E[v\mid\sigma_B]=(d\mu_1-d\mu_2)/(d\mu_1+d\mu_2)$, and the mean of its absolute value with respect to $\frac12(\mu_1+\mu_2)$ is $\frac12\int|d\mu_1-d\mu_2|$. (ii) $\mathbf P$ is the law of a ferromagnetic Ising model. Indeed fix the spins on $V$ where $\eta=1$, let all other spins on $V$ be equal to $v$, and choose the field on $v$ such that both values have the probability $\frac12$. Given the spins on $b_1\cup\dots\cup b_{j-1}$, the numbers $2\operatorname{artanh}\mathbf E[v\mid\,\cdot\,]$ for $b_j+$ and for $b_j-$ differ by the logarithm of a cross ratio of $b_j$ and $V$ for the pins $n'$. Since $\tanh$ has the Lipschitz constant one, this is the claim. (iii) By \eqref{good:pin} the mean is at most $\mathbf E[v\mid b_j+]-\mathbf E[v\mid b_j-]$. Now use the same argument without the earlier sets. (iv) The mean of $v$ is zero, and $\mathbf E[v\mid\mathcal F_j]-\mathbf E[v\mid\mathcal F_{j-1}]$ is at most $\operatorname{osc}_j$ in absolute value.
+\end{proof}
+
+\subsection{Defect functions}\label{good:defectsec}
+Let $Q$ be a box, that is, a cube $Q_l(x)$. A \emph{defect function} of $Q$ is a function $\omega=\Phi^+-\Phi^-$ of the spins in $Q$, where $\Phi^+\ge\Phi^-$ are bounded increasing functions of these spins. Its \emph{size} is
+\[
+ |\omega|=\E[\Phi^+\mid\partial Q+]-\E[\Phi^-\mid\partial Q-] .
+\]
+The size depends on the choice of $\Phi^\pm$, which belongs to the defect function. The name means that $\omega$ measures how far apart the two phases are that the two boundary values try to impose.
+
+\begin{lemma}\label{good:defect}
+Let $Q_1,\dots,Q_m$ be disjoint boxes such that no site of $Q_i$ has a neighbor in $Q_j$ for $i\ne j$. Let $\omega_i$ be a defect function of $Q_i$, and let $X$ be any set of sites. Then
+\[
+ \E[\omega_1\cdots\omega_m\mid\sigma_X]\le\omega_1'\cdots\omega_m'\qquad\text{almost surely},
+\]
+where $\omega_i'$ is a defect function of $Q_i$ that depends on the spins in $X\cap Q_i$ only, and $|\omega_i'|=|\omega_i|$. In particular $\E[\omega_1\cdots\omega_m\mid\sigma_X]\le|\omega_1|\cdots|\omega_m|$, if $X$ does not meet the boxes.
+\end{lemma}
+\begin{proof}
+Condition on $\sigma_X$ and on all spins outside of the boxes. Then the spins in different boxes are independent. By association the mean of $\Phi_i^+$ is at most $\Phi_i'^+=\E[\Phi_i^+\mid\partial Q_i+,\sigma_{X\cap Q_i}]$, and the mean of $\Phi_i^-$ is at least $\Phi_i'^-=\E[\Phi_i^-\mid\partial Q_i-,\sigma_{X\cap Q_i}]$. So the conditional mean of the product is at most the product of the numbers $\omega_i'=\Phi_i'^+-\Phi_i'^-$. These do not depend on the spins outside of the boxes, and we take the mean over the spins that are not in $X$. The functions $\Phi_i'^\pm$ are increasing by association, and $\Phi_i'^+\ge\Phi_i'^-$. The mean of $\Phi_i'^+$ given $\partial Q_i+$ is the one of $\Phi_i^+$, and similarly for the other sign. So the size does not change. If $X\cap Q_i=\emptyset$, then $\omega_i'$ is the number $|\omega_i|$.
+\end{proof}
+
+\subsection{The influence across one box}\label{good:box}
+In this section $n$ is an assignment on a set $N$ of pins, and we consider only sites $x$ and numbers $l\ge8$ such that $N\cap Q_l(x)$ is contained in at most two rows. Let $\varrho_x$ be the first one of the numbers $2,\frac52,3$ such that the times $x_0\pm\varrho_x$ have distance at least $\frac15$ from the times of these rows. There is one, since each row excludes at most one of the three numbers. Let $T_x=\partial Q_{\varrho_x}(x)$. So the rows meet this surface only in faces that are orthogonal to them. Let
+\[
+ \tau_n(x)=\tau_{n,l}(x)=\sup_{\xi,\xi'}\Big\|\Pp\big(\sigma_{T_x}\in\cdot\mid n_Q,\,\sigma_{\partial Q}=\xi\big)-\Pp\big(\sigma_{T_x}\in\cdot\mid n_Q,\,\sigma_{\partial Q}=\xi'\big)\Big\| ,\qquad Q=Q_l(x),
+\]
+where $n_Q$ is the restriction of $n$ to $N\cap Q$, and $\xi,\xi'$ run through all assignments on $\partial Q$. So $\tau_n(x)$ depends on the pins in $Q_l(x)$ only.
+
+\begin{lemma}\label{good:mean}
+There are $C$ and $c_1>0$ such that for $R\ge R_0$ and all $l$, $x$ and $N$ as above there is a defect function $\omega_x$ of $Q_l(x)$ that depends on the spins in $N\cap Q_l(x)$ only, with
+\[
+ \tau_n(x)^2\le\omega_x(n)\quad\text{for all }n,\qquad|\omega_x|\le C\,e^{-4c_1l}.
+\]
+\end{lemma}
+So by Lemma~\ref{good:defect} the mean of $\tau_n(x)^2$ is at most $Ce^{-4c_1l}$, given any spins outside of $Q_l(x)$.
+\begin{proof}
+Let $V=\partial Q$ and $T=T_x$.
+
+\emph{1. A cover of $T$.} For $r=2^{-k}$ with $\frac1R\le r\le1$ consider the sites of $T\setminus N$ whose distance from the rows is at least $r$ and less than $2r$, or at least $r$ if $r=1$. In the faces of $T$ that are orthogonal to the rows these sites lie in a bounded number of strips of width $r$, or $r=1$. The other two faces have distance at least $\frac16$ from the rows. So these sites are covered by at most $C/r$ cubes of radius $\max(\frac r4,\frac1R)$. What remains are the sites of $T\setminus N$ in the rows and possibly those at distance $\frac1R$ from them. There are at most $CR$ such sites, and we cover each of them by a cube of radius $\frac1R$ and use this one site only. So $T\setminus N$ is the union of sets $b_1,\dots,b_q$ in cubes of radii $r_j$, such that $b_j$ has distance at least $\frac{r_j}2$ from $N\cap Q$ and from $V$, and for each $k$ there are at most $C2^k$ sets with $2^{-k-1}<r_j\le2^{-k}$.
+
+\emph{2. Squares.} We fix $n_Q$ and an assignment $\xi$ on $V$, and use Lemma~\ref{good:label} with $\eta=\xi$ and the pins $n_Q$. The martingale $M_j=\mathbf E[v\mid\sigma_{b_1},\dots,\sigma_{b_j}]$ begins with $M_0=0$, and $|M_j-M_{j-1}|\le\operatorname{osc}_j$. The distance of $V$ from $b_j$ is at least $l-4\ge\frac12$. So by Proposition~\ref{good:inputs}(ii) $\operatorname{osc}_j\le Cr_j^{p/2}$, whatever the earlier spins are, and $\Gamma_{n_Q}(b_j,V)\le Cr_j^{p/2}$. The increments of a martingale are orthogonal. Hence
+\[
+ \big(\mathbf E|M_q|\big)^2\le\mathbf E[M_q^2]=\sum_j\mathbf E\big[(M_j-M_{j-1})^2\big]\le C\sum_jr_j^{p/2}\,\mathbf E[\operatorname{osc}_j]\le C\sum_jr_j^{p/2}\,\Gamma_{n_Q}(b_j,V).
+\]
+The right side does not depend on $\xi$. By the triangle inequality for $\xi$, $V+$ and $\xi'$ the number $\tau_n(x)^2$ is at most four times this bound. Let $r_*=e^{-2\nu l/p}$. The sets with $r_j\le r_*$ contribute at most $C\sum_{2^{-k}\le2r_*}2^k2^{-kp}\le Cr_*^{p-1}$, since $p>1$. So
+\begin{equation}\label{good:squares}
+ \tau_n(x)^2\le Cr_*^{p-1}+C\sum_{j:\,r_j>r_*}r_j^{p/2}\,\Gamma_{n_Q}(b_j,V).
+\end{equation}
+
+\emph{3. The defect function.} For $e=\pm$ let $\Phi_j^{e}(n)=\Pp(b_j+\mid n_Q,Ve)/\Pp(b_j+)$ and $\Psi_j^{e}(n)=-\Pp(b_j-\mid n_Q,Ve)/\Pp(b_j-)$. These are increasing functions of $n_Q$, and $\Phi_j^+\ge\Phi_j^-$, $\Psi_j^+\ge\Psi_j^-$. By Proposition~\ref{good:inputs}(i) with \eqref{good:density}, for the sets $b_j$ and $(N\cap Q)\cup V$ and no pins, all quotients in these definitions are at least $e^{-C_0}$, for \emph{all} $n_Q$. Therefore
+\[
+ \Gamma_{n_Q}(b_j,V)=\log\frac{\Pp(b_j+\mid n_Q,V+)}{\Pp(b_j+\mid n_Q,V-)}+\log\frac{\Pp(b_j-\mid n_Q,V-)}{\Pp(b_j-\mid n_Q,V+)}\le e^{C_0}\big(\Phi_j^+-\Phi_j^-+\Psi_j^+-\Psi_j^-\big).
+\]
+So the right side of \eqref{good:squares} is at most a defect function $\omega_x$ with
+\[
+ \Phi^{+}=Cr_*^{p-1}+C\sum_{j:\,r_j>r_*}r_j^{p/2}(\Phi_j^{+}+\Psi_j^{+}),\qquad\Phi^{-}=C\sum_{j:\,r_j>r_*}r_j^{p/2}(\Phi_j^{-}+\Psi_j^{-}).
+\]
+By the tower property $\E[\Phi_j^e\mid Ve]=\Pp(b_j+\mid Ve)/\Pp(b_j+)$, and similarly for $\Psi_j^e$. By Proposition~\ref{good:inputs}(iii) these numbers are $1+O(e^{-\nu l})$ and $-1+O(e^{-\nu l})$. So
+\[
+ |\omega_x|\le Cr_*^{p-1}+C\,e^{-\nu l}\sum_{2^{-k}>r_*}2^k\,2^{-kp/2}\le Cr_*^{p-1}+C\,e^{-\nu l}\,r_*^{\frac p2-1}\le C\,r_*^{p-1}.
+\]
+Here we used $p<2$ and $e^{-\nu l}=r_*^{p/2}$. Since $r_*^{p-1}=e^{-2\nu l(p-1)/p}$, the claim holds with $c_1=\frac{\nu(p-1)}{2p}$.
+\end{proof}
+
+We say that $x$ is \emph{good} for $n$ on the scale $l$, if $\tau_{n,l}(x)\le e^{-c_1l}$, otherwise it is \emph{bad}. So the indicator of the event that $x$ is bad is at most $e^{2c_1l}\omega_x$, and this is a defect function with the size $Ce^{-2c_1l}$. If no pin lies in $Q_l(x)$, then $\omega_x$ is the number $|\omega_x|$. So $x$ is good for $l\ge l_0$.
+
+\begin{lemma}[A good patch]\label{good:patch}
+Let $B\subset Q_1(x)$, and let $W$ be a finite set outside of $Q_l(x)$. Then for all assignments
+\[
+ \Big|\frac{\Pp(B\xi,W\eta\mid n)}{\Pp(B\xi\mid n)\,\Pp(W\eta\mid n)}-1\Big|\le e^{C_0}\,\tau_n(x).
+\]
+\end{lemma}
+\begin{proof}
+Given $n$ and the spins on $T_x$, the spins on $B$ and on $W$ are independent. So $\Pp(B\xi\mid n,W\eta)$ is the mean of $f(\zeta)=\Pp(B\xi\mid n,\sigma_{T_x}=\zeta)$ under the law of $\sigma_{T_x}$ given $n$ and $W\eta$, and $\Pp(B\xi\mid n)$ is its mean under the law given $n$. By the Markov property both laws are averages of the laws $\Pp(\sigma_{T_x}\in\cdot\mid n_Q,\sigma_{\partial Q}=\xi')$ over $\xi'$. So their distance is at most $\tau_n(x)$. By Proposition~\ref{good:inputs}(i) $0\le f\le e^{C_0}\,\Pp(B\xi\mid n)$, since $B$ has distance at least $1$ from $T_x$.
+\end{proof}
+
+\subsection{One good sphere}\label{good:sphere}
+We want to cross the distance $d$. The boxes have the size $l=\kappa d$ with a small number $0<\kappa\le\frac1{64}$. Let $U$ be a set of sites that is covered by $\mathsf p$ cubes $Q_1(x_1),\dots,Q_1(x_{\mathsf p})$. For $1\le i\le m$, $m=\lfloor\frac1{16\kappa}\rfloor$, let $S_i$ be the outer boundary of $\bigcup_jQ_{\varrho_i}(x_j)$ with $\varrho_i=\frac d4+4il$. So $\varrho_i\le\frac d2$. We choose sets $Z_i\subset S_i$ of at most $C\mathsf pd^2$ sites, such that the cubes $Q_1(y)$, $y\in Z_i$, cover $S_i$. The \emph{shell} of $U$ is the set of all sites whose distance from $\{x_1,\dots,x_{\mathsf p}\}$ is between $\frac d4$ and $\frac{3d}4$. We assume that the pins \emph{in the shell} lie in at most two rows. There is no condition on the other pins. Let
+\[
+ \mathcal B_d(U)=\big\{n:\text{ for every }i\le m\text{ there is a site in }Z_i\text{ that is bad for }n\text{ on the scale }\kappa d\big\}.
+\]
+This event depends on the pins in the shell only. If there are no pins in the shell, it is empty for $d\ge d_0(\kappa)$. Then the next proposition, with $\kappa=\frac1{64}$, says that $U$ and $W$ are almost independent for all values of the pins, also if there are pins next to $U$ and next to $W$.
+
+\begin{proposition}[Good pins]\label{good:mixing}
+Let $d\ge d_0(\kappa)$ and $\epsilon=e^{-c_1\kappa d/2}$, and suppose $\mathsf p^2\epsilon\le1$. Let $W$ be a finite set of sites that have distance more than $d$ from $\{x_1,\dots,x_{\mathsf p}\}$, and let $n\notin\mathcal B_d(U)$. Then for all assignments
+\[
+ \Big|\log\frac{\Pp(U\xi,W\eta\mid n)}{\Pp(U\xi\mid n)\,\Pp(W\eta\mid n)}\Big|\le\mathsf p^2\epsilon .
+\]
+For infinite $W$ or $N$ the same holds for almost every $n\notin\mathcal B_d(U)$ and the density of the conditional law of the spins on $U\cup W$ with respect to the product of its marginals.
+\end{proposition}
+\begin{proof}
+Let $S=S_i$ be a sphere without bad sites in $Z_i$. We change the assignment on $U$ in one cube after the other. Let $B=U\cap Q_1(x_j)$, and let $n'$ stand for $n$ and any values of the spins on $U\setminus B$. The boxes $Q_l(y)$, $y\in Z_i$, do not meet $U$. So the sites in $Z_i$ are good for the pins $n'$ too. The sets $b_y=S\cap Q_1(y)$, $y\in Z_i$, cover $S$, and $W$ lies outside of the boxes $Q_l(y)$. So by Lemma~\ref{good:patch} $\Gamma_{n'}(b_y,W)\le Ce^{-c_1l}$. By Lemma~\ref{good:label}(iv), for $\eta$ and $W+$, the laws of $\sigma_S$ given $n'$ and two different assignments on $W$ have a distance of at most $C\mathsf pd^2e^{-c_1l}$ in total variation. Now argue as in the proof of Lemma~\ref{good:patch}, with $S$ in place of $T_x$: the density of the spins on $B$ and $W$ given $n'$ is $1+O(\mathsf pd^2e^{-c_1l})$. So $\Gamma_{n'}(B,W)\le C\mathsf pd^2e^{-c_1l}$. The logarithms for the $\mathsf p$ cubes add up. So $\Gamma_n(U,W)\le C\mathsf p^2d^2e^{-c_1\kappa d}\le\mathsf p^2\epsilon$ for large $d$, and we use \eqref{good:density}. For infinite sets use finite subsets and martingale convergence.
+\end{proof}
+
+\subsection{The other pins are not seen at bounded energy}\label{good:rare}
+We say that $w$ \emph{is made from} $A$ if $w$ arises from the function $A$ of the spins by finitely many steps of two kinds: a conditional expectation $\E[\,\cdot\mid\sigma_X]$ for some set $X$ of sites, and a multiplication by a function of the spins with absolute value at most one. The sets $X$ and the functions may change from step to step, and their number does not matter. For example, let $\pi$ be the law of the row $\sigma_{(0)}$ at time $0$, let $H_R$ be the generator of the Markov chain of the rows (Corollary~\ref{limit3:gap}), let $f\in L^2(\pi)$, and let $t\ge0$ be a multiple of $\frac1R$. Then $(e^{-tH_R}f)(\sigma_{(0)})$ is made from $f(\sigma_{(-t)})$ and from $f(\sigma_{(t)})$, and so are its images under the operators $E_X=\E[\,\cdot\mid\sigma_X]$ for sets $X$ in the row.
+
+\begin{proposition}[Bad pins]\label{good:bad}
+There is $c_2>0$, which does \emph{not} depend on $\kappa$, such that for $d\ge d_0(\kappa)$ and $R\ge R_0$ the following holds, if $\mathsf p\le e^{c_1\kappa d/2}$.
+\begin{enumerate}
+\item Let $w$ be made from $A$, where $A$ depends only on spins outside of the shell of $U$ and on spins with distance more than $2\kappa d$ from the pins in the shell. Then
+\[
+ \E\big[\one_{\mathcal B_d(U)}\,|w|^2\big]\le e^{-c_2d}\,\E|A|^2 .
+\]
+In particular $\Pp(\mathcal B_d(U)\mid\sigma_X)\le e^{-c_2d}$ almost surely, if $X$ is the set of these spins.
+\item Let $y>0$ and $\kappa\le\frac{c_2}{16y}$, let $f$ be a vector in $L^2(\pi)$ with energies at most $y$, that is, in the spectral subspace of $H_R$ for $[0,y]$, and let the pins in the shell lie in the row at time $0$. If $w$ is made from $f(\sigma_{(0)})$, then
+\[
+ \E\big[\one_{\mathcal B_d(U)}\,|w|^2\big]\le e^{-c_2d/2}\,\|f\|^2 .
+\]
+The same holds if the pins in the shell lie in the rows at the times $0$ and $t'>0$, and $w$ is made from $f(\sigma_{(0)})$ or from $f(\sigma_{(t')})$.
+\end{enumerate}
+\end{proposition}
+The rate at which bad pins become rare does not depend on the size of the boxes. The energy costs at most the factor $e^{8y\kappa d}$, since we may replace the row $\sigma_{(0)}$ by a row at the distance $3\kappa d$, and we may choose $\kappa$ after $y$.
+\begin{proof}
+(i) Let $l=\kappa d$, and let $d$ be so large that $l\ge l_0$. A site $y$ with $Q_l(y)\cap N=\emptyset$ is good. Let $Z_i'$ be the set of the $y\in Z_i$ whose box $Q_l(y)$ contains pins. If $\mathcal B_d(U)$ occurs, there are bad sites $y_i\in Z_i'$ for all $i\le m$. So
+\[
+ \one_{\mathcal B_d(U)}\le\sum_{y_1\in Z_1'}\cdots\sum_{y_m\in Z_m'}g_{y_1,\dots,y_m},\qquad g_{y_1,\dots,y_m}=\prod_{i=1}^me^{2c_1l}\,\omega_{y_i} .
+\]
+The boxes $Q_l(y_1),\dots,Q_l(y_m)$ are disjoint, and no site of one of them has a neighbor in another one, since $\varrho_{i+1}-\varrho_i=4l$. They lie in the shell, and their sites have distance at most $2l$ from the pins in the shell. Let $g$ be a product of defect functions of these boxes. If $w=\phi w'$ with $|\phi|\le1$, then $\E[g|w|^2]\le\E[g|w'|^2]$. If $w=\E[w'\mid\sigma_X]$, then
+\[
+ \E\big[g|w|^2\big]\le\E\big[g\,\E[|w'|^2\mid\sigma_X]\big]=\E\big[\E[g\mid\sigma_X]\,|w'|^2\big]\le\E\big[g'|w'|^2\big],
+\]
+where $g'$ is the product of the defect functions of the same boxes and of the same sizes in Lemma~\ref{good:defect}. So we may go back from $w$ to $A$ step by step. At the end condition on all spins outside of the boxes, which determine $A$. By Lemma~\ref{good:defect} we get $\E[g_{y_1,\dots,y_m}|w|^2]\le(Ce^{-2c_1l})^m\,\E|A|^2$. There are at most $(C\mathsf pd^2)^m$ terms. For large $d$ we have $C\mathsf pd^2e^{-2c_1\kappa d}\le e^{-c_1\kappa d}$. Since $m\ge\frac1{32\kappa}$, the claim holds with $c_2=\frac{c_1}{32}$. For the last statement let $A$ be the indicator of an event that depends on $\sigma_X$, and $w=A$.
+
+(ii) Let $t$ be the smallest time that is at least $3\kappa d$, and $f'=e^{tH_R}f$. Then $\|f'\|\le e^{yt}\|f\|$, and $f(\sigma_{(0)})=\E[f'(\sigma_{(-t)})\mid\sigma_{(0)}]$ is made from $A=f'(\sigma_{(-t)})$. The row at the time $-t$ has distance more than $2\kappa d$ from the rows with the pins. So (i) gives the bound $e^{-c_2d+2yt}\|f\|^2$. If $\kappa d\ge1$, then $yt\le y(3\kappa d+\frac1R)\le4y\kappa d\le\frac{c_2d}4$. For $f(\sigma_{(t')})$ use the row at the time $t'+t$.
+\end{proof}
+
+\begin{remark}\label{good:remark}
+(a) Let $f$ and $f_1$ have energies at most $y$, let the pins lie in the rows at the times $0$ and $t'$, and let $w$ and $w_1$ be made from $f(\sigma_{(0)})$ and $f_1(\sigma_{(t')})$. By (ii) and the Cauchy--Schwarz inequality $\E[\one_{\mathcal B_d(U)}|ww_1|]\le e^{-c_2d/2}\|f\|\|f_1\|$. (b) The condition $h\ne0$ enters through Proposition~\ref{good:inputs}(iii) only. Without a field a box with minus spins at its boundary is filled by the wrong phase, and the sizes of the defect functions are not small.
+\end{remark}
+
+\section{The scaling limit below the critical temperature}\label{sec:limit3}
+We show that the limit $\beta\downarrow\beta_c$ with a field on the natural scale exists, and that it is invariant under all Euclidean motions. The difficulty is that a change of the temperature is not a small perturbation. The scaling dimension $E$ of the energy is known to lie between $1$ and $2.71$ only, and for $E\ge\frac32$ we do not expect the law in a box to have a density with respect to the critical one, since the second cumulant of the energy in the box diverges then. Above the critical temperature this was solved in \cite{Hot} by estimates for all cumulants of the bond energies, in which the infinite constants cancel. We show that these estimates hold for $\beta>\beta_c$ too, in a ball. Then we add the field and let the ball grow. For this step we need the field, since it is Theorem~\ref{ring3:weak} that makes distant boundaries harmless.
+
+\subsection{The unit of length}\label{limit3:unit}
+In this subsection lengths are in lattice steps. We write $B_e=\sigma_i\sigma_j$ for a bond $e=ij$. Let $d_r$ be the second norm, at $\beta_c$ and without a field, of the conditional mean of $B_e-\E B_e$, given the spins outside of the Euclidean ball of radius $r$ about an endpoint of $e$. Let $W(r)=r^3d_r$. By \cite[(4.2)]{Hot}
+\begin{equation}\label{limit3:growth}
+ c\,(r'/r)^{0.28}\le\frac{W(r')}{W(r)}\le C\,(r'/r)^{2.01}\qquad(1\le r\le r'),
+\end{equation}
+and by \cite[Proposition~5.1]{Hot} $W(r+1)/W(r)\to1$. For $\beta>\beta_c$ close to $\beta_c$ let
+\begin{equation}\label{limit3:R}
+ R(\beta)=\max\big\{r\in\Z:\ r\ge1,\ (\beta-\beta_c)\,W(r)\le1\big\},\qquad\text{so that }(\beta-\beta_c)\,W(R(\beta))\to1\text{ for }\beta\downarrow\beta_c .
+\end{equation}
+A family $J=(J_e)$ of couplings is called \emph{heated}, as in \cite{Ordered}, if $\beta_c\le J_e\le\beta$ for all bonds. We always mean the law without a field that is the limit of the laws in cubes with a free boundary. Let $D_J(e,r)$ be the number that is defined like $d_r$, for this law and the bond $e$. Let $\delta$ and $N(\beta)$ be as in Section~\ref{ring3:near}. At all distances $|x|<N(\beta)$ the pair function of every heated family differs from the critical one by at most $\delta A_{|x|}$. If $\delta$ becomes smaller, so does $N(\beta)$. So estimates at distances below $N(\beta)$ that hold for one $\delta$ hold for all smaller ones with the same constants.
+
+\begin{proposition}\label{limit3:heated}
+Let $\delta$ be small enough. There are $C,c>0$ such that for all $\beta>\beta_c$ close to $\beta_c$
+\begin{enumerate}
+\item $c\le(\beta-\beta_c)\,W(N(\beta))\le C$, and hence $c\,N(\beta)\le R(\beta)\le C\,N(\beta)$.
+\item For every $C_1$ there are $c_3,C'>0$ with the following property. Let $J$ be heated and $(\beta-\beta_c)W(r)\le C_1$. For all bonds $e$ and $1\le\varrho\le c_3r$ we have $d_\varrho/C'\le D_J(e,\varrho)\le C'd_\varrho$. Let $1\le\varrho'\le\varrho\le c_3r$, and let $f$ be an even function of the spins in a ball of radius $\varrho'$, with mean zero. Then its conditional mean, given the spins outside of the concentric ball of radius $\varrho$, has a second norm of at most $C'(d_\varrho/d_{\varrho'})\|f\|_2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+This is the mirror image of \cite[Section~3]{Hot}, where $\beta<\beta_c$ and all couplings lie between $\beta$ and $\beta_c$. We go through that section.
+
+\emph{1. Transport.} Fix a small $\epsilon>0$ with $E+\epsilon<3$. The assertions of \cite[Lemma~3.1]{Hot} hold for heated $J$ and radii of at most $N(\beta)/C$. They say: $D_J(e,r)/D_J(e,u)$ lies between $c(r/u)^{-E-\epsilon}$ and $C(r/u)^{-E+\epsilon}$, and up to a constant this quotient bounds the prediction of every even function with mean zero from the radius $u$ to the radius $r$. For two bonds at distance $r$ the covariance is of the order $D_J(e,r)D_J(f,r)$. For a positive smooth average $Y$ of products of two spins at mutual distances of the order $s$ we have $Y-\E Y=b\,(B_e-\E B_e)$, up to a relative error $(s/r)^\omega$, as seen from the distance $r$, with $b$ of the order $A_s/D_J(e,s)$. The proof uses facts about the critical continuum theory, namely that $E$ is simple and that the functions of the energy with two spins and with itself are positive. These do not concern $J$. It uses the law of the lattice through the following facts: \cite[Lemmas~2.1, 3.2 and~3.4]{Therm}, the comparison of even lists and the proofs of \cite[Propositions~3.5 and~3.6]{Therm}, the bounds for relative densities of separated sets \cite[Corollary~14.10]{Huang}, the bounds of even moments by pairings, the spatial Markov property, Griffiths' inequality, and at bounded distances only that the couplings lie in a compact subset of $(0,\infty)$. By \cite[Proposition~2.7]{Ordered} the first group holds for heated families, with the moments of \cite[Lemma~2.1]{Therm}, on which the proof of \cite[Proposition~3.6]{Therm} rests. These moments are close to the critical ones up to any prescribed error, if $\delta$ is small and the scale is large. Since the proof of \cite[Lemma~3.1]{Hot} chooses its finitely many accuracies once and for all, a fixed small $\delta$ is enough. (By \cite[Proposition~2.7]{Ordered} the estimates hold at a fixed accuracy for all large scales and all small $\delta$, with thresholds that do not depend on $\beta$.) The bounds for the densities are \cite[Theorem~2.5(iv)]{Ordered}, and even moments are bounded by the sums over pairings, as always without a field, where we use $G_\beta(0,x)\le CA_{\min(|x|,N(\beta))}$ \cite[Section~2]{Ordered} for the pair functions. We do not use \eqref{ring3:pair} here, since it rests on (i).
+
+\emph{2. Stability of the prediction.} There is $a>0$ such that $D_J(e,r)$ is of the order $d_r$ for heated $J$, if $r\le N(\beta)/C$ and $(\beta-\beta_c)W(r)\le a$. This is \cite[Lemma~3.2]{Hot}. We write out the estimate, since the couplings are raised now. Let $e$, $f$ be bonds at a distance of the order $r$. Put $\bar B_g=B_g-\E_JB_g$. Let $K$ be a large constant. For a bond $g$ at distance at most $Kr$ from $e$ let $\varrho=\min(r,1+\operatorname{dist}(g,\{e,f\}))$. Then
+\[
+ \frac\partial{\partial J_g}\Cov_J(B_e,B_f)=\E_J\big[\bar B_e\bar B_f\bar B_g\big],\qquad\Big|\E_J\big[\bar B_e\bar B_f\bar B_g\big]\Big|\le C_K\,D_J(g,\varrho)\,\Cov_J(B_e,B_f).
+\]
+To see the bound, let first $\varrho\ge c_0r$. We replace the three variables by their conditional means given the spins on three disjoint shells of radii of the order $r$. These are bounded by $CD_J(\,\cdot\,,r)$ in the supremum norm: predict first at half of the radius, and use the bounds for densities. By step 1 $\Cov_J(B_e,B_f)$ is of the order $D_J(e,r)D_J(f,r)$. If $\varrho<c_0r$ and $g$ is close to $e$, replace $\bar B_e$ and $\bar B_g$ by their conditional means given two disjoint shells of radii of the order $\varrho$. Their product, minus its mean, is an even function of the spins in a ball of radius $C\varrho$ with a second norm of at most $CD_J(e,\varrho)D_J(g,\varrho)$. By step 1 its prediction at a distance of the order $r$ has a second norm of at most $CD_J(e,r)D_J(g,\varrho)$. Pair this with the prediction of $\bar B_f$. The mean that was subtracted contributes nothing, since $\bar B_f$ has mean zero. For bounded $\varrho$ and for $g=e$ use the variables themselves.
+
+Now let $J$ be any family with couplings between $\beta_c$ and $\beta$ in the ball of radius $Kr$ about $e$, and critical couplings outside. Put $J_g(v)=\min(J_g,\beta_c+v)$ for $0\le v\le\beta-\beta_c$, and let $M(v)$ be the supremum of $D_{J'}(g,r)$ over all bonds $g$ and all $J'$ with couplings in $[\beta_c,\beta_c+v]$. By step 1 $D_{J(v)}(g,\varrho)\le CM(v)(r/\varrho)^{E+\epsilon}$, and since $E+\epsilon<3$ the sum over $g$ is at most $C_Kr^3M(v)$. So the logarithm of $\Cov_{J(v)}(B_e,B_f)$ differs from the one at $v=0$ by at most $I(v)=C_Kr^3\int_0^vM(v')\,dv'$. For three bonds at mutual distances of the order $r$ the three covariances determine $D_J(e,r)^2$ up to constants, as the quotient of the product of two of them and the third one. Hence $D_{J(v)}(e,r)\le Cd_re^{3I(v)/2}$, and also $D_{J(v)}(e,r)\ge cd_re^{-3I(v)/2}$. If the couplings outside of the ball are changed too, both sides change by a constant factor only, as in \cite{Hot}: the conditional mean of $B_e$ given a shell inside of the ball is the same function for both laws, and by the bounds for densities the two laws of the spins on this shell have a bounded density with respect to each other. So $M(v)\le Cd_re^{3I(v)/2}$. The derivative of $e^{-3I(v)/2}$ is therefore at least $-C'r^3d_r=-C'W(r)$, and $e^{-3I(v)/2}\ge1-C'vW(r)\ge\frac12$ for $vW(r)\le a=\frac1{2C'}$. This proves the claim.
+
+\emph{3. The lower bound in (i).} Suppose that $(\beta-\beta_c)W(N)\to0$ for a sequence $\beta\downarrow\beta_c$, $N=N(\beta)$. Let $|z|=N$ and $G_\beta(0,z)-G_{\beta_c}(0,z)\ge\delta A_N$. Let $J^{\rm m}$ be $\beta_c$ in the cube $Q_{KN}$ and $\beta$ outside. In the proof of \cite[Proposition~2.10]{Ordered}, exterior step, it is shown that $G_{J^{\rm m}}(0,z)-G_{\beta_c}(0,z)\le\frac\delta2A_N$ for a constant $K=K(\delta)$. Now raise the couplings in $Q_{KN}$ to $\beta$. The derivative of the pair is the sum of $\Cov_J(B_f,\sigma_0\sigma_z)$ over the bonds $f$ in this cube, with heated $J$. Let $r$ be a small fixed fraction of $N$, and $\varrho=\min(r,\max(1,\operatorname{dist}(f,\{0,z\})))$. As in the proof of \cite[Lemma~2.9]{Ordered} we have
+\[
+ |\Cov_J(B_f,\sigma_0\sigma_z)|\le C\,A_N\,D_J(f,c\varrho).
+\]
+Indeed let first $\varrho=r$. Replace $\bar B_f$, $\sigma_0$ and $\sigma_z$ by their conditional means given three disjoint shells of radii of the order $r$. The first one has the second norm $D_J(f,cr)$, and the other two are at most $CA_N^{1/2}$ by \cite[Theorem~2.5(i)]{Ordered}. If $\varrho<r$ and $f$ is close to $0$, let $X_f$ and $X_0$ be the conditional means of $\bar B_f$ and $\sigma_0$ given two disjoint shells of radii of the order $\varrho$, and $X_z$ the one of $\sigma_z$ given a shell of radius $cN$. Then $X_fX_0$ is an odd function of the spins in a ball of radius $C\varrho$ with $\|X_fX_0\|_1\le D_J(f,c\varrho)\,CA_\varrho^{1/2}$, and $|X_z|\le CA_N^{1/2}$. By \cite[Theorem~2.5(iv)]{Ordered} the density of the spins in the two balls is $1+O((A_N/A_\varrho)^{1/2})$ with respect to the product, and $X_fX_0$ has mean zero. So $|\E_J[X_fX_0X_z]|\le C(A_N/A_\varrho)^{1/2}\,D_J(f,c\varrho)A_\varrho^{1/2}\,A_N^{1/2}$, as claimed. By steps 1 and 2 $D_J(f,c\varrho)\le Cd_r(r/\varrho)^{E+\epsilon}$. There are at most $C\varrho^2$ bonds at each distance $\varrho<r$ from $\{0,z\}$ and $C(KN)^3$ bonds in all. Since $E+\epsilon<3$, the sum over $f$ is at most $C_KA_NN^3d_r\le C_K'A_NW(N)$. So $\delta A_N\le C_K'(\beta-\beta_c)W(N)A_N+\frac\delta2A_N$, a contradiction.
+
+\emph{4. The upper bound in (i).} Let $r\le c_1N$ be large and $(\beta-\beta_c)W(r)\le a$. Let $Y$ be the product of two positive normalized smooth averages of spins in two balls of radius of the order $r$, at mutual distances of the order $r$ from each other and from a third ball of this size. We raise only the couplings in the third ball from $\beta_c$ to $\beta$. By Griffiths' inequality this raises the mean of $Y$ by at most $\E_\beta Y-\E_{\beta_c}Y\le C\delta A_r$. For every heated $J$ and every bond $e$ in the third ball $\Cov_J(B_e,Y)\ge cA_rd_r$, by steps 1 and 2 and the positivity of the critical function of an energy and two spins, exactly as in the proof of \cite[Proposition~3.3]{Hot}. So $c\,(\beta-\beta_c)W(r)A_r\le C\delta A_r$, and $(\beta-\beta_c)W(r)\le C_2\delta$ with $C_2$ independent of $\delta$: fix one admissible $\bar\delta$ for the constants in steps 1 and 2 and use $\delta\le\bar\delta$. Take $\delta$ so small that $C_2\delta$ times the largest quotient $W(2r)/W(r)$ is less than $a$. If $r$ runs through the powers of two between a large constant and $c_1N$, then $(\beta-\beta_c)W(r)$ begins with a small number, and by the last bound it can never pass from below $C_2\delta$ to above $a$. So $(\beta-\beta_c)W(c_1N)\le C_2\delta$ up to a constant factor, and \eqref{limit3:growth} gives the upper bound. By \eqref{limit3:R} and \eqref{limit3:growth} $R(\beta)$ is of the order $N(\beta)$.
+
+\emph{5. (ii).} By (i) and \eqref{limit3:growth} $N(\beta)\ge c_4r$ with $c_4$ depending on $C_1$. For small $c_3$ and $\varrho\le c_3r$ we have $\varrho\le N(\beta)/C$ and $(\beta-\beta_c)W(\varrho)\le CC_1c_3^{0.28}\le a$. So the first claim is step 2. The second one is step 1 with the first claim.
+\end{proof}
+
+\subsection{A ball without a field}\label{limit3:ballsec}
+From now on lengths are in units of $R=R(\beta)$ lattice steps, and $S$, $\mathsf b_R$ and $X_R(f)=S^{-1}\sum_xf(x)\sigma_x$, $x\in R^{-1}\Z^3$, are as in Section~\ref{ring3:near}. For $K\ge1$ let $\mu_{K,R}$ be the law on the whole lattice without a field, with the coupling $\beta$ on the bonds with both endpoints in the Euclidean ball $\Omega_K$ of radius $K$ about the origin, and $\beta_c$ on all other bonds. There is one such law, since there is only one state at $\beta_c$ and only finitely many bonds are changed.
+
+\begin{proposition}\label{limit3:ball}
+Let $f_1,\dots,f_\ell$ be bounded real functions on $\R^3$ with support in $\Omega_K$ that are continuous outside of a closed set of measure zero. For $\beta\downarrow\beta_c$ the moments $\E_{\mu_{K,R}}[X_R(f_1)\cdots X_R(f_\ell)]$ converge. The limits do not change if every $f_i$ is replaced by $f_i\circ\mathsf U$ with the same $\mathsf U\in O(3)$. For all $k\ge1$
+\begin{equation}\label{limit3:wick}
+ \E_{\mu_{K,R}}[X_R(f)^{2k}]\le(2k-1)!!\,(C_K\|f\|_\infty)^{2k}\qquad(\operatorname{supp}f\subset\Omega_K).
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Griffiths' inequality the pair function of $\mu_{K,R}$ is at most $G_\beta$, and even moments are bounded by the sums over pairings. By \eqref{ring3:pair} $\sum_yG_\beta(x,y)$, $y\in\Omega_K$, is at most $C_KR^3A_R$. This is \eqref{limit3:wick}, since $S^2$ is of the order $R^6A_R$.
+
+For $r\ge1$ and $0\le s\le2$ let $\mu^{(s)}_r$ be the law without a field, with the coupling $\beta_c+s/W(r)$ on the bonds with both endpoints in the ball of radius $Kr$ lattice steps, and $\beta_c$ on the other ones. So $\mu_{K,R}=\mu_R^{(s)}$ for $s=(\beta-\beta_c)W(R)$, and $s\to1$ for $\beta\downarrow\beta_c$. Let $\mathsf m_r(s)$ be the moment in question, formed with $\mu_r^{(s)}$ and with $r$ in place of $R$. This is a smooth function of $s$, and
+\[
+ \frac{d^k}{ds^k}\mathsf m_r(s)=\frac1{W(r)^k}\sum_{e_1,\dots,e_k}\kappa_s\big(X_r(f_1)\cdots X_r(f_\ell);B_{e_1};\dots;B_{e_k}\big)
+\]
+is a sum of joint cumulants, in which the product of the fields occupies one slot. We claim that there are $C$ and $r_0$, which depend on $K$ and the $f_i$, with
+\begin{equation}\label{limit3:cumulants}
+ \Big|\frac{d^k}{ds^k}\mathsf m_r(s)\Big|\le C^{k+1}\,k!\qquad(k\ge0,\ 0\le s\le2,\ r\ge r_0).
+\end{equation}
+For $\beta_c-s/W(r)$ in place of $\beta_c+s/W(r)$ this is \cite[Proposition~4.2(1)]{Hot}. The proof there uses the spatial Markov property, the invariance under $\sigma\mapsto-\sigma$, the bounds for the critical numbers $A_r$, $d_r$ and $W(r)$, and three facts about the law, (I1) to (I3) in \cite[Section~4.2]{Hot}, for radii of at most $c_0r$ with some $c_0>0$. We verify them for $\mu_r^{(s)}$. For all $s$ this is a heated family for $\beta'=\beta_c+2/W(r)$, and $(\beta'-\beta_c)W(r)=2$. (I1) is Proposition~\ref{limit3:heated}(ii). By Proposition~\ref{limit3:heated}(i) and \eqref{limit3:growth} $N(\beta')\ge cr$. (I2) are the bounds for the densities of separated sets, that is, \cite[Theorem~2.5(iv)]{Ordered}, which holds up to radii $c\,N(\beta')$. (I3) says that the mean of $\sigma_x$, given any spins outside of the cube of radius $l$ about $x$, is at most $CA_l^{1/2}$ in absolute value. In \cite{Hot} this is stated for all $l$, but the proof uses it for radii of at most a constant times the side of the largest cells of its grids, and this side is at most $c_0r$. So we need it for $l\le Cc_0r$ only, and we may choose $c_0$ small. By Griffiths' inequality it is at most the mean in a cube with plus spins outside and the coupling $\beta'$, and we use \cite[Theorem~2.5(i)]{Ordered}. This proves \eqref{limit3:cumulants}.
+
+So every sequence $r\to\infty$ has a subsequence along which $\mathsf m_r$ converges on $[0,2]$, uniformly and with all derivatives. The limit satisfies \eqref{limit3:cumulants}. Hence it is real analytic on $[0,2]$, and it is determined by its derivatives at $s=0$. These are the limits of critical cumulants. By \cite[Proposition~5.2]{Hot}, and for $k=0$ by the convergence of the critical moments, they exist, do not depend on the subsequence, and do not change if all $f_i$ are replaced by $f_i\circ\mathsf U$. So $\mathsf m_r$ converges uniformly on $[0,2]$ to a function with this invariance. Take $r=R$ and $s=(\beta-\beta_c)W(R)\to1$.
+\end{proof}
+
+\subsection{The whole space with a field}\label{limit3:space}
+\begin{theorem}\label{limit3:bulk}
+Let $u\ne0$ and $h=u/S$, and let $\beta\downarrow\beta_c$. Under the states $\Pp_R$ of Theorem~\ref{ring3:weak} the fields $X_R$ converge in law, with all moments, to a random field $X$ on $\R^3$. It is invariant under all Euclidean motions and reflection positive. The quantum field theory that it defines has one vacuum, it has other states, and it has a mass gap $m\in(0,\infty)$. On the lattice, for some $\nu>0$,
+\begin{equation}\label{limit3:lattice}
+ |\E_R\sigma_x|\le CA_R^{1/2},\qquad0\le\Cov_R(\sigma_x,\sigma_y)\le\begin{cases}CA_{\max(|x-y|R,1)}&(|x-y|\le1),\\CA_R\,e^{-\nu|x-y|}&(|x-y|\ge1).\end{cases}
+\end{equation}
+In particular $\Var X_R(f)\le C\|f\|_{2,R}^2$ with $\|f\|_{2,R}^2=R^{-3}\sum_{x\in R^{-1}\Z^3}|f(x)|^2$. For the step field of Section~\ref{sec:readings8}, where $f(x)$ is replaced by the mean of $f$ over the cell of $x$, the variance is at most $C\|f\|_2^2$.
+\end{theorem}
+\begin{proof}
+We may assume $u>0$.
+
+\emph{1. The lattice.} Given any spins on $\partial Q_{1/5}(x)$, the mean of $\sigma_x$ is at most $CA_R^{1/2}$ in absolute value. Indeed for plus spins and without a field this is Proposition~\ref{ring3:inputs}(iii), and the field raises the mean by at most $uS^{-1}\sum_yG_\beta(x,y)\le CuS^{-1}R^3A_R$, by \cite[Corollary~1.3]{DSS} and \eqref{ring3:pair}, where $y$ runs through $Q_{1/5}(x)$. For minus spins use symmetry, and that the field raises the mean. This gives the first bound. For $|x-y|\ge1$ the covariance is the one of the two conditional means given the spins on $\partial Q_{1/5}(x)$ and on $\partial Q_{1/5}(y)$. These sets have distance at least $\max(\frac12,|x-y|-\frac12)$ for large $R$. So Theorem~\ref{ring3:weak} gives the bound $CA_Re^{-\nu|x-y|}$. For $|x-y|\le1$ the covariance is at most $G_\beta(x,y)$ by \cite[Corollary~1.3]{DSS}, and we use \eqref{ring3:pair}. So the sum of the covariances over $y$ is at most $CR^3A_R$, and $\Var X_R(f)\le C\|f\|_{2,R}^2$. Moreover, for $f$ with support in a cube of side one the variance of $X_R(f)$ is at most $C\|f\|_\infty^2$ in every further field. So the logarithm of $\E_R[e^{aX_R(f)}]$ is at most $C(|a|+a^2)$ for real $a$, if $\|f\|_\infty\le1$.
+
+\emph{2. A ball with a field.} Let $\mu^u_{K,R}$ be the law with the density proportional to $e^{uX_R(\one_{\Omega_K})}$ with respect to $\mu_{K,R}$. This adds the field $h$ in the ball. By \eqref{limit3:wick} we may expand the exponential, and the series for $\E_{\mu_{K,R}}[X_R(f_1)\cdots X_R(f_\ell)e^{uX_R(\one_{\Omega_K})}]$ converges uniformly in $R$. So by Proposition~\ref{limit3:ball}, which allows the test $\one_{\Omega_K}$, the moments of $\mu^u_{K,R}$ converge for $\beta\downarrow\beta_c$, and the limits are invariant under $O(3)$.
+
+\emph{3. The whole space.} Let $f_1,\dots,f_\ell$ be bounded and continuous outside of a closed set of measure zero, with support in $\Omega_L$, $L\ge1$, and let $K\ge16L$. Let $\Lambda=Q_{K/2}(0)$. The law $\mu^u_{K,R}$ and the state $\Pp_R$ have the same couplings and the same field on all bonds and sites that meet $\Lambda$. So given the spins on $\partial\Lambda$ they have the same conditional law in $\Lambda$. Cover $Q_L(0)$ by $CL^3$ cubes of radius one. By Lemma~\ref{good:label}(iv) without pins, and Theorem~\ref{ring3:weak}, two such conditional laws on $Q_L(0)$ have a distance of at most $CL^3e^{-\nu K/4}$ in total variation. The same holds for the laws of the spins on $Q_L(0)$ under $\mu^u_{K,R}$ and under $\Pp_R$. The second moments of $X_R(f_1)\cdots X_R(f_\ell)$ under both laws are bounded, uniformly in $R$ and $K$: the bounds in step 1 for the exponential moments in cubes of side one use only the spins on the boundary of a slightly larger cube, so they hold for both laws. By the Cauchy--Schwarz inequality the moments of the two laws differ by at most $C_fe^{-\nu K/8}$, uniformly in $R$. By step 2 the upper and the lower limit of $\E_R[X_R(f_1)\cdots X_R(f_\ell)]$ differ by at most $2C_fe^{-\nu K/8}$. Let $K\to\infty$. So the moments converge, and the limits are invariant under $O(3)$. They are also invariant under translations: approximate a translation by $v$ by shifts $v_R\to v$ of the lattice. For tests in a bounded set the sum of the covariances with $G_\beta$ gives $\|X_R(f)\|_{L^k}\le C_k\|f\|_{2,R}$, uniformly in $R$, since the variance has this bound in every further field. And $\|f(\cdot-v)-f(\cdot-v_R)\|_{2,R}\to0$, because $f$ is bounded and continuous outside of a closed set of measure zero. The moments grow slowly with $k$. Let $f$ be real and bounded with compact support, and continuous outside of a closed set of measure zero. In every further field the variance of $X_R(f)$ is at most $S^{-2}\sum_{x,y}|f(x)f(y)|\,G_\beta(x,y)$ by \cite[Corollary~1.3]{DSS}. So for all real $a$ the logarithm of $\E_R[e^{a(X_R(f)-\E_RX_R(f))}]$ is at most $\frac{a^2}2$ times this number. With the bound for the mean in step 1, \eqref{ring3:pair} and \eqref{ring3:powers} this gives in the limit
+\begin{equation}\label{limit3:growthk}
+ \|X(f)\|_{L^k}\le C\|f\|_1+C\sqrt k\,\Big(\iint|f(x)f(y)|\,\big(|x-y|^{-p_+}+1\big)\,dx\,dy\Big)^{1/2}\qquad(k\ge1),
+\end{equation}
+with $C$ independent of $f$ and $k$. For other bounded $f$ with compact support $X(f)$ is defined by approximation with continuous functions that are uniformly bounded, and the bound remains true. If $f$ has its support in a cube of side one, the right side is at most $C\sqrt k\,\|f\|_\infty$, since $p_+<3$, and $\|X_R(f)\|_{L^k}$ has the same bound, uniformly in $R$. In particular the moments determine the laws. For a Schwartz function $f$ cut space into cubes $q$ of side one. By Minkowski's inequality $\E_R[|X_R(f)|^k]^{1/k}\le C\sqrt k\sum_q\sup_q|f|$. So the moments converge for Schwartz functions too, and the fields are tight on the space of tempered distributions by the argument with weighted Hermite coefficients in \cite[Lemma~3.4]{Huang}, which uses only such bounds for the second moments. Hence they converge in law on this space.
+
+\emph{4. The quantum field theory.} On the lattice the law is reflection positive in the coordinate planes. This passes to the limit, and by the rotations it holds for all planes. The relativistic theory is obtained by the reconstruction theorem as in \cite[Section~5.1]{Goel211}. The bound (5.1) there, on which the growth condition and the density of the products of fields at ordered times rest, is replaced by \eqref{limit3:growthk}. Indeed the growth with $\sqrt k$ is the one of (5.1). For a bounded $f$ with support in a bounded part of a slab of time width $\delta$ the right side of \eqref{limit3:growthk} is at most $C_k\delta\|f\|_\infty$, since $|x-y|^{-p_+}$ is at most the same power of the distance in space, and $p_+<2$. This is the estimate for thin slabs there. The bound of \cite[Remark~5.1]{Goel211} for joint tests uses only that the means of products of spins are not negative for $u>0$. By \eqref{limit3:lattice} covariances of fields that are smeared with tests of compact support decay exponentially in the time, with the rate $\nu$. The same holds for bounded Lipschitz functions of finitely many smeared fields: such a function $F$ has a positive linear smear $L$ with compact support for which $L+F$ and $L-F$ are increasing, so its covariances are at most those of $L$, by association. These functions are dense. So, as in \cite[Section~2]{Goel211}, the constants are the only vacuum vectors, and the rest of the spectrum of $H$ is contained in $[\nu,\infty)$.
+
+It remains to show that there are other states. Let $f\ge0$, $\int f=1$, be supported in a ball of radius $r$ about the point $(3r,0,0)$, at positive times, and let $\theta f$ be its reflection. A field $h>0$ raises the mean of a product of two spins, by Griffiths' inequality. So $\E_R[\sigma_x\sigma_y]\ge G_\beta(x,y)\ge cA_{|x-y|R}$, and by \eqref{ring3:powers} $A_{|x-y|R}\ge c\,|x-y|^{-p}A_R$ for $|x-y|\le1$. In the limit
+\[
+ \Cov(X(\theta f),X(f))\ge c\,r^{-p}-C ,
+\]
+since the mean of $X(f)$ is bounded by \eqref{limit3:lattice}. For small $r$ this is positive. So $X(f)\Omega$ is not a multiple of $\Omega$, and $m<\infty$.
+\end{proof}
+
+\begin{corollary}\label{limit3:gap}
+Let $\nu$ be the rate of Theorem~\ref{ring3:weak}, let $\pi$ be the law of an infinite row under $\Pp_R$, and let $H_R\ge0$ be the generator of the reversible Markov chain of the rows, as in \cite[Section~4.1]{Goel211} for periodic rows and in \cite[Section~2]{PartOne} for the infinite row: $e^{-H_R/R}$ is the transfer operator on $L^2(\pi)$ for one step of the lattice. It is a positive operator, since the couplings are between nearest neighbors. For $R\ge R_0$ all positive energies of the infinite row are at least $\nu$, that is, $\langle f,e^{-tH_R}f\rangle\le e^{-\nu t}\|f\|^2$ for $t\ge0$ and all $f\in L^2(\pi)$ with mean zero.
+\end{corollary}
+\begin{proof}
+Let $f$ have mean zero and depend on finitely many spins. Reveal the spins on its support patch by patch. By Lemma~\ref{good:label}(iv) without pins the laws of these spins, given different values of the row at time $t$, have a distance of at most $C_fe^{-\nu t}$. So $|\langle f,e^{-tH_R}f\rangle|\le C_f'e^{-\nu t}$ for bounded $f$ and large $t$, and the spectral measure of $f$ has no mass in $[0,\nu)$. These functions are dense in the functions with mean zero.
+\end{proof}
+The rate $\nu$ may be smaller than the gap $m$ of the limit theory. For the completeness we need one positive number only.
+
+\section{Bounded regions and finite readings}\label{sec:readings8}
+A bounded part of the lattice acts on distant spins only through finitely many smeared field variables, up to a small error. This is Lemma~II.2.4 of \cite{PartTwo}. It is proved there above the critical temperature without a field, and in \cite{PartThree} with a field for $\beta\le\beta_c$. We prove it for the states $\Pp_R$ of Theorem~\ref{ring3:weak}. The new point is the law with which we compare. For $\beta>\beta_c$ the model without a field has two phases. But its free state is homogeneous and reflection positive, and this is enough.
+
+Lengths are in units of $R$ lattice steps, as in Section~\ref{sec:ring3}. So sites are points of $R^{-1}\Z^3$, $h=u/S$ and $S=R^3/\mathsf b_R$, where $\mathsf b_R^2$ is of the order $A_R^{-1}$. We may assume $u>0$. Let $\Pp_0$ be the free state with the coupling $\beta$ and without a field, that is, the limit of the laws in cubes with a free boundary. The step field $\phi=\phi_R$ equals $R^3S^{-1}\sigma_i=\mathsf b_R\sigma_i$ on the cell of $i$, the cube of side $\frac1R$ about the site $i$. We always assume that $\beta>\beta_c$ is so close to $\beta_c$ that $R=R(\beta)\ge R_0$, where $R_0$ may depend on the geometry and on $u$. (So $R$ runs through the values of the function $R(\beta)$, which tend to infinity.)
+
+\subsection{Densities}
+\begin{lemma}\label{read8:density}
+Let $\frac1R\le r\le1$, let $U$ be a set of sites that is contained in the union of $q$ cubes $Q_r(x_1),\dots,Q_r(x_q)$ about sites, and let $V$ have distance at least $\frac r2$ from $U$. As in Section~\ref{good:setting} pinned sites are left out of $U$ and $V$. For the Ising model with the coupling $\beta$ on any finite set of sites, with any fields and any pins $n$,
+\[
+ e^{-qC_0}\le\frac{\Pp(U\xi\mid V\eta,n)}{\Pp(U\xi\mid V\eta',n)}\le e^{qC_0}\qquad\text{for all assignments }\xi,\eta,\eta' ,
+\]
+with the constant $C_0$ of Proposition~\ref{ring3:inputs}. So the density of the law of the spins on $U$ given $V\eta$ and $n$, with respect to their law given $n$ only, lies between $e^{-qC_0}$ and $e^{qC_0}$. This holds for $\Pp_R$ and $\Pp_0$ too, also with an additional field on a finite set, and for infinite $V$ almost surely.
+\end{lemma}
+\begin{proof}
+Write $U$ as a disjoint union of sets $B_1,\dots,B_q$, each in one cube of radius $r$. The probability of $U\xi$ is the product over $j$ of the probabilities of $B_j\xi$ given $n$ and the spins $\xi$ on $B_1,\dots,B_{j-1}$. All cross ratios of $B_j$ and $V$, given these pins, are at most $e^{C_0}$ by Proposition~\ref{ring3:inputs}(i). Clear the denominators and sum over the second assignment on $B_j$. So each factor changes by at most $e^{\pm C_0}$, if $\eta$ is replaced by $\eta'$. The second claim is the average over $\eta'$. For the states on the whole lattice condition on the spins outside of a large cube. The bound holds with the set $V'$ in place of $V$ that contains also the sites next to this cube, for all assignments $\eta,\eta'$ on $V'$. So it holds for the averages over the spins on $V'\setminus V$, whatever their laws given $\eta$ and given $\eta'$ are. For infinite $V$ use martingale convergence.
+\end{proof}
+
+We also need the size of the sum of the spins in the field. By \cite[Corollary~1.3]{DSS} the covariance of two spins is, with all fields and pins, at most $G_\beta$. So for every set $Q$ in a cube of radius $a$, by \eqref{ring3:pair} and since $S^2$ is of the order $R^6A_R$,
+\begin{equation}\label{read8:var}
+ h^2\Var\Big(\sum_{i\in Q}\sigma_i\Big)\le C_au^2\qquad\text{for all further fields and pins.}
+\end{equation}
+The function $\psi(q)=\log\E[e^{qh\sum_Q\sigma_i}]$ is convex, and $\psi''\le C_au^2$. So $\psi(q)\le q\psi'(0)+\frac12C_aq^2u^2$ and $\psi(1)\ge\psi'(0)$. Hence for $q\ge1$
+\begin{equation}\label{read8:tilt}
+ \E\big[e^{qh\sum_Q\sigma_i}\big]\le e^{C_aq^2u^2}\big(\E\,e^{h\sum_Q\sigma_i}\big)^q .
+\end{equation}
+
+\subsection{The moments without a field}
+Let $K\subset\R^3$ be a finite union of closed boxes, and
+\[
+ F_{R,j}(x_1,\dots,x_j)=\E_0\big[\phi(x_1)\cdots\phi(x_j)\big],\qquad x_1,\dots,x_j\in K .
+\]
+By \eqref{ring3:pair} and \eqref{ring3:powers}
+\begin{equation}\label{read8:pair}
+ 0\le F_{R,2}(x,y)\le C_K|x-y|^{-p_+}\qquad(x,y\in K,\ x\ne y).
+\end{equation}
+Indeed for sites $i\ne i'$ at a distance of at most one we have $\mathsf b_R^2G_\beta(i,i')\le CA_{|i-i'|R}/A_R\le C|i-i'|^{-p_+}$, and points in their cells have distance at most $2|i-i'|$. For larger distances the left side is bounded. For points in the same cell $|x-y|\le\frac1R$, and $\mathsf b_R^2\le CA_1/A_R\le CR^{p_+}$. For even $j$ the function $F_{R,j}$ is at most the sum over all pairings of the products of the functions $F_{R,2}$ of the pairs, as for every ferromagnetic Ising model without a field \cite[(2.9)]{Huang}. For odd $j$ it vanishes.
+
+\begin{lemma}\label{read8:kernels}
+\begin{enumerate}
+\item $\|F_{R,j}\|_{L^2(K^j)}\le\big(C_Kj^{p_+/6}\big)^j$ for all even $j\ge2$.
+\item For every $j$ the functions $F_{R,j}$ lie in a compact subset of $L^2(K^j)$.
+\item For two independent copies $\phi,\phi'$ under $\Pp_0$ and every $\mathsf t>0$
+\[
+ \sup_R\ \E_0\otimes\E_0\exp\Big(2\mathsf t\int_K\phi\,\phi'\Big)<\infty .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) This is the count of \cite[Lemma~15.3]{Huang}. Let $Z=\int_K\phi\phi'$. Then $\|F_{R,j}\|_2^2=\E_0\otimes\E_0[Z^j]$ since the copies are independent. Let $m=\lceil j^{1/3}\rceil$. If $R\le2m$, then $|Z|\le C\mathsf b_R^2\le CR^{p_+}\le Cm^{p_+}$. Let $R>2m$. Divide space into cubes of side $\frac1m$. For such a cube $D$ let $Z_D$ be the contribution to $Z$ of the cells whose sites lie in $D$, and let $D_*$ be the part of $K$ that is covered by these cells. For even $k$ the bound by pairings and the triangle inequality give
+\[
+ \E_0\otimes\E_0[Z_D^k]=\|F_{R,k}\|_{L^2(D_*^k)}^2\le\big((k-1)!!\big)^2\,\|F_{R,2}\|_{L^2(D_*^2)}^k .
+\]
+By \eqref{read8:pair} the square of $\|F_{R,2}\|_{L^2(D_*^2)}$ is at most $C\int_{D_*^2}|x-y|^{-2p_+}\le Cm^{2p_+-6}$, since $2p_+<3$. So the norm of $Z_D$ in $L^k$ is at most $ak$ with $a=Cm^{p_+-3}$, for all $k\ge1$. There are at most $Cm^3\le C'j$ cubes that contribute. Colour them with eight colours, so that two cubes of the same colour have distance at least $\frac1m$. For the cubes $D^1,\dots,D^q$ of one colour the joint law of their spins has a density of at most $e^{qC_0}$ with respect to the product of the laws: the sites in $D^i$ lie in a cube of radius $\frac1m$ about one of them, so we may apply Lemma~\ref{read8:density} with $r=\frac1m$ to $D^i$ and the union of $D^{i+1},\dots,D^q$, one after the other. For two copies the density is at most $e^{2qC_0}\le e^{Cj}$. Since $k!\ge(k/e)^k$, we have $\E\exp(|Z_D|/(2ea))\le\sum_{k\ge0}2^{-k}=2$, where $\E$ is the mean for the two copies. So for each colour
+\[
+ \E\exp\Big(\frac1{2ea}\sum_i|Z_{D^i}|\Big)\le e^{Cj}\,2^{q}\le e^{C'j},\qquad\Big\|\sum_i|Z_{D^i}|\Big\|_{L^j}\le\big(j!\,(2ea)^je^{C'j}\big)^{1/j}\le C''aj .
+\]
+Sum over the colours. So the norm of $Z$ in $L^j$ is at most $Cm^{p_+-3}j\le Cj^{p_+/3}$, and this is (i).
+
+(iii) The $j$th term of the exponential series is $\frac{(2\mathsf t)^j}{j!}\|F_{R,j}\|_2^2\le\frac{(2\mathsf t)^j}{j!}C^{2j}j^{jp_+/3}$, and $p_+<3$.
+
+(ii) Fix an even $j$. For $2<q<3/p_+$ the bound by pairings and \eqref{read8:pair} bound $F_{R,j}$ in $L^q(K^j)$, uniformly in $R$, since each variable occurs in one pair only. For $\kappa>0$ let $\mathcal G_\kappa\subset K^j$ be the set of all $(x_1,\dots,x_j)$ such that, in each of the three coordinate directions, the coordinates of the $j$ points have mutual distances of at least $\kappa$. The measure of $K^j\setminus\mathcal G_\kappa$ tends to zero with $\kappa$. So by H\"older's inequality the norm of $F_{R,j}$ in $L^2(K^j\setminus\mathcal G_\kappa)$ tends to zero with $\kappa$, uniformly in $R$. We claim that for $x,x'\in\mathcal G_\kappa$ and $R\ge R(\kappa)$
+\begin{equation}\label{read8:lip}
+ |F_{R,j}(x)|\le C_{\kappa,j},\qquad|F_{R,j}(x)-F_{R,j}(x')|\le C_{\kappa,j}\big(|x-x'|+\tfrac1R\big)\quad\text{if }|x-x'|\le c\kappa .
+\end{equation}
+So for every small $\zeta>0$ and $R\ge\frac1\zeta$ the function $F_{R,j}$ on $\mathcal G_\kappa$ is, up to an error of $C\zeta$, constant on the cubes of side $\zeta$ in $K^j$. Up to this error it lies in a bounded subset of a space of finite dimension. For each of the finitely many $R<\frac1\zeta$ the functions $F_{R,j}$ of all $\beta$ with $R(\beta)=R$ are bounded and constant on products of cells, so they form a bounded subset of a space of finite dimension too. Together this shows that all $F_{R,j}$ lie in a compact set.
+
+We prove \eqref{read8:lip}. The first bound follows from the pairings. For the second one move one coordinate of one point at a time. For small $c$ all configurations on the way have mutual distances of at least $\frac\kappa2$ in each coordinate direction. (They need not lie in $K$, but the functions $F_{R,j}$ are defined everywhere, and \eqref{read8:pair} holds on every bounded set.) So it is enough to move one point in one coordinate direction, say the first one, by at most $\frac\kappa{16}$. Take this direction as the time. A box with a free boundary that is symmetric about a plane through sites, or about a plane halfway between two planes of sites, has a law that is reflection positive with respect to this plane. So $\Pp_0$ is reflection positive with respect to all these planes, and it is invariant under translations. Let $\mathcal K$ be the Hilbert space of the functions of finitely many spins at times $\ge0$ with the inner product $\E_0[\overline{\theta f}\,g]$, where $\theta$ is the reflection at time $0$ and functions of norm zero are identified with $0$. The shift by one lattice step defines an operator $\mathsf T$ on $\mathcal K$ with $0\le\mathsf T\le1$ and $\mathsf T1=1$, and a spin at time $0$ defines a multiplication operator of norm one. (There are two phases, so the constants need not be the only invariant vectors. We do not use that they are.) Now order the points by their times. Let $\sigma_y$ be the spin of the point that is moved. The moment is
+\[
+ \mathsf b_R^j\,\langle v,\mathsf T^a\sigma_y\mathsf T^bw\rangle ,
+\]
+where $v$ and $w$ are the vectors that belong to the earlier points and to the later points, and $a$, $b$ are the numbers of steps to the next point on each side. If there is no point on one side, the vector there is $1$, and we take $a$ or $b$ as large as we like. So $a,b\ge\frac\kappa2R-1$. After the move $a$ and $b$ are replaced by $a+s$ and $b-s$, and we may assume $0\le s\le\frac\kappa{16}R+1$. We have
+\[
+ \mathsf T^a\sigma_y\mathsf T^b-\mathsf T^{a+s}\sigma_y\mathsf T^{b-s}=(\mathsf T^a-\mathsf T^{a+s})\,\sigma_y\mathsf T^b-\mathsf T^{a+s}\,\sigma_y\,(\mathsf T^{b-s}-\mathsf T^b).
+\]
+Let $k=\lfloor\frac\kappa8R\rfloor$. For large $R$ all exponents of $\mathsf T$ here are at least $3k$. In the first term split $\mathsf T^a-\mathsf T^{a+s}=\mathsf T^k\cdot\mathsf T^{a-2k}(1-\mathsf T^s)\cdot\mathsf T^k$. The middle factor has norm at most $\sup_{0\le\lambda\le1}\lambda^k(1-\lambda^s)\le\frac sk$. Let $n_1$ be the number of the earlier points. The number $\mathsf b_R^{2n_1}\|\mathsf T^kv\|^2$ is the normalized moment of these points and their mirror images at mutual distances of at least $c\kappa$, so it is bounded by the pairings and \eqref{read8:pair}. The same is true for $\mathsf b_R^{2(j-n_1)}\|\mathsf T^k\sigma_y\mathsf T^bw\|^2$. If there are no earlier points, the first term vanishes. So the first term contributes at most $C_{\kappa,j}\frac sk$, and in the same way the second one. A shift of $x$ by $\tau$ in this direction changes the site by at most $s\le\tau R+1$ steps. This proves \eqref{read8:lip}.
+\end{proof}
+
+\subsection{Finite readings in a field}
+\begin{lemma}\label{read8:readings}
+Lemma~II.2.4 of \cite{PartTwo} holds for the laws $\Pp_R$, where $R_0$, the reading and the threshold for $\mathsf t$ may depend on $u$.
+\end{lemma}
+\begin{proof}
+We use the notation of the appendix of \cite{PartTwo}. The lemma is derived there from three facts (a), (b), (c). This derivation does not use that the field is zero. So we have to show these facts for $\Pp_R$. A site whose cell lies in the collar $\mathcal C'$ is observed with the precision
+\begin{equation}\label{read8:tau}
+ \tau=\mathsf t\,\mathsf b_R^2R^{-3},\qquad\text{which is of the order }\ \mathsf t\,(R^3A_R)^{-1}.
+\end{equation}
+
+\emph{(a)} The sets $\mathcal N$, $I$, $J$ and the layer of the sites next to $\mathfrak B\cup\mathcal C$ are bounded, and the distances that matter are positive. So this is Lemma~\ref{read8:density}, with $r$ and $q$ depending on the geometry only. For several copies the densities are multiplied. In particular the logarithms of the cross ratios between $\mathcal N$ and $I$, and between $J$ and this layer, are bounded uniformly in $R$, for all fields and pins.
+
+\emph{(b) for one patch.} Let $Q_\ell\subset Q_D$ be cubes with the same centre and the radii $\ell\le D\le c_1$. Let all sites of $A=Q_D\setminus Q_\ell$ be observed with the precision $\tau\ge(\ell R)^{-3}A_{\ell R}^{-1}$. There may be further data and pins at finitely many sites outside of $Q_D$, also random ones that are revealed earlier. Let $f$ be a bounded increasing function of finitely many spins outside of $Q_D$, and let $D_Y(f,Q_\ell)$ be the difference of its conditional means for all plus and all minus on $Q_\ell$, given the data and the pins. We claim that for a small constant $c_1$ and $\mathsf t\ge1$
+\begin{equation}\label{read8:patch}
+ \E_R\,D_Y(f,Q_\ell)\le C_u\Big(\frac\ell D\Big)^4\|f\|_\infty .
+\end{equation}
+
+\emph{1. Without a field in $Q_D$.} Let $\Pp'$ be the law with the density proportional to $\exp(-h\sum_{i\in Q_D}\sigma_i)$ with respect to $\Pp_R$. This is the law with the field $h$ outside of $Q_D$ and no field in $Q_D$. We use \cite[Lemma~2.4]{Therm} with the exponent $N=8$. By \cite[Proposition~2.7]{Ordered} it holds for the coupling $\beta>\beta_c$ and the state $\Pp_0$, with finitely many fields and pins outside of $Q_D$ and with further data, if the pair function differs from the critical one by at most $\delta'A_{|x|}$ at all distances $1\le|x|\le N'$ in lattice steps, and $2DR\le c_\star N'$. Here $\delta'$ is a number that depends on the exponent $8$. Let $N'$ be the number that is defined like $N(\beta)$ in Section~\ref{ring3:near}, with $\delta'$ in place of $\delta$, minus one. By Proposition~\ref{limit3:heated}(i), which holds for every small tolerance, $N'\ge c'R$. So the condition holds, if $c_1\le\frac12c_\star c'$. The lemma gives
+\[
+ \E'D'_Y(f,Q_\ell)\le C\Big(\frac\ell D\Big)^8\|f\|_\infty
+\]
+for the law $\Pp'$, first for a field that is $h$ in $\Lambda\setminus Q_D$ and zero elsewhere, where $\Lambda$ is a large cube. For $\Lambda\uparrow\Z^3$ and fixed $R$ the state with this field converges to $\Pp'$ on every finite set: with the field $h$ also in $Q_D$ it is, given the spins outside of $\Lambda$, the model in $\Lambda$ with some boundary values, and Theorem~\ref{ring3:weak} applies to it. Only finitely many spins matter for $D'_Y$. So the bound holds for $\Pp'$, and it holds for all values of the pins.
+
+\emph{2. The field in $Q_D$.} This step is the one of \cite{PartThree}. The data in $A$ are $Y_i=\sqrt\tau\,\sigma_i+g_i$ with independent standard Gaussian $g_i$. The conditional law of the spins under $\Pp_R$, given $Y=y$, is proportional to
+\[
+ \Pp'(\sigma)\exp\Big(h\sum_{i\in Q_\ell}\sigma_i+\sqrt\tau\sum_{i\in A}\tilde y_i\sigma_i\Big),\qquad\tilde y_i=y_i+\frac h{\sqrt\tau} .
+\]
+In $D_Y(f,Q_\ell)$ the spins in $Q_\ell$ are fixed, and the field there does not matter. So $D_y(f,Q_\ell)=D'_{\tilde y}(f,Q_\ell)$ for all $y$. We compare the joint law of all spins, of $\tilde Y$ and of the further data under $\Pp_R$ with the joint law of all spins, of $Y$ and of the further data under $\Pp'$. The further data depend in the same way on the spins outside of $Q_D$ and on independent noise under both laws, and the pins are values of such spins. So they do not enter the density. Let $\varphi$ be the standard Gaussian density. Since $\varphi(x-c)=\varphi(x)e^{cx-c^2/2}$, the density of the first joint law with respect to the second one is, at a point with $Y_i=\sqrt\tau\,\sigma_i+g_i$,
+\[
+ \rho=\frac{e^{h\sum_{Q_D}\sigma_i}}{\E'e^{h\sum_{Q_D}\sigma_i}}\ \prod_{i\in A}\exp\Big(\frac h{\sqrt\tau}\,g_i-\frac{h^2}{2\tau}\Big).
+\]
+The two factors are independent under $\Pp'$. The second moment of the first one is at most $e^{Cu^2}$ by \eqref{read8:tilt}. The one of the second factor is $e^{|A|h^2/\tau}$, and by \eqref{read8:tau}
+\[
+ |A|\,\frac{h^2}\tau\le CR^3\cdot\frac{u^2\,\mathsf b_R^2}{R^6}\cdot\frac{R^3}{\mathsf t\,\mathsf b_R^2}=\frac{Cu^2}{\mathsf t} .
+\]
+So $\E'\rho^2\le C_u$ for $\mathsf t\ge1$. Since $0\le D'_Y\le2\|f\|_\infty$, the Cauchy--Schwarz inequality and step 1 give
+\[
+ \E_RD_Y(f,Q_\ell)=\E'\big[\rho\,D'_Y(f,Q_\ell)\big]\le C_u^{1/2}\big(2\|f\|_\infty\,\E'D'_Y(f,Q_\ell)\big)^{1/2}\le C_u'\Big(\frac\ell D\Big)^4\|f\|_\infty .
+\]
+
+\emph{(b) for bounded increasing functions.} Let $\ell=C\,\mathsf t^{-1/(3-p)}$, rounded up to a multiple of $\frac1R$. By \eqref{ring3:powers} $(\ell R)^3A_{\ell R}\ge c\,\ell^{3-p}R^3A_R$, so for large $C$ and \eqref{read8:tau} the precision satisfies $\tau\ge(\ell R)^{-3}A_{\ell R}^{-1}$. Let $D\le c_1$ be so small that all cubes of radius $D$ about the points near $\partial\mathfrak B$ lie in $\mathcal C'$, and let first $\mathsf t$ and then $R$ be so large that $\ell\le D$. A lattice surface along $\partial\mathfrak B$ separates $\mathcal N$ from the exterior. It is covered by at most $C\ell^{-2}$ patches of radius $\ell$. Let $f$ and $g$ be bounded and increasing. Reveal the spins on the patches one after the other, given $Y$. At the end $f$ and $g$ are independent. So $\Cov(f,g\mid Y)$ is a sum over the patches of conditional means of products of two increments. Those of $g$ are at most $2\|g\|_\infty$. The increment of $f$ at a patch is at most the difference of its conditional means for all plus and all minus on the patch. By \cite[(15.2)]{Huang} the mean of this difference can only increase, if we remove the earlier pins in the cube $Q_D$ about the patch. (There the fields have finite support. We go to the limit as in step 1.) It increases too, if we enlarge the patch to the cube $Q_\ell$. Now \eqref{read8:patch} and $\ell\le D$ give
+\[
+ \E_R|\Cov(f,g\mid Y)|\le C\ell^{-2}\,C_u\Big(\frac\ell D\Big)^4\|f\|_\infty\|g\|_\infty\le C_u'\,\mathsf t^{-2/(3-p)}\|f\|_\infty\|g\|_\infty ,
+\]
+where $C_u'$ depends on the geometry, but not on $\mathsf t$ and $R\ge R(\mathsf t)$.
+
+\emph{(b) for integrable functions.} This step in \cite{PartTwo} uses the bounds for the cross ratios in (a), which hold in all fields, and that the couplings are ferromagnetic and between nearest neighbors. It reduces the claim to two increasing functions of the spins on $I$ and on $J$ that do not depend on $f$ and $g$, and that are bounded uniformly in $R$. So nothing changes, also for independent copies.
+
+\emph{(c)} We show that the densities of $Y$ under $\Pp_R$ weighted by functions $f$ of the spins with $|f|\le C$ lie in a compact set of $L^2(\gamma_{\mathsf t})$, where $\gamma_{\mathsf t}$ is the law of the noise. For $\Pp_0$ in place of $\Pp_R$ this follows from Lemma~\ref{read8:kernels}(i) and~(ii) with $K=\mathcal C'$, by item (iv) in the appendix of \cite{PartTwo}, that is, by the proof of \cite[Lemma~15.4]{Huang}.
+
+Let $Q$ be a cube that contains all sites whose cells meet the collar, and $Q'$ the cube with the same centre whose radius is larger by two. Let $\Pp_1$ be the law with the density proportional to $\exp(h\sum_{i\in Q'}\sigma_i)$ with respect to $\Pp_0$. Given the spins on $\partial Q'$, the spins in $Q'$ have the same law under $\Pp_R$ and under $\Pp_1$. So by Lemma~\ref{read8:density} the density $r$ of the law of $\sigma_Q$ under $\Pp_R$ with respect to that under $\Pp_1$ lies between $e^{-C}$ and $e^C$. Since $Y$ depends on $\sigma_Q$ and the noise only, the density of $Y$ under $\Pp_R$ weighted by $f$ is the density of $Y$ under $\Pp_0$ weighted by
+\[
+ f_2=\E_R[f\mid\sigma_Q]\;r\;\frac{e^{h\sum_{Q'}\sigma_i}}{\E_0\,e^{h\sum_{Q'}\sigma_i}},\qquad\E_0|f_2|^4\le C_u ,
+\]
+by \eqref{read8:tilt}. For $\Lambda\ge1$ write $f_2=f_3+f_4$ with $f_4=f_2\one\{|f_2|>\Lambda\}$. Then $\E_0|f_4|^2\le C_u\Lambda^{-2}$. If $L(\sigma,Y)$ is the density of the law of $Y$ given $\sigma$ with respect to $\gamma_{\mathsf t}$, then $\int L(\sigma,Y)L(\sigma',Y)\,d\gamma_{\mathsf t}(Y)=\exp(\mathsf t\int_{\mathcal C'}\phi\phi')$. Hence the square of the norm in $L^2(\gamma_{\mathsf t})$ of the density weighted by $f_4$ is
+\[
+ \E_0\otimes\E_0\Big[f_4\bar f_4'\,e^{\mathsf t\int\phi\phi'}\Big]\le\E_0|f_4|^2\,\Big(\E_0\otimes\E_0\,e^{2\mathsf t\int\phi\phi'}\Big)^{1/2}\le C_{u,\mathsf t}\,\Lambda^{-2}
+\]
+by Lemma~\ref{read8:kernels}(iii). The densities weighted by functions $f_3$ with $|f_3|\le\Lambda$ lie in a compact set that depends on $\Lambda$. So for every $\Lambda$ our set lies in the neighborhood of radius $C\Lambda^{-1}$ of a compact set. Hence its closure is compact. For independent copies the proof is the same: the kernels $L$ and the bounds are multiplied, and for $\Pp_0$ item (iv) in the appendix of \cite{PartTwo} includes copies.
+\end{proof}
+
+\section{Clusters on the lattice row}\label{sec:clu}
+In \cite[Section~3]{PartTwo} three facts about states of bounded energy were derived from mixing for \emph{all} values of the pinned spins: the maps $e^{-tH}$ are almost local, distant regions behave like independent systems, and among many thin sets in the plane at least one can be made empty. We derive them now from mixing for good pins (Proposition~\ref{good:mixing}), and from the fact that bad pins are rare (Proposition~\ref{good:bad}). The results are the same. The only new point is that indicators of good pins have to be inserted at the right places.
+
+We use the notation of Section~\ref{sec:good}. The classes $\mathcal G_B[a,b]$ of cutoff functions are those of Section~II.2. So $\pi$ is the law of the infinite row at time $0$, $H=H_R$ is the generator on $L^2(\pi)$, and $E_A$ is the conditional expectation given the spins on a set $A$ of the row. We cut the row into cubes of side one, the \emph{tiles}, and $A^s$ is the union of the tiles that meet the $s$-neighborhood of $A$. A tile is contained in a cube $Q_1(x)$. For a union $U$ of $\mathsf p$ tiles the event $\mathcal B_d(U)$ of Section~\ref{good:sphere} is formed with $\mathsf p$ such cubes. As in \cite{PartTwo} the times of the row are multiples of $\frac1R$. All results hold for functions with values in a Hilbert space, with the same proofs, and for several independent copies of the row (Corollary~\ref{clu:rows}).
+
+\subsection{Locality}
+\begin{lemma}\label{clu:ql}
+There are $C,c,s_0>0$ such that for every union $A$ of $\mathsf p$ tiles, every set $X$ in the row, all $t\ge0$ and $s\ge s_0$
+\[
+ \|(1-E_{A^s})e^{-tH}E_A\|\le C\mathsf p^Ce^{-cs},\qquad\|(E_X-E_{X\cap A^s})E_A\|\le C\mathsf p^Ce^{-cs}.
+\]
+The second bound implies $\|(1-E_{A^s})E_XE_A\|\le C\mathsf p^Ce^{-cs}$, since $(1-E_{A^s})E_{X\cap A^s}=0$.
+For $F\in\mathcal G_B[a,b]$, $B\ge1$, one has $\|(1-E_{A^s})F(H)E_A\|\le C\mathsf p^CB^3e^{-c\sqrt{s/B}}$ with $C,c$ that depend on $a,b$ only.
+\end{lemma}
+\begin{proof}
+We may assume that $\mathsf p\le e^{cs}$ with a small $c$, since otherwise the bounds are trivial. Let $\kappa=\frac1{64}$ and $d=s-3$. For $t=0$ the left side of the first bound is zero. Let $f$ be a function of the spins on $A$, and let $t>0$. Let $U$ be the set $A$ in the row at time $t$. The pins $n$ are the spins on $N$, the part of the row at time $0$ in $A^s$, and $W$ is the rest of the row at time $0$. The function $(1-E_{A^s})e^{-tH}f$ is the difference of the conditional means of $f(\sigma_U)$ given $n$ and $\sigma_W$, and given $n$. If $n\notin\mathcal B_d(U)$, then by Proposition~\ref{good:mixing} it is at most $C\mathsf p^2e^{-cs}\,\E[|f(\sigma_U)|\mid n]$. Both conditional means are made from $f(\sigma_U)$ in the sense of Section~\ref{good:rare}, and $U$ does not meet the shell of $U$. So by Proposition~\ref{good:bad}(i) their norms on $\mathcal B_d(U)$ are at most $e^{-c_2d/2}\|f\|$.
+
+For the second bound consider $(E_X-E_{X\cap A^s})f$. Here $U=A\setminus X$, the pins are the spins on $N=X\cap A^s$, which contains $A\cap X$, and $W=X\setminus A^s$. We use the cubes for $A$ in the definition of $\mathcal B_d(U)$. Then the same argument applies, with the function $f(\sigma_A)$. The last claim follows from the first one and Lemma~II.2.3 with $l=1$ and $N=\lceil\epsilon s\rceil$, as in \cite{PartTwo}.
+\end{proof}
+
+\subsection{Products and independent dynamics}
+Let $A_1,\dots,A_n$ be sets of at most $\mathsf p$ tiles with mutual distances at least $D\ge D_0$. Let $\pi_i$ be the law of the spins on $A_i$. We regard a function $f$ of the spins on $A=\bigcup A_i$ as an element $\iota f$ of $\bigotimes_iL^2(\pi_i)\subset L^2(\pi)^{\otimes n}$, and $H_i$ is the operator $H$ in the $i$th factor. Put $\epsilon_D=C\mathsf p^Ce^{-cD}$ with suitable constants, and assume $n\epsilon_D\le\frac12$ and $\mathsf p\le e^{cD}$.
+\begin{proposition}\label{clu:products}
+\begin{enumerate}
+\item $\big|\langle f,g\rangle-\langle\iota f,\iota g\rangle\big|\le n\epsilon_D\|f\|\|g\|$ for functions $f,g$ on $A$. The density of the law of $\sigma_A$ with respect to $\bigotimes\pi_i$ lies between $1-n\epsilon_D$ and $1+n\epsilon_D$.
+\item Let $J_D$ be the map $\iota^{-1}$ for the sets $A_i^{D/3}$, and $E=\bigotimes_iE_{A_i^{D/3}}$. Then $\|J_DE\|\le2$. For all $t\ge0$ and functions $f$ on $A$
+      \[
+       \big\|e^{-tH}f-J_D\,E\,e^{-t(H_1+\dots+H_n)}\iota f\big\|\le n\epsilon_D\|f\| .
+      \]
+\item For $F\in\mathcal G_B[a,b]$, $B\ge1$, one has
+      \[
+       \big\|F(H)f-J_D\,E\,F(H_1+\dots+H_n)\iota f\big\|\le Cn\,\mathsf p^CB^3\,e^{-c\sqrt{D/B}}\|f\|,
+      \]
+      with $C,c$ that depend on $a,b$ only.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $\kappa=\frac1{64}$ and $d=\frac D3-3$.
+(i) There are no pins. So $\mathcal B_d(A_i)$ is empty, and Proposition~\ref{good:mixing} for $A_i$ and $\bigcup_{j<i}A_j$ gives the density as a product of $n$ factors, each of them close to one. The same holds for the sets $A_i^{D/3}$, which consist of at most $C\mathsf pD^2$ tiles.
+
+(ii) For $t=0$ the left side is zero. Let $U_i$ be the set $A_i$ in the row at time $t>0$, and let the row at time $0$ be pinned. Let $\mathcal B$ be the union of the events $\mathcal B_d(U_i)$, which depend on the spins in $A_1^{D/3},\dots,A_n^{D/3}$. Outside of $\mathcal B$ Proposition~\ref{good:mixing}, for $U_i$ and the $U_j$, $j<i$, gives the density $1+O(n\epsilon_D)$ of the joint law of the spins on the $U_i$ with respect to the product of its marginals. The $i$th marginal, as a function of the row at time $0$, may be replaced by its conditional mean given the row in $A_i^{D/3}$, with a factor $1+O(\epsilon_D)$. So outside of $\mathcal B$ the two functions differ by at most $Cn\epsilon_D$ times the conditional mean of $|f(\sigma_t)|$ given the row at time $0$. On $\mathcal B$ both of them are small. For the first one
+\[
+ \|\one_{\mathcal B}e^{-tH}f\|^2\le\sum_i\|\one_{\mathcal B_d(U_i)}e^{-tH}f\|^2\le n\,e^{-c_2d}\,\|f\|^2 ,
+\]
+by Proposition~\ref{good:bad}(i), because $e^{-tH}f$ is made from $f(\sigma_t)$, and no $U_j$ meets the shell of $U_i$. For the second one let $M_i$ be the multiplication by $\one_{\mathcal B_d(U_i)}$ in the $i$th factor of the product space. The event depends on the spins in $A_i^{D/3}$. So $\one_{\mathcal B_d(U_i)}J_D=J_DM_i$ and $M_iE=EM_i$, and by Proposition~\ref{good:bad}(i) in the $i$th factor, with the other factors as spectators,
+\[
+ \|\one_{\mathcal B}J_D\,E\,e^{-t(H_1+\dots+H_n)}\iota f\|^2\le\sum_i\|J_DE\,M_ie^{-t(H_1+\dots+H_n)}\iota f\|^2\le4n\,e^{-c_2d}\,\|\iota f\|^2 .
+\]
+By (i) $\|\iota f\|\le2\|f\|$. This gives (ii), with other constants in $\epsilon_D$.
+
+(iii) This follows from (ii) and Lemma~II.2.3 as in the proof of Proposition~II.3.4(iii).
+\end{proof}
+
+\subsection{Functions at positive times}
+In \cite[Sections~4 and~5]{PartTwo} functionals of the field at positive times are compared with functions of the row at time $0$, on which the spins are pinned. For a union $G$ of tiles in the plane and $\theta\ge1$ let $G_\theta$ be the set of all sites over $G$ at times in $(0,\theta]$.
+
+\begin{lemma}\label{clu:local}
+There are $C,c,s_0>0$ with the following properties. Let $G$ and $G'$ consist of at most $\mathsf p$ tiles, $\theta\ge1$, and let $\mathsf A$ be a square integrable function of the spins, with values in a Hilbert space. Put $\mathsf A^0=\E[\mathsf A\mid\sigma_{(0)}]$.
+\begin{enumerate}
+\item If $\mathsf A$ depends on the spins on $G_\theta$, then $\|(1-E_{G^s})\mathsf A^0\|\le C(\mathsf p\theta)^Ce^{-cs}\,(\E|\mathsf A|^2)^{1/2}$ for $s\ge s_0$.
+\item Let $G$ and $G'$ have distance $D\ge3s_0$, let $\epsilon=C(\mathsf p\theta)^Ce^{-cD}\le1$, and let $\mathsf A$ depend on the spins on $G_\theta\cup G'_\theta$. Let $\mathsf A^\times$ be the mean of $\mathsf A$, if the spins on $G_\theta$ and on $G'_\theta$ are independent, the first ones with their law given the row at time $0$ in $G^{D/3}$, the second ones with their law given the row in $G'^{D/3}$. Then $\|\mathsf A^0-\mathsf A^\times\|\le\epsilon\,(\E|\mathsf A|^2)^{1/2}$.
+\end{enumerate}
+For $n$ sets with mutual distances at least $D$ in place of two (ii) holds with $n\epsilon$ in place of $\epsilon$, if $n\epsilon\le1$. Some condition of this kind is necessary in (ii): $\mathsf A^\times$ is a mean for another law than the one of the norm of $\mathsf A$, so for many tiles it can be much larger than $\mathsf A$.
+\end{lemma}
+\begin{proof}
+The set $U=G_\theta$ is covered by $C\mathsf p\theta$ cubes. In (i) we may assume that $\mathsf p\theta\le e^{c's}$ with a small $c'$, since $\|(1-E_{G^s})\mathsf A^0\|\le(\E|\mathsf A|^2)^{1/2}$ in any case. In (ii) the condition $\epsilon\le1$ gives $\mathsf p\theta\le e^{cD/C}$, and we choose $C/c$ large. Let $\kappa=\frac1{64}$.
+
+(i) This is the proof of the first bound in Lemma~\ref{clu:ql}, with $U=G_\theta$ and $d=s-3$: the function $(1-E_{G^s})\mathsf A^0$ is the difference of the means of $\mathsf A$ given the row, and given its part in $G^s$. Both are made from $\mathsf A$, and $U$ does not meet its shell.
+
+(ii) Let $d=\frac D3-3$, $U=G_\theta$ and $U'=G'_\theta$. Outside of $\mathcal B_d(U)\cup\mathcal B_d(U')$, two events that depend on the row in $G^{D/3}$ and in $G'^{D/3}$, respectively, we use Proposition~\ref{good:mixing} three times: for $U$ and $U'$ given the row, for $U$ and the row outside of $G^{D/3}$ given the row in $G^{D/3}$, and for $U'$ in the same way. So the two laws of the spins on $U\cup U'$ that belong to $\mathsf A^0$ and to $\mathsf A^\times$ have a density $1+O(\epsilon_1)$ with respect to each other, where $\epsilon_1$ is of the form $C_1(\mathsf p\theta)^2e^{-c_1D}$ and small, and the two functions differ by at most $C_1\epsilon_1\,\E[|\mathsf A|\mid\sigma_{(0)}]$. On $\mathcal B_d(U)$ the function $\mathsf A^0$ is small by Proposition~\ref{good:bad}(i), because $U'$ does not meet the shell of $U$ either. For $\mathsf A^\times$ consider two independent copies of the system, and take the row in $G^{D/3}$ from the first one and the row in $G'^{D/3}$ from the second one. By Proposition~\ref{clu:products}(i) the law of these two parts of the row under $\pi$ has a density of at most two with respect to their law for independent copies. So Proposition~\ref{good:bad}(i) for the first copy, with the second one as a spectator, bounds $\E[\one_{\mathcal B_d(U)}|\mathsf A^\times|^2]$ by $2e^{-c_2d}$ times the second moment of $\mathsf A$ for independent copies, and this is at most $2\,\E|\mathsf A|^2$, again by Proposition~\ref{good:mixing} without pins. The same holds for $\mathcal B_d(U')$. For $n$ sets the number of the applications and of the events is multiplied by $n$.
+\end{proof}
+
+\subsection{Several separated excitations}
+Let $\gamma>0$ be a number such that for $R\ge R_0$ all positive energies are at least $\gamma$. By Proposition~\ref{good:inputs}(iii) every $\gamma<\nu$ has this property: for a function $f$ of finitely many spins with mean zero $\langle f,e^{-tH}f\rangle\le C_fe^{-\nu t}$, and these functions are dense. We do not need that $\gamma$ is close to the mass gap. In this subsection $0<\kappa\le\frac1{64}$ is given, and constants may depend on it. We consider the rows at the times $0$ and $T$. For a set $a$ in the row let $\hat a$ be the union of its copies in these two rows, and for a set $b$ let $(\sigma_b,\sigma_b')$ be the spins on $b$ at the times $0$ and $T$.
+
+\begin{lemma}\label{clu:nex}
+Given $n$ there are $C,K_0$ such that the following holds for $r\ge2$, $\mathsf l=2\lceil K_0\log r\rceil$, $T\ge\mathsf l$ and $\eta=e^{-\gamma(T-\mathsf l)}$. Let $a_1,\dots,a_n$ be sets of at most $\mathsf p\le e^{c_1\kappa d/8}$ tiles with mutual distances at least $2d\ge2d_0(\kappa)$, let $b$ be any set of other tiles, and suppose that $S=b\cup a_1\cup\dots\cup a_n$ lies in a cube of side $r$. Let $\mathcal C$ be the union of the events
+\[
+ (\sigma_b,\sigma_b')\in\mathcal B_d(\hat a_i),\qquad\sigma_b\in\mathcal B_d(a_i),\qquad\sigma'_b\in\mathcal B_d(a_i),\qquad i=1,\dots,n ,
+\]
+and of their images under the exchange of the two rows. Let $0<t_1<1$, and let $h$ be a function on $S$ with $h=0$ where $\Pp(\mathcal C\mid\sigma_S)>t_1$. Then, with $\epsilon=4\mathsf p^2e^{-c_1\kappa d/2}$,
+\[
+ \langle h,e^{-TH}h\rangle\le C\big(\eta^n+\epsilon+t_1\big)\|h\|^2+C\sum_{i=1}^n\|E_{S\setminus a_i}h\|^2 .
+\]
+\end{lemma}
+\begin{proof}
+We may assume $\eta\le\frac14$ and $\epsilon\le c$. We have $\langle h,e^{-TH}h\rangle=\E[\overline{h(\sigma_S)}\,h(\sigma'_S)]$.
+
+\emph{1. The event $\mathcal C$.} The law of the two rows and the event $\mathcal C$ are symmetric under the exchange of the two times. So by the Cauchy--Schwarz inequality
+\[
+ \big|\E\big[\one_{\mathcal C}\,\overline{h(\sigma_S)}\,h(\sigma_S')\big]\big|\le\E\big[\one_{\mathcal C}|h(\sigma_S)|^2\big]\le t_1\|h\|^2 .
+\]
+
+\emph{2. Densities.} For $A\subset S$ let $g_A(\xi,\xi')$ be the joint density of $\sigma_A$ and $\sigma'_A$ relative to the product of the two laws. We claim $|g_A-1|\le\eta$. Let $\alpha_\xi$ be the density of the whole row at time $\mathsf l/2$ given $\sigma_A=\xi$ at time $0$. By the Markov property and reversibility $g_A(\xi,\xi')-1=\langle\alpha_\xi-1,e^{-(T-\mathsf l)H}(\alpha_{\xi'}-1)\rangle$. By Proposition~\ref{good:mixing} without pins, for $U=A$, which is covered by $Cr^2$ cubes, and with $\frac1{64}$ in place of $\kappa$, we have $\|\alpha_\xi-1\|\le1$ if $K_0$ is large. As $\alpha_\xi-1$ has mean zero, the claim follows.
+
+Outside of $\mathcal C$ we use Proposition~\ref{good:mixing} for the pins $(\sigma_b,\sigma_b')$, with $U=\hat a_i$ and $W=\bigcup_{j>i}\hat a_j$, for $i=1,\dots,n-1$, and also for the pins $\sigma_b$ alone, with $U=a_i$, $W=\bigcup_{j>i}a_j$, and for $\sigma_b'$ alone. So the conditional laws of the pairs of spins on the $\hat a_i$, given $(\sigma_b,\sigma_b')$, and those of the spins on the $a_i$, given $\sigma_b$, are products up to factors $1+O(\epsilon)$. Therefore, outside of $\mathcal C$,
+\[
+ g_S=(1+\delta)\,g_b^{\,1-n}\prod_{i=1}^ng_{b\cup a_i},\qquad|\delta|\le C\epsilon .
+\]
+
+\emph{3. Expansion.} Put $x_i=g_{b\cup a_i}-1$, $z=g_b-1$ and $v_i=(x_i-z)/(1+z)$. Then
+\[
+ g_b^{\,1-n}\prod_ig_{b\cup a_i}=(1+z)\prod_i(1+v_i)=(1+z)\sum_{I\subset\{1,\dots,n\}}\ \prod_{i\in I}v_i .
+\]
+We integrate $\overline{h(\xi)}h(\xi')$ against $g_S$ over the complement of $\mathcal C$, with respect to the product of the two laws. The complement is given by a condition on the spins on $b$ in the two rows. So if $I$ does not contain $i$, then neither the term of $I$ nor this condition depends on the spins on $a_i$ in either row. The term is bounded, so it contributes at most $C\|E_{S\setminus a_i}h\|^2$. The term with all $n$ factors contributes at most $C\eta^n\|h\|^2$, and $\delta$ contributes at most $C\epsilon\|h\|^2$.
+\end{proof}
+
+\begin{proposition}[An empty collar]\label{clu:collars}
+Let $y\ge\gamma$, let $n_0$ be an integer with $(n_0+1)\gamma>y$, let $q>2n_0$ and $N_1\ge1$. There are $C$ and $\varrho_0$ such that the following holds for $\varrho\ge\varrho_0$ and $R\ge R_0$.
+Let $\mathcal C_1,\dots,\mathcal C_q$ be sets of tiles such that every ball of radius $\varrho^{1/2}$ meets at most two of them, let $Q_i$ be the conditional expectation given the spins outside $\mathcal C_i$, and let $B$ be a ball of radius at most $e^{\varrho^{1/4}}$. For all $f$ with mean zero and energies at most $y$
+\[
+ \big\|(1-Q_q)\cdots(1-Q_1)f\big\|\le C\,\|(1-E_B)f\|+e^{-N_1\varrho^{1/4}}\|f\| .
+\]
+\end{proposition}
+\begin{proof}
+We follow the proof of Proposition~II.3.3. Steps 2 and 3 contain what is new. Let $\|f\|=1$. We may assume that $B$ has the radius $r=e^{\varrho^{1/4}}$. Choose $y'>y$ with $(n_0+1)\gamma>y'$, and then $\kappa=\min(\frac1{64},\frac{c_2}{16y'})$. We call a number \emph{tiny} if it is at most $r^Ce^{-c\varrho^{1/2}}$, where $C,c>0$ depend on $y',\gamma,q$ and on the constants in Section~\ref{sec:good} only. Let $d=\frac1{16}\varrho^{1/2}$.
+
+\emph{1. A finite sum.} Let $F$ be a cutoff with values in $[0,1]$ that is one on $[\gamma,y]$ and has its support in $[\frac\gamma2,y']$, and $f_1=F(H)E_Bf$. Since $f=F(H)f$, we have $\|f-f_1\|\le\|(1-E_B)f\|$. So it suffices to consider $f_1$. It has mean zero and energies at most $y'$, and $f_1-E_{2B}f_1$ is tiny by Lemma~\ref{clu:ql}. Let $s$ be the integer part of $\varrho^{1/2}/16q$, and let $B_i$ be the ball of radius $2r+is$ with the same centre. By the second bound of Lemma~\ref{clu:ql} $Q_iE_{B_{i-1}}$ differs from $E_{B_i\setminus\mathcal C_i}E_{B_{i-1}}$ by a tiny number. So up to a tiny error $(1-Q_q)\cdots(1-Q_1)f_1$ is $A_q\cdots A_1f_1$ with
+\[
+ A_i=E_{B_i}-E_{B_i\setminus\mathcal C_i}=\sum_{j}D_{i,j},\qquad D_{i,j}=E_{S_{i,j}}-E_{S_{i,j}\setminus j} .
+\]
+Here $j$ runs over the tiles of $\mathcal C_i\cap B_i$ in some order, and $S_{i,j}$ consists of $B_i\setminus\mathcal C_i$ and of these tiles up to $j$. So $A_q\cdots A_1$ is a sum of at most $(Cr^2)^q$ operators $D_{q,j_q}\cdots D_{1,j_1}$ with $j_i\in\mathcal C_i$. We show that for all such tiles, all $N'$ and all unit vectors $h$
+\begin{equation}\label{clu:oneterm}
+ |\langle h,D_q\cdots D_1f_1\rangle|\le e^{-N'\varrho^{1/4}},\qquad D_i=D_{i,j_i} ,
+\end{equation}
+if $\varrho$ is large, depending on $N'$. This proves the proposition, with $N'=N_1+3q+1$.
+
+\emph{2. Good pins and separated excitations.} Choose one of the $j_i$, leave out all others within distance $\varrho^{1/2}-1$ from it, choose the next one, and so on. The tiles that are left out in one step meet the ball of radius $\varrho^{1/2}$ about the centre of the chosen tile. So each step uses up at most two of the $q>2n_0$ indices, and we find a set $I$ of $n_0+1$ indices such that the $j_i$, $i\in I$, have mutual distances greater than $\varrho^{1/2}-1$. For $i\in I$ let $b_i=S_{i,j_i}\setminus j_i$, and let $G_i$ be the indicator of the event $\sigma_{b_i}\notin\mathcal B_d(j_i)$. This is a function of the spins on $b_i$, so it commutes with $D_i$. Let $\tilde D_i=G_iD_i=D_iG_i$ for $i\in I$, and $\tilde D_i=D_i$ otherwise. Then
+\[
+ \langle h,D_q\cdots D_1f_1\rangle-\langle h,\tilde D_q\cdots\tilde D_1f_1\rangle=\sum_{i\in I}\langle h,D_q\cdots D_i\,(1-G_i)\,\tilde D_{i-1}\cdots\tilde D_1f_1\rangle .
+\]
+The product $\tilde D_{i-1}\cdots\tilde D_1$ is a sum of at most $2^q$ products of conditional expectations and indicators. Each of them maps $f_1$ to a function that is made from $f_1$. As $f_1$ has energies at most $y'$, the right side is tiny by Proposition~\ref{good:bad}(ii).
+
+Now let $v=\tilde D_1^*\cdots\tilde D_q^*h$, so that the second scalar product is $\langle v,f_1\rangle$, and $\|v\|\le1$. Let $S=B_q$, and for $i\in I$ let $a_i$ be the set of the tiles of $S$ at distance at most $\frac14\varrho^{1/2}$ from $j_i$. We claim that $\|E_{S\setminus a_i}v\|$ is tiny. Let $u$ be a function on $S\setminus a_i$ with $\|u\|=1$. Then $\langle v,u\rangle=\langle h,\tilde D_q\cdots\tilde D_1u\rangle$. Each indicator $G_{i'}$ with $i'\in I$, $i'<i$, depends on spins at distance at most $d$ from $j_{i'}$, and these are far from $j_i$. So by the second bound of Lemma~\ref{clu:ql}, used at most $i-1$ times, $w=\tilde D_{i-1}\cdots\tilde D_1u$ is, up to a tiny error, a function on a set $Y$ at distance at least $\frac18\varrho^{1/2}>d+2$ from the tile $j_i$. By Proposition~\ref{good:mixing} for $U=j_i$, the pins on $b_i$, and $W=Y\setminus b_i$, the function $\tilde D_iw=G_i\big(E_{b_i\cup j_i}w-E_{b_i}w\big)$ is at most a tiny number times $E_{b_i}|w|$. This proves the claim. It does not matter whether other tiles $j_{i'}$, $i'\notin I$, are close to $j_i$, since we have not used good pins for them.
+
+\emph{3. Good pins in two rows.} Let $T$ be the integer part of $K_1\varrho^{1/4}$ with a large constant $K_1$. The sets $a_i$, $i\in I$, consist of at most $C\varrho$ tiles and have mutual distances at least $\frac14\varrho^{1/2}\ge2d$. Let $b=S\setminus\bigcup_{i\in I}a_i$, and let $\mathcal C$ be the event of Lemma~\ref{clu:nex} for these sets and the rows at the times $0$ and $2T$. As in the proof of Proposition~\ref{good:bad} its indicator is at most a sum $g$ of products of defect functions of separated boxes. The sum of the products of their sizes is at most $\mathsf s=6(n_0+1)e^{-c_2d}$, which is tiny. The boxes do not meet the sets $\hat a_i$. So by Lemma~\ref{good:defect}, where $X$ is the set $S$ in the row at time $0$,
+\[
+ \Pp(\mathcal C\mid\sigma_S)\le g'(\sigma_b)
+\]
+with a sum $g'$ of products of defect functions with the same sizes, which depends on the spins on $b$ only. Let $G$ be the indicator of the event $g'\le\mathsf s^{1/4}$. Then $\|(1-G)f_1\|^2\le\mathsf s^{-1/4}\,\E[g'|f_1|^2]$. The proof of Proposition~\ref{good:bad}(ii) holds for $g'$ in place of the indicator, since only boxes occur that contain pins in one of the two rows, and these lie between the times $-2\kappa d$ and $2T+2\kappa d$. So $\E[g'|f_1|^2]\le e^{c_2d/2}\,\mathsf s$, and $\|(1-G)f_1\|^2\le e^{c_2d/2}\mathsf s^{3/4}\le Ce^{-c_2d/4}$ is tiny. So $\langle v,f_1\rangle=\langle Gv,f_1\rangle$ up to a tiny error. The function $h_1=Gv$ satisfies the hypothesis of Lemma~\ref{clu:nex} with $t_1=\mathsf s^{1/4}$. As $G$ depends on $\sigma_b$ only, $E_{S\setminus a_i}h_1=G\,E_{S\setminus a_i}v$ is tiny for each $i\in I$.
+
+\emph{4. Energy.} $S$ lies in a cube of side $8r$, and the number $\mathsf l$ in Lemma~\ref{clu:nex} is at most $C\varrho^{1/4}$. So $2T\ge\mathsf l$ for large $K_1$, and the lemma for the time $2T$ gives
+\[
+ \|e^{-TH}h_1\|^2\le C\,r^{C}e^{-2(n_0+1)\gamma T}+(\text{tiny}),
+\]
+where $C$ does not depend on $K_1$. As $f_1$ has energies at most $y'$,
+\[
+ |\langle h_1,f_1\rangle|=|\langle e^{-TH}h_1,e^{TH}f_1\rangle|\le C\,r^{C}e^{-((n_0+1)\gamma-y')T}+e^{y'T}(\text{tiny}) .
+\]
+Here $r^C=e^{C\varrho^{1/4}}$. Choose first $K_1$ and then $\varrho_0$ large. This proves \eqref{clu:oneterm}.
+\end{proof}
+
+\begin{corollary}[Several independent rows]\label{clu:rows}
+Let $k\ge1$. The results of this section hold for $k$ independent copies of the system, that is, on $L^2(\pi)^{\otimes k}$ with $H_1+\dots+H_k$ in place of $H$ and with $E_A^{\otimes k}$, the conditional expectation given the spins of all copies on $A$, in place of $E_A$. The constants depend on $k$ too.
+\end{corollary}
+\begin{proof}
+The $k$ copies are one ferromagnetic Ising model with couplings between nearest neighbors on the disjoint union of $k$ lattices. For sets $U,W,N$ in this union let $U^{(j)}$ and $N^{(j)}$ be the parts of $U$ and $N$ in the $j$th copy, and let $\mathcal B_d(U)$ be the union over $j$ of the events $\mathcal B_d(U^{(j)})$ for the pins on $N^{(j)}$. Given the pins the copies are independent. So for $n\notin\mathcal B_d(U)$ the density in Proposition~\ref{good:mixing} is the product of $k$ densities, and the logarithms add up. Proposition~\ref{good:bad} holds with the factor $k$ on the right sides. Indeed consider the event for one $j$. The boxes in its proof lie in the $j$th copy. In (i) the vectors may depend on the spins of all copies, and the sets $X$ may contain sites of all copies. The proof does not change, since given the spins outside of the boxes the other copies do not matter for the defect functions. In (ii) let $f$ have energies at most $y$ for $H_1+\dots+H_k$. Then $f'=e^{t(H_1+\dots+H_k)}f$ has a norm of at most $e^{yt}\|f\|$, and $f$, as a function of the $k$ rows at time $0$, is made from $f'$ at the time $-t$ in all copies.
+
+All positive energies of $H_1+\dots+H_k$ are at least $\gamma$. So the proofs in this section use nothing but facts that hold for the $k$ copies too, and they carry over word by word. In Lemma~\ref{clu:nex} and in Proposition~\ref{clu:collars} a set $\hat a_i$ consists of the copies of $a_i$ in both rows of all systems, and $\|E_{S\setminus a_i}^{\otimes k}h\|$ is small if $h$ is excited on $a_i$ in at least one copy. This costs the energy $\gamma$, as before.
+\end{proof}
+In \cite{PartTwo} this is used for the product of the conditional expectations of the $k$ factors of $\cH^{\otimes k}$, with one grid for all factors and a bound for the total energy: in Lemma~II.5.3 on $\cH^{\otimes k}$ and in Section~II.6.
+
+\section{The boosts of a cluster: what changes}\label{sec:four}
+Section~II.4 of \cite{PartTwo} puts the lattice rows and the limit theory in one space, and shows that energy, momentum and the generators of the boosts are sums over distant clusters, up to exponentially small errors. Its statements hold here with $Cr^Ce^{-cd}$ in place of $Cr^2e^{-\nu d}$ for regions of diameter $r$. We go through the places where the model enters.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{The space for both, Lemma~II.4.1.} Here $R$ runs through the infinite set of the values of $R(\beta)$. For each of them we fix one $\beta$, and we choose the ultrafilter of Section~II.4 such that it contains this set. One needs the limit of the lattice fields, its symmetries, and the readings of Lemma~II.2.4. We have them by Sections~\ref{sec:limit3} and~\ref{sec:readings8}. The mean of the field is not zero here. By \eqref{limit3:lattice} the mean of $X_R(f)$ is at most $CR^{-3}\sum_x|f(x)|$ in absolute value. So for tests with support in a fixed bounded set the second moments are at most $C\|f\|_{2,R}^2$, like the variances, and at most $C\|f\|_2^2$ for the step field and in the limit. The relations between the projections $E_B$ that are used later are those of Lemma~\ref{clu:ql}.
+\item \emph{Proposition~II.4.2, the bound.} It uses the rotations of the limit theory, the reconstruction theorem and Lemma~II.4.1, but no mixing. The reconstruction theorem needs a bound for the growth of the moments. It is \eqref{limit3:growthk}, which takes the place of \cite[(5.1)]{Goel211}.
+\item \emph{Proposition~II.4.2, the localization \textup{(II.4.1)}.} Here $\mathsf A$ is a functional over $A^{1/4}$ at times below $2$, where $A$ consists of at most $Cr^2$ tiles, and the rotated functional $R_\alpha\mathsf A$ lives over $A^1$ at positive times below $3$. So Lemma~\ref{clu:local}(i) with $G=A^1$ and $\theta=3$ gives
+\[
+ \|(1-E_{A^\varsigma})(R_\alpha\mathsf A)\Omega\|\le Cr^Ce^{-c\varsigma}\,(\E|R_\alpha\mathsf A|^2)^{1/2}=Cr^Ce^{-c\varsigma}\,(\E|\mathsf A|^2)^{1/2}.
+\]
+\item \emph{The map $\mathcal J$.} Let $B,B'$ be regions of diameter at most $r\ge1$ with the distance $d\ge d_1$, and $\epsilon=Cr^Ce^{-cd}\le\frac12$. Their $\frac d3$-neighborhoods $B_+,B_+'$ have at most $C(r+d)^2$ tiles and distance at least $\frac d3$. So by Proposition~\ref{clu:products}(i) the joint law of the spins on $B_+$ and $B'_+$ has a density between $1-\epsilon$ and $1+\epsilon$ with respect to the product of the two laws. This is what the definition of $\mathcal J$ and its bounds need. In the same way for $n$ regions, if $n\epsilon\le\frac12$.
+\item \emph{Proposition~II.4.3, the inequality \textup{(II.4.3)}.} Let $\mathsf A(X,X')$ be a function of two independent copies of the field, over $B$ and over $B'$, and let $\mathsf A^{\rm d}(X)=\mathsf A(X,X)$. The claim is that $(R_\alpha\mathsf A)^{\rm d}\Omega$ and $\mathcal J(R_\alpha\mathsf A)(\Omega\otimes\Omega)$ differ by at most $C\epsilon(\E|\mathsf A|^2)^{1/2}$. The first vector is $\mathsf A_1^0$ in the notation of Lemma~\ref{clu:local}, where $\mathsf A_1=(R_\alpha\mathsf A)^{\rm d}$, and the second one is $\mathsf A_1^\times$, with $B_+$ and $B_+'$ in place of $G^{D/3}$ and $G'^{D/3}$, for the neighborhoods $G$ and $G'$ of width one of $B$ and $B'$, and $D=d-2$. The proof of Lemma~\ref{clu:local}(ii) allows this change: form the shells with $d'=\frac D3-6$ in place of $\frac D3-3$. Then the pins in the shell of $G_3$ lie in $G^{D/3-2}\subset B_+$, and the row outside of $B_+$ has distance more than $d'$ from $G$. The same holds for $G'$, and the sets $B_+$ and $B'_+$ have distance at least $\frac d3$. So the claim is Lemma~\ref{clu:local}(ii), since $\E|\mathsf A_1|^2\le C\,\E|\mathsf A|^2$ by Proposition~\ref{good:mixing} without pins. Its condition, a small right side, is $\epsilon\le\frac12$ in (d), with suitable constants there.
+\item \emph{Proposition~II.4.3, the comparison of the two functionals.} One needs that the joint law of the spins on $B\cup B'$ and of the readings near $B$ and near $B'$ has a density $1+O(\epsilon)$ with respect to the law under two independent copies. There are no pins, so this is Proposition~\ref{good:mixing}, since a reading is a function of the spins and of independent noise. The boundary values on the real segment give the bound in the strip by the two constants theorem, as before, and Cauchy's formula gives the derivatives.
+\item \emph{After Proposition~II.4.3: $n$ regions, translations in space by at most $\frac d6$, small rotations of space.} The regions stay at a distance of at least $\frac d6-\frac14$ from the complements of $B_+$ and $B'_+$. So (e) holds with the shells for the distance $\frac d{12}$. For $n$ regions we get the factor $n$, if $n\epsilon\le\frac12$ as in (d).
+\item \emph{Proposition~II.4.4.} The only input is the bound on the real axis,
+\[
+ \|(1-E_{B(z,r)})e^{-(\zeta+s/2)H}E_{B(z,\rho)}\|\le C\rho^Ce^{-c(r-\rho)}\qquad\text{for all }\zeta\ge0 .
+\]
+This is the first bound of Lemma~\ref{clu:ql}. If $r\ge\rho+C\log(1+\rho)+C$ with a large constant, the right side is at most $e^{-c(r-\rho)/2}$. The rest of the proof is a statement on subharmonic functions.
+\end{enumerate}
+
+\section{Asymptotic velocities: what changes}\label{sec:five}
+Section~5 of \cite{PartTwo} constructs a calculus for clusters at a late time $t$, the asymptotic velocities and the maps $\Omega_\pm$. It uses mixing with pinned spins in two ways. The first one is through the results of Sections~3 and~4 there, which we have replaced. The bounds for $p$ tiles contain now a factor $C\mathsf p^C$ in place of $Cp$. This does not matter, since all regions in that section consist of at most $t^C$ tiles, and all distances are at least a positive power of $t$. The second way is a direct use of Lemma~II.2.1. We go through all these places. As in \cite{PartTwo} a number is \emph{exponentially small} if it is at most $Ce^{-ct^{1/20}}$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Lemma~II.5.1, translations in space, rotations, and boosts by a real angle.} Here a functional $\mathsf A$ of the field over a region $A^{d+1}$, or over a slightly larger region, at times in $(0,2]$ is given, and its vector is $\mathsf A^0=\E[\mathsf A\mid\sigma_{(0)}]$. The claim is that $(1-E_{A^{2d}})\mathsf A^0$, or the same with a multiple of $d$, is exponentially small. This is Lemma~\ref{clu:local}(i).
+\item \emph{Lemma~II.5.1, translations in time.} The functions there are small on a real segment by Lemma~II.3.1 and Proposition~II.3.4(ii), also for small times. These are Lemma~\ref{clu:ql} and Proposition~\ref{clu:products}(ii), which hold for all $t\ge0$.
+\item \emph{Lemma~II.5.1, the vector $x$.} The sets $A_1,\dots,A_k$ have mutual distances of at least $t^{1/3}$, and $x$ is a function of the spins on the $A_i^{2d}$ in $k$ independent copies, $d=\frac18t^{1/4}$. The claim is that $E_A\mathcal J^0x$ and $\mathcal J^0(E_{A_1}\otimes\dots\otimes E_{A_k})x$ differ by an exponentially small vector. Here the spins on $A=\bigcup A_i$ are given, and we need the law of the spins on the sets $A_i^{2d}\setminus A_i$. The sets $A_i^{2d}$ have mutual distances of at least $\frac12t^{1/3}$. So by Proposition~\ref{clu:products}(i), without any pins, the joint law of the spins on these sets has a density with respect to the product of its marginals that is exponentially close to one, for all assignments. Hence, given the spins on $A$, the spins on the sets $A_i^{2d}\setminus A_i$ are independent and depend on the spins on $A_i$ only, up to such a density.
+\item \emph{Section~II.5.3, the mean of a product.} The mean of a raw product of functions on distant tiles is compared with the product of the means. There are no pins (Proposition~\ref{clu:products}(i)).
+\item \emph{Lemma~II.5.3.} It uses Proposition~II.3.3, which we replace by Proposition~\ref{clu:collars}. There $\gamma$ was a number close to $m$. Now $\gamma$ is a fixed number below all positive energies on the lattice. Let $n_1\ge n_0$ be an integer with $(n_1+1)\gamma>6y$, and take $\mathsf m>2n_1+2$ grids. Nothing else changes. The number $n_0=\lfloor6y/m\rfloor$ bounds the number of occupied factors. It belongs to the limit theory, whose mass gap is $m$.
+\item \emph{Lemma~II.5.4.} The state $v$ is up to exponentially small errors a function $v_1$ of the spins at distance more than $d$ from the lines of a grid $G$, and a function $v_2$ of those at distance more than $d'$ from the lines of a grid $G'$. Let $W$ be the spins at distance more than $d-t^{1/4}$ from the lines of $G$ and more than $d'-t^{1/4}$ from those of $G'$. We have to show that $\E\operatorname{Cov}(\bar v_1,v_2\mid W)$ is exponentially small. Given $W$ the function $v_1$ depends on the spins in a set $U$, and $v_2$ on those in a set $U'$ at distance at least $t^{1/4}$ from $U$. Let $d_*=\frac12t^{1/4}$, and choose $\kappa$ depending on $y$ as in Proposition~\ref{good:bad}(ii), for energies at most $7y$. The pins are the spins in $W$. They lie in one row, and $U$ is covered by at most $t^C$ cubes. If the pins are not in $\mathcal B=\mathcal B_{d_*}(U)$, then by Proposition~\ref{good:mixing}
+\[
+ |\operatorname{Cov}(\bar v_1,v_2\mid W)|\le t^Ce^{-ct^{1/4}}\,\E[|v_1|\mid W]\,\E[|v_2|\mid W] .
+\]
+On $\mathcal B$ we use $|\operatorname{Cov}(\bar v_1,v_2\mid W)|\le\E[|v_1|^2\mid W]^{1/2}\,\E[|v_2|^2\mid W]^{1/2}$. Since $\mathcal B$ is an event for the pins,
+\[
+ \E\big[\one_{\mathcal B}|\operatorname{Cov}(\bar v_1,v_2\mid W)|\big]\le\E\big[\one_{\mathcal B}|v_1|^2\big]^{1/2}\,\E\big[\one_{\mathcal B}|v_2|^2\big]^{1/2} .
+\]
+Both $v_1$ and $v_2$ are $v$ up to exponentially small errors, and $v$ has energies at most $6y$. So on the lattice it is represented by vectors $F(H_R)v_R$, where the continuous function $F$ is one on $[0,6y]$ and zero above $7y$. These have energies at most $7y$, and Proposition~\ref{good:bad}(ii) shows that the right side is exponentially small. This is the only place in the section where the energy bound is needed for the pins themselves. In Section~II.6 the lemma is used once more at a scale $L$ in place of $t$, for regions of radius at most $e^{2L^{1/100}}$, and also for $k$ factors. The proof is the same with $d_*=\frac12L^{1/4}$, since the number of the cubes that cover $U$ is at most $e^{CL^{1/100}}$, and this is small compared with $e^{cL^{1/4}}$. For $k$ factors use Corollary~\ref{clu:rows}.
+\item \emph{Lemma~II.5.10(iii).} For a local functional $\mathsf A$ the vectors $(1-E_{B(0,\rho)})\mathsf A\Omega$ tend to zero for $\rho\to\infty$, by Lemma~\ref{clu:local}(i).
+\item \emph{Lemma~II.5.11.} For real $\zeta$ the vector $h_k(\zeta)$ belongs to functionals over the points at distance at most $1+\frac s4$ from a ball $B$, at positive times up to $k+2\le C(1+s)$. So Lemma~\ref{clu:local}(i) with $\theta\le C(1+s)$ and the distance $\frac s2$ gives $\|h_k(\zeta)\|\le C(1+s)^Ce^{-cs}\|w\|\le C'e^{-cs/2}\|w\|$, uniformly in $k+1\le c_2s$, with $c_2$ from \cite{PartTwo}.
+\item \emph{Proposition~II.5.21.} If a square $Z$ occurs for $x$ and not for $x'$, one uses that the mean of $\mathcal J_Db_t$ over the spins on the neighborhood $U$ of $tZ$, given the other spins that occur, is small. These lie in a set $W$ at a distance of at least $ct$. The factor of $b_t$ that belongs to $Z$ is occupied, so its mean under the marginal law of the spins on $U$ is zero up to a small error. There are no pins, so $\mathcal B_d(U)$ is empty, and by Proposition~\ref{good:mixing} the law of the spins on $U$ given those on $W$ has a density $1+O(\epsilon)$ with respect to this marginal law.
+\end{enumerate}
+All other steps of the section use only the limit theory, the results of Sections~3 and~4 of \cite{PartTwo}, and the calculus itself. So its results hold for the theories of the present paper.
+
+\section{The end of the proof}\label{sec:end}
+\emph{States that do not spread.} Section~II.6.1 describes the fibers of the limit theory at fixed momentum. It uses Lemma~II.4.1, Proposition~II.4.2, the translations, and Lemma~II.3.1, for which we have Lemma~\ref{clu:ql}. The sums there converge also with the smaller rate. Section~II.6 shows that a slow vector is a sum of eigenvectors of $M$. The model enters there through Lemma~II.3.1, Propositions~II.3.4, II.4.2, II.4.3 and~II.4.4, Lemma~II.4.1, Proposition~II.3.3, also for several independent rows, Lemma~II.5.4, and through the translations in the proof of Lemma~II.6.14, which are translations of the lattice or of the limit theory. Lemma~\ref{clu:ql} and Propositions~\ref{clu:products} and~\ref{clu:collars}, and Section~\ref{sec:four}, are the same statements with $C\mathsf p^C$ in place of $Cp$ and with smaller rates. In Section~II.6 the regions consist of at most $\exp(CL^{1/100})$ tiles, where $L$ is the scale, their number is of the same kind, and they are so far from each other that the errors for one region are at most $\exp(-cL^{1/20})$. So a power of the number of tiles does no more harm than the number itself. The proposition on empty collars is used with a number of grids that depends on $\gamma$, as in Section~\ref{sec:five}(e), and for $k$ independent rows with the energy $H_1+\dots+H_k$. This is Corollary~\ref{clu:rows}. Lemma~II.5.4 is used at the scale $L$, with cells of radius at most $\exp(2L^{1/100})$, and in several factors one after the other. The proof in Section~\ref{sec:five}(f) applies with $d_*=\frac12L^{1/4}$, since the number of cubes that cover $U$ is at most $\exp(CL^{1/100})$ and the errors for one cube are at most $\exp(-cL^{1/4})$. In each factor the energy is at most the total energy.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The following table lists all places in Sections~II.3 to~II.6 of \cite{PartTwo} where the model enters directly. Everything else in these sections is deduced from earlier statements in them, from the representation of the Poincar\'e group, or from the polynomials of Lemma~II.2.3, which do not depend on the model.
+\begin{center}\small
+\begin{tabular}{@{}p{0.5\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Place in \cite{PartTwo} & Here\\
+\midrule
+Lemmas II.2.1 and II.2.2, for all values of the pins & not available here (we expect them to be false). Lemma II.2.2 is used for Proposition II.3.3 only. The uses of Lemma II.2.1 are contained in the rows below\\
+Lemma II.3.1 & Lemma \ref{clu:ql}\\
+Proposition II.3.3, with Lemma II.3.2 & Proposition \ref{clu:collars}\\
+Proposition II.3.4 & Proposition \ref{clu:products}\\
+The limit, its symmetries, the mass gap & Section \ref{sec:limit3}\\
+Lemma II.2.4 on finite readings & Section \ref{sec:readings8}\\
+Section II.4: Lemma II.4.1, the map $\mathcal J$, Propositions II.4.2, II.4.3, II.4.4 & Section \ref{sec:four}\\
+Section II.5: small motions, grids, Lemmas II.5.3, II.5.4, II.5.10, II.5.11, Proposition II.5.21 & Section \ref{sec:five}\\
+Sections II.6.1 and II.6 & this section\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the statements of these sections hold for the theory of Theorem~\ref{thm:main}. By Theorem~II.6.15 every slow vector is a particle state, and by Theorem~II.5.23 $\cH=\operatorname{Ran}\Omega_+=\operatorname{Ran}\Omega_-$. By Corollary~II.5.24 $M$ has no singular continuous spectrum, and by Corollary~II.6.16 the masses of the particles, counted with multiplicity, accumulate only at sums of at least two of them. It remains to consider the gap. By Theorem~\ref{thm:limit} $\cH\ne\C\Omega$, so by completeness there are particles. Let $m_1$ be the infimum of their masses. All masses are at least $m>0$, so a sum of two of them is at least $2m_1>m_1$. Hence the masses do not accumulate at $m_1$, and $m_1$ is the mass of a particle. A state of two or more particles has a mass of at least $2m_1$. So by completeness $M\ge m_1$ on $\cH\ominus\C\Omega$, and $m=m_1$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Goel211} D. Goel, \emph{Stable Particles and Scattering States Proven in the 3D Ising Scaling Limit}, Zenodo, \href{https://doi.org/10.5281/zenodo.25438636}{doi:10.5281/zenodo.25438636} (2026).
+\bibitem{PartOne} D. Goel, \emph{Particles Account for Every State Below the Three-Particle Threshold in 3D Ising Field Theory}, Zenodo, \href{https://doi.org/10.5281/zenodo.25594796}{doi:10.5281/zenodo.25594796} (2026).
+\bibitem{PartTwo} D. Goel, \emph{Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory}, Zenodo, \href{https://doi.org/10.5281/zenodo.25599031}{doi:10.5281/zenodo.25599031} (2026).
+\bibitem{PartThree} D. Goel, \emph{Particles Account for Every State of 3D Ising Field Theory at the Critical Temperature in a Magnetic Field}, Zenodo, \href{https://doi.org/10.5281/zenodo.25599234}{doi:10.5281/zenodo.25599234} (2026).
+\bibitem{PartSeven} D. Goel, \emph{Particles Account for Every State of 2D Ising and $\phi^4$ Field Theories in a Magnetic Field at Every Temperature}, Zenodo, \href{https://doi.org/10.5281/zenodo.25604528}{doi:10.5281/zenodo.25604528} (2026).
+\bibitem{Ordered} D. Goel, \emph{The Spontaneous Magnetization of the 3D Ising Model Vanishes with Exponent $\Delta/(3-E)$}, version 5, Zenodo, \href{https://doi.org/10.5281/zenodo.25549398}{doi:10.5281/zenodo.25549398} (2026).
+\bibitem{Hot} D. Goel, \emph{3D Ising Field Theory Proven Unique with a Mass Gap Above the Curie Point}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25582076}{doi:10.5281/zenodo.25582076} (2026).
+\bibitem{Huang} T.~C. Huang, \emph{Construction of the three-dimensional Ising conformal field theory}, Hexagon 2612.02399v2 (2026).
+\bibitem{Therm} D. Goel, \emph{Thermal critical exponents and hyperscaling proved for 3D Ising magnets}, Hexagon 2612.03280v1 (2026).
+\bibitem{DSS} J. Ding, J. Song and R. Sun, \emph{A new correlation inequality for Ising models with external fields}, Probab. Theory Related Fields \textbf{186} (2023), 477--492.
+\bibitem{Lebowitz} J.~L. Lebowitz, \emph{GHS and other inequalities}, Comm. Math. Phys. \textbf{35} (1974), 87--92.
+\bibitem{Ott} S. Ott, \emph{Weak mixing and analyticity of the pressure in the Ising model}, Comm. Math. Phys. \textbf{377} (2020), 675--696.
+\bibitem{Caselle} M. Caselle, M. Hasenbusch, P. Provero and K. Zarembo, \emph{Bound states and glueballs in three-dimensional Ising systems}, Nuclear Phys. B \textbf{623} (2002), 474--492.
+\end{thebibliography}
+\end{document}
